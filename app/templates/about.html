@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}About — {{ site_name }}{% endblock %}
+{% block description %}One team for the structure and the space. Meet OneBuildSolution — integrated design-build construction and interior design.{% endblock %}
+
+{% block content %}
+  {% set page_eyebrow = "About OneBuildSolution" %}
+  {% set page_heading = "Builders who design. Designers who build." %}
+  {% set page_sub = "We founded OneBuildSolution to close the gap between the people who put up the structure and the people who make the space worth being in." %}
+  {% include "partials/page_header.html" %}
+
+  {% include "partials/about_section.html" %}
+  {% include "partials/stats_section.html" %}
+  {% include "partials/quote_cta.html" %}
+{% endblock %}

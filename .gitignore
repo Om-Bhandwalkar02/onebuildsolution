@@ -1,0 +1,36 @@
+# Environment
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Tailwind
+node_modules/
+# Standalone Tailwind binary (downloaded locally; do not commit)
+tailwindcss
+tailwindcss.exe
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# Local dev databases
+*.db
+*.sqlite3
+
+# Note: app/static/css/output.css IS committed so the site renders without a
+# Node/Tailwind build step on deploy. Regenerate it with `npm run build:css`.

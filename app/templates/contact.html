@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Contact — {{ site_name }}{% endblock %}
+{% block description %}Get a quote from OneBuildSolution. Tell us about your construction, interior design, or renovation project.{% endblock %}
+
+{% block content %}
+  {% set page_eyebrow = "Contact" %}
+  {% set page_heading = "Let's build something good." %}
+  {% set page_sub = "Tell us what you're planning. We reply to every enquiry within one business day." %}
+  {% include "partials/page_header.html" %}
+
+  {% include "partials/contact_section.html" %}
+{% endblock %}

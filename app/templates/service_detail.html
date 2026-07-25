@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}{{ service.name }} — {{ site_name }}{% endblock %}
+{% block description %}{{ service.description|truncate(150) }}{% endblock %}
+
+{% block content %}
+  {% set page_eyebrow = "Service" %}
+  {% set page_heading = service.name %}
+  {% set page_sub = service.tagline %}
+  {% include "partials/page_header.html" %}
+
+  <section class="bg-concrete py-20 sm:py-28">
+    <div class="container-page grid items-start gap-14 lg:grid-cols-2">
+      <div>
+        {% if detail.intro %}
+        <p class="text-pretty text-xl leading-relaxed text-charcoal/85" data-reveal>{{ detail.intro }}</p>
+        {% endif %}
+        <p class="mt-6 text-pretty leading-relaxed text-slate" data-reveal>{{ service.description }}</p>
+
+        {% if detail.capabilities %}
+        <h2 class="mt-12 eyebrow" data-reveal>What's included</h2>
+        <ul class="mt-5 space-y-3" data-reveal>
+          {% for cap in detail.capabilities %}
+          <li class="flex items-start gap-3">
+            <span class="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-oak/15 text-oak">
+              <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="text-charcoal/85">{{ cap }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+
+        {% if detail.outcome %}
+        <div class="mt-10 border-l-2 border-oak bg-white/50 px-6 py-5" data-reveal>
+          <p class="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-slate">The outcome</p>
+          <p class="mt-2 text-lg font-500 text-charcoal">{{ detail.outcome }}</p>
+        </div>
+        {% endif %}
+
+        <a href="/estimate/{{ service.slug }}" class="btn-primary mt-10" data-reveal>Get a quote for {{ service.name|lower }}</a>
+      </div>
+
+      <div class="lg:sticky lg:top-28" data-reveal>
+        <div class="bracket-card overflow-hidden rounded-md" data-reveal-img>
+          <img
+            src="{{ sized(detail.image or service.image_url, 1000) }}"
+            srcset="{{ srcset(detail.image or service.image_url) }}"
+            sizes="(max-width: 1024px) 100vw, 45vw"
+            alt="{{ service.name }}"
+            loading="lazy" decoding="async"
+            class="aspect-[4/5] w-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {% if related_projects %}
+  <section class="bg-charcoal py-20 text-concrete sm:py-24">
+    <div class="container-page">
+      <p class="eyebrow" data-reveal>Recent {{ service.name|lower }} work</p>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {% for project in related_projects %}
+        <a href="/projects/{{ project.slug }}" class="bracket-card group overflow-hidden rounded-md border border-concrete/10" data-reveal>
+          <div class="relative aspect-[4/3] overflow-hidden" data-reveal-img>
+            <img src="{{ sized(project.cover_image_url, 700) }}" srcset="{{ srcset(project.cover_image_url) }}"
+                 sizes="(max-width: 640px) 100vw, 33vw" alt="{{ project.title }}" loading="lazy" decoding="async"
+                 class="h-full w-full object-cover transition duration-700 ease-build group-hover:scale-[1.05]" />
+          </div>
+          <div class="p-5">
+            <h3 class="text-lg font-600">{{ project.title }}</h3>
+            {% if project.summary %}<p class="mt-2 text-sm text-concrete/60">{{ project.summary }}</p>{% endif %}
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  {% include "partials/quote_cta.html" %}
+{% endblock %}

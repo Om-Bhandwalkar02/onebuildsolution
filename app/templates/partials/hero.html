@@ -1,0 +1,60 @@
+<section
+  id="hero"
+  class="hero-split relative flex min-h-[100svh] flex-col overflow-hidden bg-charcoal"
+  aria-label="OneBuildSolution — structure and design"
+>
+  <!-- STRUCTURE side (base layer) -->
+  <div class="hero-layer" data-hero-bg>
+    <img
+      src="{{ sized(img('constr_workers'), 1600) }}"
+      srcset="{{ srcset(img('constr_workers')) }}" sizes="100vw" alt=""
+      fetchpriority="high" decoding="async"
+      class="kenburns absolute inset-0 h-full w-full object-cover opacity-30"
+    />
+    <div class="absolute inset-0 blueprint-lines opacity-70"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/55 to-charcoal/75"></div>
+  </div>
+
+  <!-- DESIGN side (auto-revealed to the right of the divider) -->
+  <div class="hero-layer hero-design" data-hero-bg>
+    <img
+      src="{{ sized(img('kitchen_white'), 1600) }}"
+      srcset="{{ srcset(img('kitchen_white')) }}" sizes="100vw" alt=""
+      fetchpriority="high" decoding="async"
+      class="kenburns absolute inset-0 h-full w-full object-cover"
+    />
+    <div class="absolute inset-0 bg-gradient-to-tr from-oak/85 via-oak/45 to-steel/65 mix-blend-multiply"></div>
+    <div class="absolute inset-0 bg-charcoal/25"></div>
+  </div>
+
+  <!-- Auto-sweeping divider line + handle (decorative) -->
+  <div class="hero-divider-line" aria-hidden="true"></div>
+  <div class="hero-handle hero-handle-auto" aria-hidden="true">
+    <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 7l-4 5 4 5M15 7l4 5-4 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+
+  <!-- Top labels -->
+  <div class="pointer-events-none absolute inset-x-0 top-28 z-30 flex justify-between px-6 sm:px-10">
+    <span class="font-mono text-[0.7rem] uppercase tracking-eyebrow text-concrete/85">Structure</span>
+    <span class="font-mono text-[0.7rem] uppercase tracking-eyebrow text-concrete/85">Design</span>
+  </div>
+
+  <!-- Editorial content, vertically centred -->
+  <div class="container-page relative z-30 my-auto pt-20" data-stagger>
+    <div class="max-w-3xl [text-shadow:0_2px_30px_rgba(0,0,0,0.45)]">
+      <p class="eyebrow text-concrete/85" data-reveal>Construction &amp; interior design studio</p>
+      <h1 class="t-hero mt-5 text-concrete" data-reveal>We build the structure.<br>We design the space.</h1>
+      <div class="mt-8 flex flex-col items-start gap-6 sm:flex-row sm:items-center" data-reveal>
+        <p class="max-w-md text-pretty text-base text-concrete/85 sm:text-lg">
+          One accountable team for the whole project — structural construction
+          and interior design under a single roof.
+        </p>
+        <div class="flex shrink-0 flex-col gap-3 sm:flex-row">
+          <a href="/estimate" class="btn-oak" data-magnetic="0.35">Get a Quote</a>
+          <a href="/#projects" class="btn-ghost-light" data-magnetic="0.35">See Our Work</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>

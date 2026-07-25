@@ -1,0 +1,79 @@
+{% set errors = errors|default({}) %}
+{% set values = values|default({}) %}
+<form
+  id="contact-form"
+  method="post"
+  action="/contact"
+  novalidate
+  class="grid gap-5"
+  data-contact-form
+>
+  {% if errors._form %}
+  <div class="rounded-sm border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+    {{ errors._form }}
+  </div>
+  {% endif %}
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label for="cf-name" class="field-label">Full name <span class="text-oak">*</span></label>
+      <input id="cf-name" name="name" type="text" autocomplete="name"
+             value="{{ values.name|default('') }}"
+             class="field-input {% if errors.name %}has-error{% endif %}"
+             aria-describedby="err-name" {% if errors.name %}aria-invalid="true"{% endif %} />
+      <p id="err-name" class="field-error" data-error-for="name" {% if not errors.name %}hidden{% endif %}>{{ errors.name|default('') }}</p>
+    </div>
+    <div>
+      <label for="cf-email" class="field-label">Email <span class="text-oak">*</span></label>
+      <input id="cf-email" name="email" type="email" autocomplete="email"
+             value="{{ values.email|default('') }}"
+             class="field-input {% if errors.email %}has-error{% endif %}"
+             aria-describedby="err-email" {% if errors.email %}aria-invalid="true"{% endif %} />
+      <p id="err-email" class="field-error" data-error-for="email" {% if not errors.email %}hidden{% endif %}>{{ errors.email|default('') }}</p>
+    </div>
+  </div>
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label for="cf-phone" class="field-label">Phone <span class="text-slate/60">(optional)</span></label>
+      <input id="cf-phone" name="phone" type="tel" autocomplete="tel"
+             value="{{ values.phone|default('') }}" class="field-input" />
+    </div>
+    <div>
+      <label for="cf-type" class="field-label">Project type <span class="text-oak">*</span></label>
+      <select id="cf-type" name="project_type"
+              class="field-input {% if errors.project_type %}has-error{% endif %}"
+              aria-describedby="err-type" {% if errors.project_type %}aria-invalid="true"{% endif %}>
+        <option value="" {% if not values.project_type %}selected{% endif %} disabled>Choose one…</option>
+        {% for opt in project_type_options %}
+        <option value="{{ opt }}" {% if values.project_type == opt %}selected{% endif %}>{{ opt }}</option>
+        {% endfor %}
+      </select>
+      <p id="err-type" class="field-error" data-error-for="project_type" {% if not errors.project_type %}hidden{% endif %}>{{ errors.project_type|default('') }}</p>
+    </div>
+  </div>
+
+  <div>
+    <label for="cf-message" class="field-label">Tell us about your project <span class="text-oak">*</span></label>
+    <textarea id="cf-message" name="message" rows="5"
+              class="field-input {% if errors.message %}has-error{% endif %}"
+              aria-describedby="err-message" {% if errors.message %}aria-invalid="true"{% endif %}
+              placeholder="What are you building, renovating, or redesigning? Rough scope, location and timeline all help.">{{ values.message|default('') }}</textarea>
+    <p id="err-message" class="field-error" data-error-for="message" {% if not errors.message %}hidden{% endif %}>{{ errors.message|default('') }}</p>
+  </div>
+
+  <!-- Honeypot: hidden from humans, tempting to bots. -->
+  <div class="absolute -left-[9999px]" aria-hidden="true">
+    <label for="cf-website">Website</label>
+    <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <button type="submit" class="btn-primary w-full sm:w-auto" data-submit-btn data-magnetic="0.25">
+      <span data-submit-label>Send enquiry</span>
+    </button>
+    <p class="font-mono text-[0.7rem] uppercase tracking-[0.1em] text-slate/70">
+      We reply within one business day.
+    </p>
+  </div>
+</form>

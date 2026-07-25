@@ -1,0 +1,14 @@
+<header class="relative overflow-hidden bg-charcoal pt-32 pb-16 text-concrete sm:pt-40 sm:pb-20">
+  <div class="absolute inset-0 blueprint-lines opacity-40" aria-hidden="true"></div>
+  <div class="absolute inset-x-0 bottom-0 h-px bg-oak/40" aria-hidden="true"></div>
+  <div class="container-page relative">
+    {% if page_eyebrow %}<p class="eyebrow" data-reveal>{{ page_eyebrow }}</p>{% endif %}
+    <h1 class="t-hero mt-4 max-w-5xl" data-split data-split-delay="0.05">{{ page_heading }}</h1>
+    {% if page_sub %}<p class="mt-5 max-w-xl text-pretty text-lg text-concrete/70" data-reveal>{{ page_sub }}</p>{% endif %}
+    {% if page_meta %}
+    <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-[0.12em] text-concrete/60" data-reveal>
+      {% for item in page_meta %}<span>{{ item }}</span>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</header>

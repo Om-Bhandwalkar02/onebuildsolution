@@ -1,0 +1,87 @@
+<section id="projects" class="relative bg-charcoal py-24 text-concrete sm:py-32"
+  x-data="{ filter: 'all' }">
+  <div class="container-page">
+    <div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-xl">
+        <p class="eyebrow" data-reveal><span class="opacity-45">04</span>&nbsp;&nbsp;Selected work</p>
+        <h2 class="t-h2 mt-4" data-split>
+          Structures we've raised, spaces we've shaped.
+        </h2>
+      </div>
+      <!-- Filters -->
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category" data-reveal>
+        {% for cat in project_categories %}
+        <button
+          type="button"
+          class="rounded-sm border px-4 py-2 font-mono text-xs uppercase tracking-[0.12em] transition"
+          :class="filter === '{{ cat.value }}' ? 'bg-concrete text-charcoal border-concrete' : 'border-concrete/25 text-concrete/70 hover:border-oak hover:text-oak'"
+          :aria-pressed="filter === '{{ cat.value }}'"
+          @click="filter = '{{ cat.value }}'"
+        >{{ cat.label }}</button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
+      {% for project in projects %}
+      <a
+        href="/projects/{{ project.slug }}"
+        class="bracket-card group flex flex-col overflow-hidden rounded-lg border border-concrete/10 bg-concrete/[0.04] transition duration-500"
+        data-reveal
+        data-tilt
+        data-category="{{ project.category.value }}"
+        x-show="filter === 'all' || filter === '{{ project.category.value }}'"
+      >
+        <div class="relative aspect-[4/3] overflow-hidden" data-reveal-img>
+          <img
+            src="{{ sized(project.cover_image_url, 800) }}"
+            srcset="{{ srcset(project.cover_image_url) }}"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            alt="{{ project.title }}"
+            loading="lazy" decoding="async"
+            class="h-full w-full object-cover transition duration-700 ease-build group-hover:scale-[1.05]"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-transparent to-transparent"></div>
+          <span class="absolute left-4 top-4 rounded-sm bg-charcoal/70 px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-eyebrow text-concrete backdrop-blur">
+            {{ project.category.label }}
+          </span>
+        </div>
+        <div class="flex flex-1 flex-col p-6">
+          <div class="flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-[0.12em] text-concrete/50">
+            {% if project.location %}<span>{{ project.location }}</span>{% endif %}
+            {% if project.location and project.year %}<span aria-hidden="true">·</span>{% endif %}
+            {% if project.year %}<span>{{ project.year }}</span>{% endif %}
+          </div>
+          <h3 class="mt-2 text-xl font-600 text-concrete">{{ project.title }}</h3>
+          {% if project.summary %}
+          <p class="mt-2 flex-1 text-pretty text-sm leading-relaxed text-concrete/65">{{ project.summary }}</p>
+          {% endif %}
+          <span class="mt-5 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-concrete transition group-hover:text-oak">
+            View project
+            <svg viewBox="0 0 24 24" class="h-4 w-4 transition group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+      </a>
+      {% endfor %}
+
+      <!-- CTA card fills the grid and invites enquiries -->
+      <a href="/estimate"
+         class="group flex flex-col justify-between rounded-lg border border-oak/40 bg-oak/10 p-8 transition duration-500 hover:bg-oak/20"
+         data-reveal>
+        <div class="flex h-11 w-11 items-center justify-center rounded-full border border-oak/50 text-oak">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="mt-8">
+          <h3 class="t-h3 text-concrete">Have a project in mind?</h3>
+          <p class="mt-3 text-sm leading-relaxed text-concrete/65">Tell us what you're planning — we'll give you an honest read on scope, budget and timeline.</p>
+          <span class="mt-5 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-oak">
+            Start a project
+            <svg viewBox="0 0 24 24" class="h-4 w-4 transition group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>

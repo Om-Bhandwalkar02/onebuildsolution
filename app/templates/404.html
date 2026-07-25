@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Page not found — {{ site_name }}{% endblock %}
+
+{% block content %}
+<section class="grid min-h-[70vh] place-items-center bg-concrete px-6 pt-24">
+  <div class="text-center">
+    <p class="font-mono text-sm uppercase tracking-eyebrow text-oak">Error 404</p>
+    <h1 class="mt-4 text-5xl font-700 text-charcoal sm:text-7xl">This wall isn't load-bearing.</h1>
+    <p class="mx-auto mt-5 max-w-md text-pretty text-slate">
+      The page you're after doesn't exist — or it's still under construction.
+      Let's get you back to solid ground.
+    </p>
+    <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+      <a href="/" class="btn-primary">Back to home</a>
+      <a href="/estimate" class="btn-outline">Get a quote</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
