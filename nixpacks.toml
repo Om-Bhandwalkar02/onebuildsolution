@@ -2,10 +2,9 @@
 # the repo as a Node project (because of package.json, used only for the
 # optional local Tailwind CLI) and skip installing Python dependencies
 # entirely, leaving `uvicorn` missing at start time.
+#
+# The install and start phases are intentionally left to the Python
+# provider's own defaults, which install into its own virtualenv and know
+# how to invoke that venv's pip — a hand-written "pip install" command
+# here would instead look for a system-wide `pip` binary that doesn't exist.
 providers = ["python"]
-
-[phases.install]
-cmds = ["pip install -r requirements.txt"]
-
-[start]
-cmd = "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
