@@ -163,17 +163,28 @@ are intentionally not supported.
 ## Deploying to Railway
 
 1. Push this repo to GitHub and create a Railway project from it.
-2. Add the **PostgreSQL** plugin — `DATABASE_URL` is injected automatically.
+2. Add the **PostgreSQL** plugin. In the web service's Variables tab, add a
+   variable named `DATABASE_URL` and set its value to a **reference** to the
+   Postgres service's own `DATABASE_URL` (Railway's "Add Reference" picker) —
+   this isn't always wired automatically and the app falls back to seed data
+   (with `/admin` disabled) until it is.
 3. Set service variables (see below): at minimum `SECRET_KEY`,
    `ADMIN_USERNAME`, `ADMIN_PASSWORD`, and your email vars.
 4. Start command (already in `Procfile` / `railway.json`):
    ```
-   uvicorn app.main:app --host 0.0.0.0 --port $PORT
+   uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips=*
    ```
+   `--proxy-headers` is required — without it, Uvicorn doesn't trust Railway's
+   `X-Forwarded-Proto` header, so any absolute URLs the app generates (e.g.
+   SQLAdmin's own CSS/JS) come out as `http://` on an `https://` page and get
+   silently blocked as mixed content, leaving `/admin` completely unstyled.
 5. Health check: `/healthz`.
 
 No build step is required (compiled CSS is committed). Nixpacks installs
-`requirements.txt` from `.python-version` (3.12).
+`requirements.txt` from `.python-version` (3.12); `nixpacks.toml` forces the
+Python provider explicitly, since auto-detection can otherwise pick Node
+(triggered by the root `package.json`, used only for the optional local
+Tailwind CLI) and skip installing Python dependencies entirely.
 
 ## Environment variables
 
