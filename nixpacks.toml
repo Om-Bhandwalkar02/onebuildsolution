@@ -1,0 +1,11 @@
+# Forces the Python provider explicitly. Without this, Nixpacks can detect
+# the repo as a Node project (because of package.json, used only for the
+# optional local Tailwind CLI) and skip installing Python dependencies
+# entirely, leaving `uvicorn` missing at start time.
+providers = ["python"]
+
+[phases.install]
+cmds = ["pip install -r requirements.txt"]
+
+[start]
+cmd = "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
