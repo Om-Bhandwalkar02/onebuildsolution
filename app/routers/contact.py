@@ -24,9 +24,10 @@ log = logging.getLogger("onebuildsolution.contact")
 router = APIRouter()
 
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+PHONE_DIGITS_RE = re.compile(r"\d")
 
 
-def _validate(name: str, email: str, project_type: str, message: str) -> dict[str, str]:
+def _validate(name: str, email: str, phone: str, project_type: str, message: str) -> dict[str, str]:
     errors: dict[str, str] = {}
     if not name.strip():
         errors["name"] = "Please tell us your name."
@@ -34,6 +35,10 @@ def _validate(name: str, email: str, project_type: str, message: str) -> dict[st
         errors["email"] = "An email address is required."
     elif not EMAIL_RE.match(email.strip()):
         errors["email"] = "That email address doesn't look right."
+    if not phone.strip():
+        errors["phone"] = "A phone number is required."
+    elif len(PHONE_DIGITS_RE.findall(phone)) < 7:
+        errors["phone"] = "That phone number doesn't look right."
     if project_type not in PROJECT_TYPE_OPTIONS:
         errors["project_type"] = "Please choose a project type."
     if len(message.strip()) < 10:
@@ -59,7 +64,7 @@ async def submit_contact(
             request, "partials/contact_success.html", {"request": request, "name": name}
         )
 
-    errors = _validate(name, email, project_type, message)
+    errors = _validate(name, email, phone, project_type, message)
     if errors:
         return templates.TemplateResponse(
             request,
@@ -81,7 +86,7 @@ async def submit_contact(
     submission = ContactSubmission(
         name=name.strip(),
         email=email.strip(),
-        phone=phone.strip() or None,
+        phone=phone.strip(),
         project_type=project_type,
         message=message.strip(),
     )

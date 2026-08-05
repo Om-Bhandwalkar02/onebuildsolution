@@ -9,6 +9,7 @@ by pasting a URL *or* by uploading a file, which is stored on Cloudinary.
 from __future__ import annotations
 
 import logging
+from pathlib import Path
 
 from sqladmin import Admin, ModelView
 from sqladmin.authentication import AuthenticationBackend
@@ -20,6 +21,15 @@ from .models import ContactSubmission, Post, Project, QuoteRequest, Service, Tea
 from .storage import storage_available, upload_image
 
 log = logging.getLogger("onebuildsolution.admin")
+
+TEMPLATES_DIR = Path(__file__).parent / "admin_templates"
+FAVICON = (
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
+    "%3Crect width='32' height='32' rx='6' fill='%2322201C'/%3E"
+    "%3Ctext x='6.5' y='23' font-family='Archivo, Arial, sans-serif' font-size='19' "
+    "font-weight='700' fill='%23EDEBE6'%3EO%3C/text%3E"
+    "%3Ccircle cx='23' cy='22.5' r='2.6' fill='%23A8703F'/%3E%3C/svg%3E"
+)
 
 
 class AdminAuth(AuthenticationBackend):
@@ -257,6 +267,8 @@ def setup_admin(app, engine) -> Admin:
         app,
         engine,
         title="OneBuildSolution CMS",
+        favicon_url=FAVICON,
+        templates_dir=str(TEMPLATES_DIR),
         authentication_backend=authentication_backend,
     )
     admin.add_view(ServiceAdmin)

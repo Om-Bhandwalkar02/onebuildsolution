@@ -17,6 +17,7 @@ from email.message import EmailMessage
 from html import escape
 
 from .config import settings
+from .estimator import format_inr
 
 log = logging.getLogger("onebuildsolution.email")
 
@@ -85,7 +86,7 @@ def _render_quote(quote) -> tuple[str, str, str]:
         f"Scope:    {quote.scope_labels}\n"
         f"Package:  {quote.package_label}\n"
         f"Timeline: {quote.timeline_label or '—'}\n"
-        f"Ballpark: ${quote.estimate_low:,} – ${quote.estimate_high:,}\n"
+        f"Ballpark: {format_inr(quote.estimate_low)} – {format_inr(quote.estimate_high)}\n"
     )
 
     html = f"""\
@@ -101,7 +102,7 @@ def _render_quote(quote) -> tuple[str, str, str]:
     <tr><td style="padding:6px 12px 6px 0;color:#6B675F">Scope</td><td style="padding:6px 0">{escape(quote.scope_labels)}</td></tr>
     <tr><td style="padding:6px 12px 6px 0;color:#6B675F">Package</td><td style="padding:6px 0">{escape(quote.package_label)}</td></tr>
     <tr><td style="padding:6px 12px 6px 0;color:#6B675F">Timeline</td><td style="padding:6px 0">{escape(quote.timeline_label or "—")}</td></tr>
-    <tr><td style="padding:6px 12px 6px 0;color:#6B675F">Ballpark</td><td style="padding:6px 0"><strong>${quote.estimate_low:,} – ${quote.estimate_high:,}</strong></td></tr>
+    <tr><td style="padding:6px 12px 6px 0;color:#6B675F">Ballpark</td><td style="padding:6px 0"><strong>{format_inr(quote.estimate_low)} – {format_inr(quote.estimate_high)}</strong></td></tr>
   </table>
 </div>"""
     return subject, text, html

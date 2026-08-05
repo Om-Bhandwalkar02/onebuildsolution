@@ -30,8 +30,8 @@ class Settings(BaseSettings):
 
     # Public-facing contact details (used in the footer / contact section).
     CONTACT_EMAIL: str = "hello@onebuildsolution.com"
-    CONTACT_PHONE: str = "+1 (555) 018-2245"
-    CONTACT_ADDRESS: str = "142 Foundry Row, Suite 300, Austin, TX 78701"
+    CONTACT_PHONE: str = "+91 98765 43210"
+    CONTACT_ADDRESS: str = "Office No. 302, Foundry Business Park, Baner, Pune, Maharashtra 411045"
 
     # --- Database ---------------------------------------------------------
     # Optional on purpose: when unset the site renders from bundled seed data

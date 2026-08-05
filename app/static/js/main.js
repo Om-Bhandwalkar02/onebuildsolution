@@ -488,6 +488,7 @@
       var ok = true;
       var name = (d.get("name") || "").trim();
       var email = (d.get("email") || "").trim();
+      var phone = (d.get("phone") || "").trim();
       var type = (d.get("project_type") || "").trim();
       var message = (d.get("message") || "").trim();
 
@@ -503,6 +504,14 @@
         setError(form, "email", "That email address doesn't look right.");
         ok = false;
       } else setError(form, "email", "");
+
+      if (!phone) {
+        setError(form, "phone", "A phone number is required.");
+        ok = false;
+      } else if ((phone.match(/\d/g) || []).length < 7) {
+        setError(form, "phone", "That phone number doesn't look right.");
+        ok = false;
+      } else setError(form, "phone", "");
 
       if (!type) {
         setError(form, "project_type", "Please choose a project type.");

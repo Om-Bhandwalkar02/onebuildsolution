@@ -24,6 +24,7 @@ log = logging.getLogger("onebuildsolution.estimate")
 router = APIRouter(prefix="/estimate")
 
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+PHONE_DIGITS_RE = re.compile(r"\d")
 
 CATEGORY_ORDER = [
     ProjectCategory.construction,
@@ -117,6 +118,10 @@ async def estimate_submit(
         errors["email"] = "An email address is required."
     elif not EMAIL_RE.match(email.strip()):
         errors["email"] = "That email address doesn't look right."
+    if not phone.strip():
+        errors["phone"] = "A phone number is required."
+    elif len(PHONE_DIGITS_RE.findall(phone)) < 7:
+        errors["phone"] = "That phone number doesn't look right."
 
     if errors:
         return templates.TemplateResponse(
@@ -156,7 +161,7 @@ async def estimate_submit(
         estimate_high=high,
         name=name.strip(),
         email=email.strip(),
-        phone=phone.strip() or None,
+        phone=phone.strip(),
     )
 
     saved = False

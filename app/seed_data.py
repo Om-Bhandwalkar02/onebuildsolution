@@ -124,8 +124,8 @@ SERVICE_DETAILS: dict[str, dict] = {
         ),
         "capabilities": [
             "Site preparation, excavation & foundations",
-            "Structural framing — timber, steel & concrete",
-            "Envelope, roofing & weatherproofing",
+            "Structural framing — RCC, steel & masonry",
+            "Envelope, roofing & waterproofing",
             "Mechanical, electrical & plumbing coordination",
             "Code compliance, inspections & sign-off",
         ],
@@ -175,7 +175,7 @@ PROJECTS: list[SeedProject] = [
         title="Ridgeline Structural Frame",
         slug="ridgeline-structural-frame",
         category=ProjectCategory.construction,
-        location="Cedar Park, TX",
+        location="Hinjewadi, Pune",
         year="2025",
         summary="A four-storey mixed-use frame delivered two weeks ahead of schedule.",
         description=(
@@ -188,7 +188,7 @@ PROJECTS: list[SeedProject] = [
         after_image_url=IMG["constr_roof"],
         gallery=[IMG["steel_frame"], IMG["architecture"], IMG["crane"]],
         testimonial="They ran the most organised site we've worked on in fifteen years of development.",
-        testimonial_author="Dana Okafor, Ridgeline Developments",
+        testimonial_author="Rajesh Iyer, Ridgeline Developers",
         is_featured=True,
         order=1,
     ),
@@ -196,7 +196,7 @@ PROJECTS: list[SeedProject] = [
         title="Copperleaf Residence",
         slug="copperleaf-residence",
         category=ProjectCategory.interior_design,
-        location="Austin, TX",
+        location="Koregaon Park, Pune",
         year="2025",
         summary="A warm, oak-led interior for a young family's forever home.",
         description=(
@@ -208,7 +208,7 @@ PROJECTS: list[SeedProject] = [
         after_image_url=IMG["living_warm"],
         gallery=[IMG["living_warm"], IMG["living_1"], IMG["bedroom"], IMG["dining"]],
         testimonial="Every room feels like us. We didn't know a house could feel this settled so quickly.",
-        testimonial_author="The Marchetti Family",
+        testimonial_author="The Deshpande Family",
         is_featured=True,
         order=2,
     ),
@@ -216,7 +216,7 @@ PROJECTS: list[SeedProject] = [
         title="Maple & Ash Kitchen",
         slug="maple-and-ash-kitchen",
         category=ProjectCategory.renovation,
-        location="Round Rock, TX",
+        location="Kothrud, Pune",
         year="2024",
         summary="A dark, dated galley reborn as a bright open kitchen.",
         description=(
@@ -229,21 +229,22 @@ PROJECTS: list[SeedProject] = [
         after_image_url=IMG["kitchen_white"],
         gallery=[IMG["kitchen_white"], IMG["kitchen_1"], IMG["dining"]],
         testimonial="The before-and-after still stops us in the doorway. Worth every day of dust.",
-        testimonial_author="Priya & Sam Whitlock",
+        testimonial_author="Priya & Sameer Kulkarni",
         is_featured=True,
         order=3,
     ),
     SeedProject(
-        title="Harborview Workspace",
-        slug="harborview-workspace",
+        title="Kharadi Business Park Workspace",
+        slug="kharadi-business-park-workspace",
         category=ProjectCategory.construction,
-        location="Corpus Christi, TX",
+        location="Kharadi, Pune",
         year="2024",
         summary="A shell-and-core office fit-out for a 40-person studio.",
         description=(
-            "Base-build construction and fit-out for a waterfront office. We "
-            "delivered the core, then built out flexible studio floors with exposed "
-            "services and acoustic zoning for focus and collaboration."
+            "Base-build construction and fit-out for a studio office in Pune's "
+            "Kharadi IT corridor. We delivered the core, then built out flexible "
+            "floors with exposed services and acoustic zoning for focus and "
+            "collaboration."
         ),
         after_image_url=IMG["office"],
         gallery=[IMG["office"], IMG["architecture"]],
@@ -254,7 +255,7 @@ PROJECTS: list[SeedProject] = [
         title="The Foundry Loft",
         slug="the-foundry-loft",
         category=ProjectCategory.interior_design,
-        location="Austin, TX",
+        location="Kalyani Nagar, Pune",
         year="2024",
         summary="Industrial bones, softened with warm minimalism.",
         description=(
@@ -273,7 +274,7 @@ PROJECTS: list[SeedProject] = [
         title="Elmwood Transformation",
         slug="elmwood-transformation",
         category=ProjectCategory.renovation,
-        location="Georgetown, TX",
+        location="Baner, Pune",
         year="2023",
         summary="A tired suburban home rebuilt inside and out.",
         description=(
@@ -286,7 +287,7 @@ PROJECTS: list[SeedProject] = [
         after_image_url=IMG["home_renovated"],
         gallery=[IMG["home_renovated"], IMG["interior_b"], IMG["bedroom"]],
         testimonial="From dated to dream in eleven weeks. Communication was flawless throughout.",
-        testimonial_author="The Alvarez Family",
+        testimonial_author="The Joshi Family",
         is_featured=True,
         order=6,
     ),
@@ -294,7 +295,7 @@ PROJECTS: list[SeedProject] = [
         title="Cedar Point Extension",
         slug="cedar-point-extension",
         category=ProjectCategory.construction,
-        location="Lakeway, TX",
+        location="Bavdhan, Pune",
         year="2023",
         summary="A structural rear extension that doubled the living space.",
         description=(
@@ -312,7 +313,7 @@ PROJECTS: list[SeedProject] = [
         title="Slate & Oak Apartment",
         slug="slate-and-oak-apartment",
         category=ProjectCategory.interior_design,
-        location="Austin, TX",
+        location="Viman Nagar, Pune",
         year="2023",
         summary="A compact city apartment that lives twice its size.",
         description=(
@@ -342,19 +343,19 @@ class SeedTeamMember:
 
 TEAM: list[SeedTeamMember] = [
     SeedTeamMember(
-        name="Marcus Vela",
+        name="Arvind Kulkarni",
         role="Founder & Master Builder",
-        bio="Thirty years on the tools and in the trailer. Marcus keeps every build honest to the drawing.",
+        bio="Thirty years on site and in the drawing room. Arvind keeps every build honest to the plan.",
         order=1,
     ),
     SeedTeamMember(
-        name="Lena Ford",
+        name="Anjali Deshpande",
         role="Head of Interior Design",
         bio="Leads the design studio. Believes a room isn't finished until it works before it's beautiful.",
         order=2,
     ),
     SeedTeamMember(
-        name="Theo Nakamura",
+        name="Rohan Mehta",
         role="Construction Director",
         bio="Runs our sites and schedules. The reason projects hand over on time.",
         order=3,
@@ -394,12 +395,12 @@ POSTS: list[SeedPost] = [
             "supplier quotes rather than a rate card, because timber and steel "
             "pricing moves month to month.\n\n"
             "Then we build a real schedule: trade sequencing, inspection windows, "
-            "and a buffer for the weather delays Texas summers guarantee. Only once "
+            "and a buffer for the delays monsoon season guarantees. Only once "
             "that schedule holds together do we put a number on paper. It's slower "
             "than a rough guess, but it's a number we'll actually stand behind."
         ),
         cover_image_url=IMG["constr_workers"],
-        author="Theo Nakamura",
+        author="Rohan Mehta",
         published_at="March 2026",
     ),
     SeedPost(
@@ -424,7 +425,7 @@ POSTS: list[SeedPost] = [
             "considered after the first birthday party leaves a mark on the wall."
         ),
         cover_image_url=IMG["kitchen_white"],
-        author="Lena Ford",
+        author="Anjali Deshpande",
         published_at="February 2026",
     ),
     SeedPost(
@@ -449,7 +450,7 @@ POSTS: list[SeedPost] = [
             "clients don't have to choose between the project and their routine."
         ),
         cover_image_url=IMG["home_renovated"],
-        author="Marcus Vela",
+        author="Arvind Kulkarni",
         published_at="January 2026",
     ),
 ]
@@ -481,8 +482,8 @@ ABOUT = {
     ),
     "tabs": {
         "History": (
-            "OneBuildSolution started in 2008 as a two-person framing crew and grew "
-            "by referral. When clients kept asking us to finish what we framed, we "
+            "OneBuildSolution started in 2008 as a two-person site crew and grew "
+            "by referral. When clients kept asking us to finish what we built, we "
             "built a design studio to match the build team — and never looked back."
         ),
         "Mission": (
@@ -505,11 +506,11 @@ FAQS = [
     },
     {
         "q": "How do you price a project?",
-        "a": "After an initial consultation and site visit we prepare a detailed, itemised estimate — no vague ballparks. You'll see where every dollar goes before any work begins, and we flag anything that could move the number.",
+        "a": "After an initial consultation and site visit we prepare a detailed, itemised estimate — no vague ballparks. You'll see where every rupee goes before any work begins, and we flag anything that could move the number.",
     },
     {
         "q": "What areas do you serve?",
-        "a": "We're based in Austin and work throughout Central Texas. For larger builds we travel further — tell us where your project is and we'll let you know honestly whether we're the right fit.",
+        "a": "We're based in Pune and work throughout Pune and the wider Pune Metropolitan Region. For larger builds we travel further — tell us where your project is and we'll let you know honestly whether we're the right fit.",
     },
     {
         "q": "How long does a typical project take?",
@@ -517,7 +518,7 @@ FAQS = [
     },
     {
         "q": "Are you licensed and insured?",
-        "a": "Fully. We carry general liability and workers' compensation coverage, and every build is delivered to code and independently inspected. Documentation is available on request.",
+        "a": "Fully. We carry general liability cover and workmen's compensation insurance for every site, and every build is delivered to code and independently inspected. Documentation is available on request.",
     },
     {
         "q": "Can you work with my architect or existing drawings?",

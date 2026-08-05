@@ -35,9 +35,12 @@
 
   <div class="grid gap-5 sm:grid-cols-2">
     <div>
-      <label for="cf-phone" class="field-label">Phone <span class="text-slate/60">(optional)</span></label>
+      <label for="cf-phone" class="field-label">Phone <span class="text-oak">*</span></label>
       <input id="cf-phone" name="phone" type="tel" autocomplete="tel"
-             value="{{ values.phone|default('') }}" class="field-input" />
+             value="{{ values.phone|default('') }}"
+             class="field-input {% if errors.phone %}has-error{% endif %}"
+             aria-describedby="err-phone" {% if errors.phone %}aria-invalid="true"{% endif %} />
+      <p id="err-phone" class="field-error" data-error-for="phone" {% if not errors.phone %}hidden{% endif %}>{{ errors.phone|default('') }}</p>
     </div>
     <div>
       <label for="cf-type" class="field-label">Project type <span class="text-oak">*</span></label>

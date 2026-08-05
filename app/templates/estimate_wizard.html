@@ -3,7 +3,7 @@
 {% set errors = errors|default({}) %}
 {% set initial_step = 1 %}
 {% if errors %}
-  {% if errors.name or errors.email %}{% set initial_step = 4 %}
+  {% if errors.name or errors.email or errors.phone %}{% set initial_step = 4 %}
   {% elif errors.package %}{% set initial_step = 3 %}
   {% elif errors.scope %}{% set initial_step = 2 %}
   {% endif %}
@@ -140,8 +140,11 @@
                   {% if errors.email %}<p class="field-error">{{ errors.email }}</p>{% endif %}
                 </div>
                 <div>
-                  <label for="qf-phone" class="field-label">Phone <span class="text-slate/60">(optional)</span></label>
-                  <input id="qf-phone" name="phone" type="tel" autocomplete="tel" value="{{ values.phone|default('') }}" class="field-input" />
+                  <label for="qf-phone" class="field-label">Phone <span class="text-oak">*</span></label>
+                  <input id="qf-phone" name="phone" type="tel" autocomplete="tel" value="{{ values.phone|default('') }}"
+                         class="field-input {% if errors.phone %}has-error{% endif %}"
+                         aria-describedby="err-qf-phone" {% if errors.phone %}aria-invalid="true"{% endif %} />
+                  <p id="err-qf-phone" class="field-error" data-error-for="phone" {% if not errors.phone %}hidden{% endif %}>{{ errors.phone|default('') }}</p>
                 </div>
                 <div>
                   <label for="qf-timeline" class="field-label">Timeline</label>

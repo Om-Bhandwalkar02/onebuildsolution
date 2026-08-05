@@ -8,7 +8,7 @@
 
   {% if low and high %}
   <p class="mt-6 font-mono text-xs uppercase tracking-[0.14em] text-slate">Your ballpark estimate</p>
-  <p class="mt-2 text-4xl font-700 text-charcoal sm:text-5xl">{{ low|usd }} – {{ high|usd }}</p>
+  <p class="mt-2 text-4xl font-700 text-charcoal sm:text-5xl">{{ low|inr }} – {{ high|inr }}</p>
   <p class="mt-4 max-w-md text-pretty text-slate">
     Thanks{% if name %}, {{ name.split(' ')[0] }}{% endif %} — that's a planning-stage range based
     on what you told us. We'll follow up within one business day with a firmer

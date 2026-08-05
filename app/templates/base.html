@@ -44,8 +44,14 @@
     "url": "{{ settings.SITE_URL }}",
     "email": "{{ settings.CONTACT_EMAIL }}",
     "telephone": "{{ settings.CONTACT_PHONE }}",
-    "address": { "@type": "PostalAddress", "streetAddress": "{{ settings.CONTACT_ADDRESS }}" },
-    "areaServed": "Central Texas",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "{{ settings.CONTACT_ADDRESS }}",
+      "addressLocality": "Pune",
+      "addressRegion": "Maharashtra",
+      "addressCountry": "IN"
+    },
+    "areaServed": "Pune, Maharashtra",
     "makesOffer": [
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Construction" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Interior Design" } },

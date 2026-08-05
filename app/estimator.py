@@ -55,29 +55,31 @@ SIZE_OPTIONS: dict[ProjectCategory, list[Option]] = {
     ],
 }
 
+# Base ranges in INR. Rough, illustrative figures for a Pune-based build —
+# not a real rate card.
 BASE_RANGES: dict[tuple[ProjectCategory, str], tuple[int, int]] = {
-    (ProjectCategory.construction, "under-1500"): (220_000, 320_000),
-    (ProjectCategory.construction, "1500-2500"): (320_000, 480_000),
-    (ProjectCategory.construction, "2500-4000"): (480_000, 720_000),
-    (ProjectCategory.construction, "4000-plus"): (720_000, 1_100_000),
-    (ProjectCategory.interior_design, "studio"): (8_000, 15_000),
-    (ProjectCategory.interior_design, "1-bed"): (18_000, 32_000),
-    (ProjectCategory.interior_design, "2-bed"): (32_000, 55_000),
-    (ProjectCategory.interior_design, "3-bed"): (48_000, 80_000),
-    (ProjectCategory.interior_design, "4-bed-plus"): (70_000, 120_000),
-    (ProjectCategory.renovation, "single-room"): (18_000, 35_000),
-    (ProjectCategory.renovation, "multi-room"): (40_000, 75_000),
-    (ProjectCategory.renovation, "whole-home"): (90_000, 160_000),
-    (ProjectCategory.renovation, "exterior-addition"): (110_000, 200_000),
+    (ProjectCategory.construction, "under-1500"): (18_00_000, 24_00_000),
+    (ProjectCategory.construction, "1500-2500"): (30_00_000, 44_00_000),
+    (ProjectCategory.construction, "2500-4000"): (52_00_000, 71_50_000),
+    (ProjectCategory.construction, "4000-plus"): (85_00_000, 1_20_00_000),
+    (ProjectCategory.interior_design, "studio"): (80_000, 1_50_000),
+    (ProjectCategory.interior_design, "1-bed"): (4_00_000, 7_00_000),
+    (ProjectCategory.interior_design, "2-bed"): (7_00_000, 12_00_000),
+    (ProjectCategory.interior_design, "3-bed"): (11_00_000, 18_00_000),
+    (ProjectCategory.interior_design, "4-bed-plus"): (16_00_000, 28_00_000),
+    (ProjectCategory.renovation, "single-room"): (1_50_000, 3_50_000),
+    (ProjectCategory.renovation, "multi-room"): (4_00_000, 8_00_000),
+    (ProjectCategory.renovation, "whole-home"): (9_00_000, 18_00_000),
+    (ProjectCategory.renovation, "exterior-addition"): (10_00_000, 22_00_000),
 }
 
-# --- Step 2: scope checklist (options + a flat $ add-on per selection) -----
+# --- Step 2: scope checklist (options + a flat INR add-on per selection) ---
 SCOPE_OPTIONS: dict[ProjectCategory, list[Option]] = {
     ProjectCategory.construction: [
         Option("foundation", "Foundation & structure"),
-        Option("framing-roof", "Framing & roofing"),
+        Option("structure-roof", "RCC structure & roofing"),
         Option("mep", "Electrical & plumbing rough-in"),
-        Option("envelope", "Exterior envelope & windows"),
+        Option("envelope", "Exterior walls & windows"),
         Option("turnkey", "Full turnkey finish"),
     ],
     ProjectCategory.interior_design: [
@@ -94,14 +96,14 @@ SCOPE_OPTIONS: dict[ProjectCategory, list[Option]] = {
         Option("kitchen", "Kitchen"),
         Option("bath", "Bathroom(s)"),
         Option("flooring", "Flooring"),
-        Option("systems", "Systems upgrade (electrical / HVAC)"),
+        Option("systems", "Systems upgrade (electrical / plumbing)"),
     ],
 }
 
 SCOPE_INCREMENT: dict[ProjectCategory, int] = {
-    ProjectCategory.construction: 35_000,
-    ProjectCategory.interior_design: 4_500,
-    ProjectCategory.renovation: 9_000,
+    ProjectCategory.construction: 3_00_000,
+    ProjectCategory.interior_design: 40_000,
+    ProjectCategory.renovation: 80_000,
 }
 
 # --- Step 3: package tier (shared across categories) -----------------------
@@ -154,7 +156,7 @@ def round_to(n: float, step: int) -> int:
 def compute_estimate(
     category: ProjectCategory, size_value: str, scope_values: list[str], package_value: str
 ) -> tuple[int, int]:
-    """Return a (low, high) ballpark USD range. Not a real bid."""
+    """Return a (low, high) ballpark INR range. Not a real bid."""
     base_low, base_high = BASE_RANGES[(category, size_value)]
     increment = SCOPE_INCREMENT[category] * len(scope_values)
     multiplier = PACKAGE_MULTIPLIER.get(package_value, 1.0)
@@ -162,8 +164,27 @@ def compute_estimate(
     low = (base_low + increment) * multiplier
     high = (base_high + increment) * multiplier
 
-    step = 5_000 if category == ProjectCategory.construction else 500
+    step = 50_000 if category == ProjectCategory.construction else 10_000
     return round_to(low, step), round_to(high, step)
+
+
+def format_inr(value: int) -> str:
+    """Format a whole-rupee amount using Indian digit grouping: 1234567 ->
+    '₹12,34,567' (the last three digits, then groups of two)."""
+    sign = "-" if value < 0 else ""
+    digits = str(abs(int(value)))
+    if len(digits) <= 3:
+        grouped = digits
+    else:
+        head, tail = digits[:-3], digits[-3:]
+        parts = []
+        while len(head) > 2:
+            parts.insert(0, head[-2:])
+            head = head[:-2]
+        if head:
+            parts.insert(0, head)
+        grouped = ",".join([*parts, tail])
+    return f"{sign}₹{grouped}"
 
 
 def validate_step1(category: ProjectCategory, size_value: str) -> str | None:

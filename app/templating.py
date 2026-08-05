@@ -10,6 +10,7 @@ from fastapi.templating import Jinja2Templates
 from . import media
 from .config import settings
 from .content import PROJECT_CATEGORIES, PROJECT_TYPE_OPTIONS
+from .estimator import format_inr
 
 TEMPLATES_DIR = Path(__file__).parent / "templates"
 
@@ -32,15 +33,16 @@ def format_date(value) -> str:
 templates.env.filters["format_date"] = format_date
 
 
-def usd(value) -> str:
-    """Format an integer as a whole-dollar amount: 45000 -> '$45,000'."""
+def inr(value) -> str:
+    """Format an integer as a whole-rupee amount with Indian digit grouping:
+    1234567 -> '₹12,34,567'."""
     try:
-        return f"${int(value):,}"
+        return format_inr(int(value))
     except (TypeError, ValueError):
         return str(value)
 
 
-templates.env.filters["usd"] = usd
+templates.env.filters["inr"] = inr
 
 # Global brand / config context.
 templates.env.globals["settings"] = settings
