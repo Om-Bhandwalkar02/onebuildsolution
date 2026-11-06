@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script>
+    /* Progressive-enhancement flags set before first paint (no FOUC). */
+    (function () {
+      var el = document.documentElement;
+      el.classList.add('js');
+      try {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          el.classList.add('reduced-motion');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Foundry Loft — OneBuildSolution</title>
+  <meta name="description" content="Industrial bones, softened with warm minimalism." />
+  <meta name="theme-color" content="#22201C" />
+
+  <meta property="og:title" content="The Foundry Loft — OneBuildSolution" />
+  <meta property="og:description" content="Industrial bones, softened with warm minimalism." />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2322201C'/%3E%3Ctext x='6.5' y='23' font-family='Archivo, Arial, sans-serif' font-size='19' font-weight='700' fill='%23EDEBE6'%3EO%3C/text%3E%3Ccircle cx='23' cy='22.5' r='2.6' fill='%23A8703F'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Work+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="preconnect" href="https://images.pexels.com" />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+
+  <link rel="stylesheet" href="/static/css/output.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "GeneralContractor",
+    "name": "OneBuildSolution",
+    "description": "Integrated construction, interior design and renovation from one accountable team.",
+    "url": "https://onebuildsolution.com",
+    "email": "hello@onebuildsolution.com",
+    "telephone": "+91 98765 43210",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Office No. 302, Foundry Business Park, Baner, Pune, Maharashtra 411045",
+      "addressLocality": "Pune",
+      "addressRegion": "Maharashtra",
+      "addressCountry": "IN"
+    },
+    "areaServed": "Pune, Maharashtra",
+    "makesOffer": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Construction" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Interior Design" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Renovation" } }
+    ]
+  }
+  </script>
+  
+</head>
+<body class="">
+  <div class="intro-loader" data-intro aria-hidden="true">
+    <span class="intro-loader__mark">
+      <span class="brand-mark brand-mark--light" aria-hidden="true">O</span>
+      <span>OneBuildSolution<span class="dot">.</span></span>
+    </span>
+    <span class="intro-loader__bar"></span>
+  </div>
+
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+
+  
+<header
+  id="site-nav"
+  x-data="{ open: false }"
+  class="site-nav fixed inset-x-0 top-0 z-50 border-b border-transparent is-scrolled"
+>
+  <nav class="container-page flex items-center justify-between py-4 md:py-5" aria-label="Primary">
+    <!-- Text wordmark -->
+    <a href="/#top" class="wordmark-link nav-fg items-center gap-2.5" aria-label="OneBuildSolution home">
+      <span class="brand-mark" aria-hidden="true">O</span>
+      <span class="wordmark text-xl sm:text-2xl">OneBuildSolution<span class="dot">.</span></span>
+    </a>
+
+    <!-- Desktop links -->
+    <div class="hidden items-center gap-8 md:flex">
+      
+      <a href="/#services"
+         data-spy="services"
+         class="nav-link nav-fg font-mono text-xs uppercase tracking-[0.12em]">
+        <span class="link-slide"><span>Services</span><span aria-hidden="true">Services</span></span>
+      </a>
+      
+      <a href="/#about"
+         data-spy="about"
+         class="nav-link nav-fg font-mono text-xs uppercase tracking-[0.12em]">
+        <span class="link-slide"><span>About</span><span aria-hidden="true">About</span></span>
+      </a>
+      
+      <a href="/#projects"
+         data-spy="projects"
+         class="nav-link nav-fg font-mono text-xs uppercase tracking-[0.12em]">
+        <span class="link-slide"><span>Projects</span><span aria-hidden="true">Projects</span></span>
+      </a>
+      
+      <a href="/#contact"
+         data-spy="contact"
+         class="nav-link nav-fg font-mono text-xs uppercase tracking-[0.12em]">
+        <span class="link-slide"><span>Contact</span><span aria-hidden="true">Contact</span></span>
+      </a>
+      
+      <a href="/estimate" class="btn-primary" data-magnetic="0.3">Get a Quote</a>
+    </div>
+
+    <!-- Mobile toggle -->
+    <button
+      class="nav-fg inline-flex h-10 w-10 items-center justify-center rounded-sm md:hidden"
+      :aria-expanded="open"
+      aria-controls="mobile-menu"
+      @click="open = !open"
+    >
+      <span class="sr-only">Toggle menu</span>
+      <svg x-show="!open" viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/>
+      </svg>
+      <svg x-show="open" x-cloak viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div
+    id="mobile-menu"
+    x-show="open"
+    x-cloak
+    x-transition:enter="transition ease-build duration-300"
+    x-transition:enter-start="opacity-0 -translate-y-2"
+    x-transition:enter-end="opacity-100 translate-y-0"
+    class="border-t border-charcoal/10 bg-concrete/95 backdrop-blur md:hidden"
+    @click.outside="open = false"
+  >
+    <div class="container-page flex flex-col gap-1 py-4">
+      
+      <a href="/#services" @click="open = false"
+         class="rounded-sm px-2 py-3 font-mono text-sm uppercase tracking-[0.12em] text-charcoal hover:bg-charcoal/5 hover:text-oak">
+        Services
+      </a>
+      
+      <a href="/#about" @click="open = false"
+         class="rounded-sm px-2 py-3 font-mono text-sm uppercase tracking-[0.12em] text-charcoal hover:bg-charcoal/5 hover:text-oak">
+        About
+      </a>
+      
+      <a href="/#projects" @click="open = false"
+         class="rounded-sm px-2 py-3 font-mono text-sm uppercase tracking-[0.12em] text-charcoal hover:bg-charcoal/5 hover:text-oak">
+        Projects
+      </a>
+      
+      <a href="/#contact" @click="open = false"
+         class="rounded-sm px-2 py-3 font-mono text-sm uppercase tracking-[0.12em] text-charcoal hover:bg-charcoal/5 hover:text-oak">
+        Contact
+      </a>
+      
+      <a href="/estimate" @click="open = false" class="btn-primary mt-2 w-full">Get a Quote</a>
+    </div>
+  </div>
+</header>
+<style>[x-cloak]{display:none!important}</style>
+
+  <main id="top" data-detail="project" data-slug="the-foundry-loft">
+    
+  
+  
+  
+  
+  
+  
+  <header class="relative overflow-hidden bg-charcoal pt-32 pb-16 text-concrete sm:pt-40 sm:pb-20">
+  <div class="absolute inset-0 blueprint-lines opacity-40" aria-hidden="true"></div>
+  <div class="absolute inset-x-0 bottom-0 h-px bg-oak/40" aria-hidden="true"></div>
+  <div class="container-page relative">
+    <p class="eyebrow" data-reveal>Interior Design</p>
+    <h1 class="t-hero mt-4 max-w-5xl" data-split data-split-delay="0.05">The Foundry Loft</h1>
+    <p class="mt-5 max-w-xl text-pretty text-lg text-concrete/70" data-reveal>Industrial bones, softened with warm minimalism.</p>
+    
+    <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-[0.12em] text-concrete/60" data-reveal>
+      <span>Kalyani Nagar, Pune</span><span>2024</span>
+    </div>
+    
+  </div>
+</header>
+
+  <section class="bg-concrete py-16 sm:py-20" x-data="{ lb: false, src: '' }">
+    <div class="container-page">
+      <!-- Cover -->
+      
+      <button type="button" class="block w-full overflow-hidden rounded-lg" data-reveal-img
+              @click="lb = true; src = 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=1800&amp;q=68'">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=1600&amp;q=68" srcset="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=1200&amp;q=68 480w, https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=1200&amp;q=68 768w, https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=1200&amp;q=68 1200w, https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=1200&amp;q=68 1600w"
+             sizes="100vw" alt="The Foundry Loft" loading="lazy" decoding="async"
+             class="aspect-[16/9] w-full cursor-zoom-in object-cover transition duration-700 ease-build hover:scale-[1.02]" />
+      </button>
+      
+
+      <!-- Description -->
+      
+      <div class="mx-auto mt-14 max-w-3xl" data-reveal>
+        <p class="eyebrow">The project</p>
+        <p class="mt-4 text-pretty text-xl leading-relaxed text-charcoal/85">An interior scheme for a converted foundry loft that leans into the raw structure — steel columns and concrete — while introducing warmth through timber, textile, and a restrained material palette.</p>
+      </div>
+      
+
+      <!-- Before / After — interactive drag-to-compare -->
+      
+
+      <!-- Gallery -->
+      
+      <div class="mt-16" data-reveal>
+        <p class="eyebrow">Gallery</p>
+        <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          
+          <button type="button" class="group overflow-hidden rounded-md" data-reveal-img
+                  @click="lb = true; src = 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=1800&amp;q=68'">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=800&amp;q=68" srcset="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=1200&amp;q=68 480w, https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=1200&amp;q=68 768w, https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=1200&amp;q=68 1200w, https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=1200&amp;q=68 1600w"
+                 sizes="(max-width: 640px) 100vw, 33vw" alt="The Foundry Loft — image 1"
+                 loading="lazy" decoding="async"
+                 class="aspect-[4/3] w-full cursor-zoom-in object-cover transition duration-700 ease-build group-hover:scale-[1.05]" />
+          </button>
+          
+          <button type="button" class="group overflow-hidden rounded-md" data-reveal-img
+                  @click="lb = true; src = 'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&amp;fit=crop&amp;w=1800&amp;q=68'">
+            <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&amp;fit=crop&amp;w=800&amp;q=68" srcset="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&amp;fit=crop&amp;w=1200&amp;q=68 480w, https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&amp;fit=crop&amp;w=1200&amp;q=68 768w, https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&amp;fit=crop&amp;w=1200&amp;q=68 1200w, https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&amp;fit=crop&amp;w=1200&amp;q=68 1600w"
+                 sizes="(max-width: 640px) 100vw, 33vw" alt="The Foundry Loft — image 2"
+                 loading="lazy" decoding="async"
+                 class="aspect-[4/3] w-full cursor-zoom-in object-cover transition duration-700 ease-build group-hover:scale-[1.05]" />
+          </button>
+          
+          <button type="button" class="group overflow-hidden rounded-md" data-reveal-img
+                  @click="lb = true; src = 'https://images.pexels.com/photos/259588/pexels-photo-259588.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1800'">
+            <img src="https://images.pexels.com/photos/259588/pexels-photo-259588.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" srcset="https://images.pexels.com/photos/259588/pexels-photo-259588.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 480w, https://images.pexels.com/photos/259588/pexels-photo-259588.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 768w, https://images.pexels.com/photos/259588/pexels-photo-259588.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 1200w, https://images.pexels.com/photos/259588/pexels-photo-259588.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 1600w"
+                 sizes="(max-width: 640px) 100vw, 33vw" alt="The Foundry Loft — image 3"
+                 loading="lazy" decoding="async"
+                 class="aspect-[4/3] w-full cursor-zoom-in object-cover transition duration-700 ease-build group-hover:scale-[1.05]" />
+          </button>
+          
+        </div>
+      </div>
+      
+
+      <!-- Testimonial -->
+      
+      <figure class="mx-auto mt-20 max-w-3xl text-center" data-reveal>
+        <svg viewBox="0 0 24 24" class="mx-auto h-8 w-8 text-oak" fill="currentColor"><path d="M9 7H5a2 2 0 00-2 2v4a2 2 0 002 2h2v2a2 2 0 01-2 2H4v2h1a4 4 0 004-4V9a2 2 0 00-2-2h1zm10 0h-4a2 2 0 00-2 2v4a2 2 0 002 2h2v2a2 2 0 01-2 2h-1v2h1a4 4 0 004-4V9a2 2 0 00-2-2h2z"/></svg>
+        <blockquote class="mt-5 text-pretty text-2xl font-500 leading-snug text-charcoal">“They understood the building better than we did and let it speak.”</blockquote>
+        
+        <figcaption class="mt-4 font-mono text-xs uppercase tracking-[0.14em] text-slate">— Owner, The Foundry Loft</figcaption>
+        
+      </figure>
+      
+    </div>
+
+    <!-- Lightbox -->
+    <div x-show="lb" x-cloak
+         x-transition:enter="transition ease-out duration-200"
+         x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+         x-transition:leave="transition ease-in duration-150"
+         x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
+         @click="lb = false" @keydown.escape.window="lb = false"
+         class="fixed inset-0 z-[70] grid place-items-center bg-charcoal/92 p-4 sm:p-8"
+         role="dialog" aria-modal="true" aria-label="Image viewer">
+      <img :src="src" class="lightbox-img rounded" alt="Enlarged project image" />
+      <button type="button" @click.stop="lb = false"
+              class="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-concrete/10 text-concrete transition hover:bg-concrete/20"
+              aria-label="Close image viewer">
+        <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </section>
+
+  
+  <section class="bg-charcoal py-20 text-concrete sm:py-24">
+    <div class="container-page">
+      <div class="flex items-end justify-between">
+        <p class="eyebrow" data-reveal>More projects</p>
+        <a href="/#projects" class="font-mono text-xs uppercase tracking-[0.12em] text-concrete/70 hover:text-oak" data-reveal>All work →</a>
+      </div>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        
+        <a href="/projects/copperleaf-residence" class="bracket-card group overflow-hidden rounded-md border border-concrete/10" data-reveal>
+          <div class="relative aspect-[4/3] overflow-hidden" data-reveal-img>
+            <img src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" srcset="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 480w, https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 768w, https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 1200w, https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 1600w"
+                 sizes="(max-width: 640px) 100vw, 33vw" alt="Copperleaf Residence" loading="lazy" decoding="async"
+                 class="h-full w-full object-cover transition duration-700 ease-build group-hover:scale-[1.05]" />
+            <span class="absolute left-3 top-3 rounded-sm bg-charcoal/70 px-2 py-0.5 font-mono text-[0.6rem] uppercase tracking-eyebrow text-concrete backdrop-blur">Interior Design</span>
+          </div>
+          <div class="p-5">
+            <h3 class="text-lg font-600">Copperleaf Residence</h3>
+          </div>
+        </a>
+        
+        <a href="/projects/slate-and-oak-apartment" class="bracket-card group overflow-hidden rounded-md border border-concrete/10" data-reveal>
+          <div class="relative aspect-[4/3] overflow-hidden" data-reveal-img>
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=700&amp;q=68" srcset="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=1200&amp;q=68 480w, https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=1200&amp;q=68 768w, https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=1200&amp;q=68 1200w, https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=1200&amp;q=68 1600w"
+                 sizes="(max-width: 640px) 100vw, 33vw" alt="Slate &amp; Oak Apartment" loading="lazy" decoding="async"
+                 class="h-full w-full object-cover transition duration-700 ease-build group-hover:scale-[1.05]" />
+            <span class="absolute left-3 top-3 rounded-sm bg-charcoal/70 px-2 py-0.5 font-mono text-[0.6rem] uppercase tracking-eyebrow text-concrete backdrop-blur">Interior Design</span>
+          </div>
+          <div class="p-5">
+            <h3 class="text-lg font-600">Slate &amp; Oak Apartment</h3>
+          </div>
+        </a>
+        
+        <a href="/projects/ridgeline-structural-frame" class="bracket-card group overflow-hidden rounded-md border border-concrete/10" data-reveal>
+          <div class="relative aspect-[4/3] overflow-hidden" data-reveal-img>
+            <img src="https://images.pexels.com/photos/159306/construction-site-build-construction-work-159306.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" srcset="https://images.pexels.com/photos/159306/construction-site-build-construction-work-159306.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 480w, https://images.pexels.com/photos/159306/construction-site-build-construction-work-159306.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 768w, https://images.pexels.com/photos/159306/construction-site-build-construction-work-159306.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 1200w, https://images.pexels.com/photos/159306/construction-site-build-construction-work-159306.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 1600w"
+                 sizes="(max-width: 640px) 100vw, 33vw" alt="Ridgeline Structural Frame" loading="lazy" decoding="async"
+                 class="h-full w-full object-cover transition duration-700 ease-build group-hover:scale-[1.05]" />
+            <span class="absolute left-3 top-3 rounded-sm bg-charcoal/70 px-2 py-0.5 font-mono text-[0.6rem] uppercase tracking-eyebrow text-concrete backdrop-blur">Construction</span>
+          </div>
+          <div class="p-5">
+            <h3 class="text-lg font-600">Ridgeline Structural Frame</h3>
+          </div>
+        </a>
+        
+      </div>
+    </div>
+  </section>
+  
+
+  <section class="relative overflow-hidden bg-charcoal py-20 text-concrete sm:py-28">
+  <div class="absolute inset-0 blueprint-lines opacity-30" aria-hidden="true"></div>
+  <div class="absolute inset-x-0 top-0 h-px bg-concrete/10" aria-hidden="true"></div>
+  <div class="container-page relative">
+    <p class="eyebrow" data-reveal>Start here</p>
+    <div class="mt-6 grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:items-end">
+      <h2 class="t-h2 max-w-3xl" data-split>
+        Thinking about a build, a renovation, or a redesign?
+      </h2>
+      <div data-reveal-group="right">
+        <p class="text-pretty text-concrete/70" data-reveal>
+          Tell us what you're planning. We'll give you an honest read on scope,
+          budget and timeline — no obligation, and no jargon.
+        </p>
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row" data-reveal>
+          <a href="/estimate" class="btn-oak" data-magnetic="0.3">Get a Quote</a>
+          <a href="/#projects" class="btn-ghost-light" data-magnetic="0.3">See Our Work</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="relative overflow-hidden bg-charcoal text-concrete">
+  <div class="container-page grid gap-12 py-16 md:grid-cols-[1.5fr_1fr_1fr] md:py-20">
+    <div>
+      <a href="/#top" class="wordmark-link items-center gap-2.5" aria-label="OneBuildSolution home">
+        <span class="brand-mark brand-mark--light" aria-hidden="true">O</span>
+        <span class="wordmark text-2xl">OneBuildSolution<span class="dot">.</span></span>
+      </a>
+      <p class="mt-5 max-w-sm text-pretty text-concrete/70">
+        We build the structure and design the space — integrated construction,
+        interior design and renovation from one accountable team.
+      </p>
+      <a href="/estimate" class="btn-oak mt-6" data-magnetic="0.3">Start a project</a>
+    </div>
+
+    <div>
+      <h3 class="eyebrow-steel text-concrete/60">Explore</h3>
+      <ul class="mt-4 space-y-3">
+        <li><a href="/#services" class="link-underline text-concrete/80 transition hover:text-oak">Services</a></li>
+        <li><a href="/#projects" class="link-underline text-concrete/80 transition hover:text-oak">Projects</a></li>
+        <li><a href="/about" class="link-underline text-concrete/80 transition hover:text-oak">About</a></li>
+        <li><a href="/team" class="link-underline text-concrete/80 transition hover:text-oak">Team</a></li>
+        <li><a href="/blog" class="link-underline text-concrete/80 transition hover:text-oak">Journal</a></li>
+        <li><a href="/contact" class="link-underline text-concrete/80 transition hover:text-oak">Contact</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="eyebrow-steel text-concrete/60">Get in touch</h3>
+      <ul class="mt-4 space-y-3 text-concrete/80">
+        <li><a href="mailto:hello@onebuildsolution.com" class="link-underline transition hover:text-oak">hello@onebuildsolution.com</a></li>
+        <li><a href="tel:+919876543210" class="link-underline transition hover:text-oak">+91 98765 43210</a></li>
+        <li class="text-concrete/60">Office No. 302, Foundry Business Park, Baner, Pune, Maharashtra 411045</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-concrete/10">
+    <div class="container-page flex flex-col items-center justify-between gap-3 py-6 sm:flex-row">
+      <p class="font-mono text-xs uppercase tracking-[0.12em] text-concrete/50">
+        © 2026 OneBuildSolution. All rights reserved.
+      </p>
+      <p class="font-mono text-xs uppercase tracking-[0.12em] text-concrete/40">
+        Structure &amp; Space, under one roof.
+      </p>
+    </div>
+  </div>
+</footer>
+
+  <button class="to-top" data-to-top type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <!-- Interactivity: Alpine.js (tabs, mobile nav, filters, hero divider) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+
+  <!-- Scroll motion: GSAP + ScrollTrigger, with Lenis smooth-scroll -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+
+  <script src="/static/js/config.js"></script>
+  <script src="/static/js/supabase.js" defer></script>
+  <script src="/static/js/main.js" defer></script>
+  <script src="/static/js/site.js" defer></script>
+  
+</body>
+</html>

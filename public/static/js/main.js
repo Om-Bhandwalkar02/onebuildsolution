@@ -36,7 +36,6 @@
   if (!window.Alpine) root.classList.add("no-alpine");
 
   initIntroLoader();
-  initContactForm();
 
   if (reduced) {
     root.classList.add("reduced-motion");
@@ -66,8 +65,8 @@
   initScrollUI();
   initAnchorScroll();
 
-  function initHeadingMasks() {
-    document.querySelectorAll(".t-hero, .t-h2, .t-h3").forEach(function (h) {
+  function initHeadingMasks(scope) {
+    (scope || document).querySelectorAll(".t-hero, .t-h2, .t-h3").forEach(function (h) {
       if (h.querySelector(".h-line") || h.closest("[data-no-mask]")) return;
       h.removeAttribute("data-reveal");
       h.removeAttribute("data-split");
@@ -127,9 +126,10 @@
     });
   }
 
-  function initTilt() {
+  function initTilt(scope) {
     if (isTouch()) return;
-    document.querySelectorAll("[data-tilt]").forEach(function (card) {
+    (scope || document).querySelectorAll("[data-tilt]:not([data-tilt-ready])").forEach(function (card) {
+      card.setAttribute("data-tilt-ready", "");
       card.addEventListener("mousemove", function (e) {
         var r = card.getBoundingClientRect();
         var px = (e.clientX - r.left) / r.width - 0.5;
@@ -169,13 +169,22 @@
   // so the default (pre-JS) state stays fully visible if this never runs.
   function initReveals() {
     var selector = "[data-reveal],[data-heading],[data-hero-item],[data-reveal-img],[data-mask],[data-curtain]";
-    document.querySelectorAll("[data-stagger]").forEach(function (group) {
-      var kids = group.querySelectorAll("[data-reveal],[data-reveal-img]");
-      Array.prototype.forEach.call(kids, function (k, i) {
-        k.style.transitionDelay = Math.min(i * 0.08, 0.48) + "s";
+    var pending = [];
+
+    function collect(scope) {
+      var groups = Array.prototype.slice.call(scope.querySelectorAll("[data-stagger]"));
+      if (scope.matches && scope.matches("[data-stagger]")) groups.push(scope);
+      groups.forEach(function (group) {
+        var kids = group.querySelectorAll("[data-reveal],[data-reveal-img]");
+        Array.prototype.forEach.call(kids, function (k, i) {
+          k.style.transitionDelay = Math.min(i * 0.08, 0.48) + "s";
+        });
       });
-    });
-    var pending = Array.prototype.slice.call(document.querySelectorAll(selector));
+      Array.prototype.forEach.call(scope.querySelectorAll(selector), function (el) {
+        if (!el.classList.contains("in") && pending.indexOf(el) === -1) pending.push(el);
+      });
+    }
+
     function check() {
       var vh = window.innerHeight;
       for (var i = pending.length - 1; i >= 0; i--) {
@@ -196,12 +205,30 @@
         });
       }
     }
+
+    collect(document);
     check();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
     window.addEventListener("load", function () {
       setTimeout(check, 100);
     });
+
+    // Lets site.js animate content it injects after the page has loaded.
+    window.OBS = window.OBS || {};
+    window.OBS.refresh = function (scope, instant) {
+      scope = scope || document;
+      initHeadingMasks(scope);
+      if (instant) {
+        scope.querySelectorAll(selector).forEach(function (el) {
+          el.classList.add("in");
+        });
+      }
+      collect(scope);
+      check();
+      if (hasGsap) initTilt(scope);
+      if (hasGsap && window.ScrollTrigger) window.ScrollTrigger.refresh();
+    };
   }
 
   function initIntroLoader() {
@@ -463,112 +490,6 @@
         }
         history.pushState(null, "", hash);
       });
-    });
-  }
-
-  function initContactForm() {
-    var EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-
-    function setError(form, field, message) {
-      var input = form.querySelector('[name="' + field + '"]');
-      var err = form.querySelector('[data-error-for="' + field + '"]');
-      if (input) {
-        input.classList.toggle("has-error", !!message);
-        if (message) input.setAttribute("aria-invalid", "true");
-        else input.removeAttribute("aria-invalid");
-      }
-      if (err) {
-        err.textContent = message || "";
-        err.hidden = !message;
-      }
-    }
-
-    function validate(form) {
-      var d = new FormData(form);
-      var ok = true;
-      var name = (d.get("name") || "").trim();
-      var email = (d.get("email") || "").trim();
-      var phone = (d.get("phone") || "").trim();
-      var type = (d.get("project_type") || "").trim();
-      var message = (d.get("message") || "").trim();
-
-      if (!name) {
-        setError(form, "name", "Please tell us your name.");
-        ok = false;
-      } else setError(form, "name", "");
-
-      if (!email) {
-        setError(form, "email", "An email address is required.");
-        ok = false;
-      } else if (!EMAIL_RE.test(email)) {
-        setError(form, "email", "That email address doesn't look right.");
-        ok = false;
-      } else setError(form, "email", "");
-
-      if (!phone) {
-        setError(form, "phone", "A phone number is required.");
-        ok = false;
-      } else if ((phone.match(/\d/g) || []).length < 7) {
-        setError(form, "phone", "That phone number doesn't look right.");
-        ok = false;
-      } else setError(form, "phone", "");
-
-      if (!type) {
-        setError(form, "project_type", "Please choose a project type.");
-        ok = false;
-      } else setError(form, "project_type", "");
-
-      if (message.length < 10) {
-        setError(form, "message", "Tell us a little more (at least 10 characters).");
-        ok = false;
-      } else setError(form, "message", "");
-
-      return ok;
-    }
-
-    document.addEventListener("input", function (e) {
-      var form = e.target.closest && e.target.closest("[data-contact-form]");
-      if (!form) return;
-      var name = e.target.getAttribute && e.target.getAttribute("name");
-      if (name) setError(form, name, "");
-    });
-
-    document.addEventListener("submit", async function (e) {
-      var form = e.target;
-      if (!form.matches || !form.matches("[data-contact-form]")) return;
-      e.preventDefault();
-      if (!validate(form)) {
-        var firstError = form.querySelector(".has-error");
-        if (firstError) firstError.focus();
-        return;
-      }
-      var wrapper = document.getElementById("contact-form-wrapper");
-      var btn = form.querySelector("[data-submit-btn]");
-      var label = form.querySelector("[data-submit-label]");
-      var original = label ? label.textContent : "";
-      if (btn) btn.disabled = true;
-      if (label) label.textContent = "Sending…";
-      try {
-        var resp = await fetch(form.action, {
-          method: "POST",
-          body: new FormData(form),
-          headers: { "X-Requested-With": "fetch" },
-        });
-        var html = await resp.text();
-        if (wrapper) {
-          wrapper.innerHTML = html;
-          var success = wrapper.querySelector("[data-contact-success]");
-          if (success) {
-            success.focus();
-            if (window.__lenis) window.__lenis.scrollTo(wrapper, { offset: -100 });
-            else wrapper.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
-          }
-        }
-      } catch (err) {
-        if (btn) btn.disabled = false;
-        if (label) label.textContent = original || "Send enquiry";
-        setError(form, "message", "Something went wrong sending your message. Please try again or email us directly.");
-      }
     });
   }
 })();

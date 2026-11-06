@@ -1,17 +1,6 @@
 # Environment
 .env
 .env.*
-!.env.example
-
-# Python
-__pycache__/
-*.py[cod]
-*.egg-info/
-.venv/
-venv/
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
 
 # Node / Tailwind
 node_modules/
@@ -28,13 +17,9 @@ Thumbs.db
 # Logs
 *.log
 
-# Local dev databases
-*.db
-*.sqlite3
-
 # Note: public/static/css/output.css IS committed so Vercel serves the compiled
-# stylesheet without a Node/Tailwind build step. Regenerate it with
-# `npm run build:css` after changing templates or the theme.
+# stylesheet without a build step. Regenerate it with `npm run build:css` after
+# changing markup or the theme.
 
 # Vercel
 .vercel

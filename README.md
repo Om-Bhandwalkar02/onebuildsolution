@@ -3,221 +3,179 @@
 Website for **OneBuildSolution**, a construction and interior design company in
 Pune, India. *"We build the structure. We design the space."*
 
-A single **FastAPI** app that renders **Jinja2** templates, styled with
-**Tailwind CSS**, animated with **GSAP + Lenis**, made interactive with
-**Alpine.js**, and edited through a **SQLAdmin** CMS at `/admin`. It is hosted on
-**Vercel** (as a Python function) with **Supabase** providing Postgres and file
-storage.
-
-> The public site also runs with **no database at all** — pages fall back to
-> bundled seed content — so you can preview the design before Supabase exists.
+A **static site on Vercel** with **Supabase as the entire backend** — no server
+of our own. Plain HTML, Tailwind CSS, Alpine.js and GSAP + Lenis on the front;
+Supabase Postgres, Auth and Storage behind it.
 
 ## Contents
 
-- [Architecture](#architecture)
+- [How it works](#how-it-works)
 - [Project structure](#project-structure)
-- [Local development](#local-development)
-- [Deploying: Supabase + Vercel](#deploying-supabase--vercel)
-- [Environment variables](#environment-variables)
+- [Setup: Supabase](#setup-supabase)
+- [Setup: Vercel](#setup-vercel)
 - [The CMS](#the-cms-admin)
-- [Database changes](#database-changes)
-- [Email](#email)
-- [Features](#features)
-- [Linting & formatting](#linting--formatting)
+- [Email alerts (optional)](#email-alerts-optional)
+- [Local development](#local-development)
+- [Editing the site](#editing-the-site)
+- [Plans and costs](#plans-and-costs)
 
-## Architecture
+## How it works
 
-| Concern        | Choice                                                         |
-|----------------|----------------------------------------------------------------|
-| App            | FastAPI + Jinja2 (one app, server-rendered)                    |
-| Hosting        | Vercel — Python function for the app, CDN for `public/`        |
-| Database       | Supabase Postgres, async SQLAlchemy 2.0 + asyncpg              |
-| Uploads        | Supabase Storage (public bucket)                               |
-| Migrations     | Alembic (also exported as SQL for the Supabase SQL editor)     |
-| CMS            | SQLAdmin at `/admin`                                           |
-| Styling        | Tailwind CSS 3, compiled to `public/static/css/output.css`     |
-| Email          | Resend or SMTP                                                 |
+| Concern     | Choice                                                                    |
+|-------------|---------------------------------------------------------------------------|
+| Hosting     | Vercel, serving the `public/` folder as static files                      |
+| Content     | Supabase Postgres (`services`, `projects`, `team_members`, `posts`)       |
+| Forms       | Browser inserts straight into Supabase (`contact_submissions`, `quote_requests`) |
+| CMS         | `/admin` — Supabase Auth login plus forms that read and write the tables  |
+| Images      | Supabase Storage (public `media` bucket)                                  |
+| Styling     | Tailwind CSS 3, compiled to `public/static/css/output.css`                |
 
-Static files live in `public/static/` and are served by Vercel's CDN, so CSS and
-JS never invoke the Python function. Locally the app serves the same folder.
+**Pages are pre-built HTML**, so they load fast, are indexable, and work even
+before Supabase is configured (they show the bundled starter content). When
+Supabase is connected, `site.js` swaps in the live content, and builds the pages
+for anything you add in the CMS (`/projects/<slug>`, `/services/<slug>`,
+`/blog/<slug>` fall back to a client-rendered page for records that don't have a
+pre-built file).
+
+**Security is Row Level Security.** The anon key in the browser can only read
+published content and *insert* leads. Only the user listed in `public.admins`
+can change content or read leads. The `service_role` key is never used here —
+**never put it in this repo.**
 
 ## Project structure
 
 ```
-app/
-  main.py            app, middleware, routers, admin mount
-  config.py          environment-driven settings
-  database.py        async engine (Supabase pooler aware)
-  models.py          SQLAlchemy models
-  content.py         data access, with seed-data fallback
-  seed_data.py       starter content (also the source of supabase/seed.sql)
-  estimator.py       quote wizard options and INR pricing
-  storage.py         Supabase Storage uploads
-  email_utils.py     Resend / SMTP notifications
-  admin.py           SQLAdmin views + login
-  admin_templates/   branded SQLAdmin base template
-  routers/           pages, services, projects, blog, estimate, contact
-  templates/         Jinja2 templates and partials
-public/static/       css/ (Tailwind source + compiled), js/
-alembic/             migrations
-supabase/            schema.sql, seed.sql, storage.sql (generated / one-off SQL)
-scripts/             export_supabase_sql.py
-pyproject.toml       ruff config + Vercel entrypoint
-vercel.json          region and cache headers
+public/                     everything Vercel serves
+  index.html, about.html, team.html, blog.html, contact.html, estimate.html ...
+  services/, projects/, blog/, estimate/    pre-built detail pages
+  project.html, service.html, post.html     client-rendered pages for new CMS records
+  admin/index.html          the CMS
+  sitemap.xml, robots.txt
+  static/
+    css/    input.css (Tailwind source), output.css (compiled), admin.css
+    js/     config.js   Supabase URL + anon key (edit this)
+            supabase.js minimal Supabase client (REST, Auth, Storage)
+            site.js     live content, forms, quote estimator
+            admin.js    the CMS
+            main.js     animation and scroll behaviour
+supabase/
+  setup.sql               tables, Row Level Security, storage bucket
+  seed.sql                starter content
+  functions/notify-lead/  optional email-alert Edge Function
+vercel.json               output folder, URL rewrites, headers
+tailwind.config.js        brand tokens
 ```
 
-## Local development
+## Setup: Supabase
 
-Requires Python 3.12+. Node is not needed — the compiled CSS is committed.
+1. Create a project at [supabase.com](https://supabase.com). Choose the region
+   nearest your visitors (**South Asia / Mumbai** for Pune).
+2. **SQL Editor** → paste [`supabase/setup.sql`](supabase/setup.sql) → **Run**.
+3. Paste [`supabase/seed.sql`](supabase/seed.sql) → **Run** for the starter
+   content (re-running does nothing).
+4. **Authentication → Users → Add user**: your email and a strong password, with
+   **Auto Confirm** ticked.
+5. **Authentication → Sign In / Providers** → turn **off** "Allow new users to
+   sign up".
+6. In the SQL Editor, make that user the admin (use your email):
 
-```bash
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements-dev.txt
-uvicorn app.main:app --reload
-```
+   ```sql
+   insert into public.admins (user_id)
+   select id from auth.users where email = 'you@example.com'
+   on conflict do nothing;
+   ```
 
-Open <http://localhost:8000>. With no `DATABASE_URL` the site serves seed content
-and `/admin` is off. To try the CMS locally without Supabase, create a `.env`:
+7. **Project Settings → API**: copy the **Project URL** and the **anon /
+   publishable** key into [`public/static/js/config.js`](public/static/js/config.js).
+   These two values are meant to be public.
 
-```
-DATABASE_URL=sqlite+aiosqlite:///./dev.db
-ADMIN_PASSWORD=choose-something
-```
-
-The tables and starter content are created on first boot (`AUTO_INIT_DB`).
-
-**Changing templates or the theme?** Rebuild the stylesheet:
-
-```bash
-npm install && npm run build:css      # or: npm run watch:css
-```
-
-Without Node, download the standalone Tailwind CLI (v3.4) and run:
-`tailwindcss -c tailwind.config.js -i public/static/css/input.css -o public/static/css/output.css --minify`
-
-## Deploying: Supabase + Vercel
-
-Do Supabase first, then Vercel.
-
-### 1. Supabase
-
-1. Create a project at [supabase.com](https://supabase.com). Pick the region
-   closest to your visitors (for Pune, **South Asia / Mumbai**) and save the
-   database password. A password of letters and digits avoids URL-encoding
-   problems later.
-2. **SQL Editor** → paste all of [`supabase/schema.sql`](supabase/schema.sql) →
-   **Run**. This creates the tables, enables Row Level Security, and records the
-   migration state for Alembic.
-3. Paste [`supabase/seed.sql`](supabase/seed.sql) → **Run** to load the starter
-   projects, services, team and posts (re-running does nothing).
-4. *(For CMS image uploads)* paste [`supabase/storage.sql`](supabase/storage.sql)
-   → **Run** to create the public `media` bucket.
-5. Click **Connect** at the top of the dashboard and copy the **Transaction
-   pooler** connection string (port **6543**). Use the pooler, not the "Direct
-   connection": Vercel can only reach Supabase over IPv4, and the pooler is the
-   IPv4 option. Replace `[YOUR-PASSWORD]` with the real password.
-6. *(For uploads)* **Project Settings → API**: copy the **Project URL** and the
-   **service_role** key. The service role key is a secret — it goes only into
-   Vercel's environment variables, never into the code or the browser.
-
-### 2. Vercel
+## Setup: Vercel
 
 1. Push this repository to GitHub, then **Add New → Project** in Vercel and
-   import it. Framework preset: **FastAPI** (auto-detected; **Other** also works). Leave build and output settings empty.
-2. Add the environment variables below (Settings → Environment Variables) for
-   **Production** *and* **Preview**.
-3. **Deploy.** Vercel installs `requirements.txt` and runs `app.main:app`
-   (configured in `pyproject.toml`). The function runs in Mumbai (`bom1`).
-4. Set `SITE_URL` to the final address (the `*.vercel.app` URL or your custom
-   domain), then redeploy. Add a custom domain under Settings → Domains.
-
-`/admin` stays **disabled** until `SECRET_KEY` and `ADMIN_PASSWORD` are changed
-from their placeholders — check the function logs if it returns 404.
-
-**Limits to know:** request bodies are capped at 4.5 MB on Vercel, so CMS image
-uploads are limited to 4 MB (pasting an image URL has no limit).
-
-## Environment variables
-
-Full annotated list in [`.env.example`](.env.example).
-
-| Variable | Required | Purpose |
-|----------|----------|---------|
-| `DATABASE_URL` | yes | Supabase **transaction pooler** string (port 6543) |
-| `SECRET_KEY` | yes | Signs the admin session cookie — long random value |
-| `ADMIN_USERNAME` / `ADMIN_PASSWORD` | yes | `/admin` login |
-| `SITE_URL` | yes | Public URL, used in the sitemap and structured data |
-| `CONTACT_EMAIL` / `CONTACT_PHONE` / `CONTACT_ADDRESS` | no | Shown on the site |
-| `EMAIL_TO` / `EMAIL_FROM` | no | Notification addresses |
-| `RESEND_API_KEY` *or* `SMTP_*` | no | Email backend; leads are saved without it |
-| `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` | no | CMS image uploads |
-| `SUPABASE_STORAGE_BUCKET` | no | Bucket name (default `media`) |
-
-Generate a secret: `python -c "import secrets; print(secrets.token_urlsafe(48))"`
+   import it.
+2. Leave the framework as **Other** and build settings empty — `vercel.json`
+   already sets `public` as the output folder.
+3. **Deploy.** Add your domain under Settings → Domains.
+4. Replace `https://onebuildsolution.com` in the HTML (`JSON-LD` block),
+   `public/sitemap.xml` and `public/robots.txt` if your final domain differs.
 
 ## The CMS (`/admin`)
 
-Log in with `ADMIN_USERNAME` / `ADMIN_PASSWORD`. Manage **Services**,
-**Projects**, **Team** and **Blog / News**, and review **Enquiries** and **Quote
-Requests** (read-only, exportable to CSV). Image fields accept a pasted URL or an
-uploaded file (stored in Supabase Storage).
+Open `/admin` on the live site and sign in with the user from step 4. You can
+add, edit and delete **Projects**, **Services**, **Team** and **Journal** posts
+(images can be pasted as a URL or uploaded to Storage), and read, export (CSV) or
+delete **Enquiries** and **Quotes**.
 
-## Database changes
+A signed-in user who isn't in `public.admins` sees "No admin access" and can't
+read or change anything — the database enforces it, not the page.
 
-Supabase's SQL editor is the setup path, but the schema is managed with
-**Alembic**, so future changes are migrations:
+Changes appear on the site immediately. New projects/services/posts get their
+own page automatically; their URLs are not in `sitemap.xml` until you add them.
 
-```bash
-# edit app/models.py, then:
-alembic revision --autogenerate -m "describe change"
-python scripts/export_supabase_sql.py      # refresh supabase/*.sql
-```
+## Email alerts (optional)
 
-Apply a new migration to Supabase by pasting the new statements from the
-regenerated `supabase/schema.sql`, or run `alembic upgrade head` with
-`DATABASE_URL` set to the **Session pooler** string (port 5432, IPv4) — Alembic
-uses a sync driver and can't use the transaction pooler.
+Leads are always saved and visible in `/admin`. To also get an email:
 
-Row Level Security is enabled on every table with no policies. The app connects
-directly to Postgres as the owning role (which bypasses RLS), so nothing changes
-for it, while Supabase's auto-generated Data API can read none of the lead data.
+1. Create a [Resend](https://resend.com) account and verify a sending domain.
+2. Deploy the function and set its secrets (Supabase CLI):
 
-## Email
+   ```bash
+   supabase functions deploy notify-lead --no-verify-jwt
+   supabase secrets set RESEND_API_KEY=... NOTIFY_TO=you@yourdomain.in \
+     NOTIFY_FROM="OneBuildSolution <hello@yourdomain.in>" WEBHOOK_SECRET=<random string>
+   ```
 
-On a successful contact or quote submission the owner (`EMAIL_TO`) is notified.
-Configure one backend: **Resend** (`RESEND_API_KEY`) or **SMTP** (`SMTP_HOST`,
-`SMTP_USERNAME`, `SMTP_PASSWORD`). Without either, submissions are still saved —
-check them in `/admin`.
+3. **Database → Webhooks → Create**: table `contact_submissions`, event
+   **Insert**, type **Supabase Edge Functions** → `notify-lead`, add header
+   `x-webhook-secret: <the same string>`. Repeat for `quote_requests`.
 
-## Features
+## Local development
 
-- Hero with an auto-sweeping structure↔design divider, parallax, and intro.
-- Smooth scrolling (Lenis + GSAP ScrollTrigger), staggered reveals, count-up
-  stats, scroll progress and scroll-spy navigation.
-- Filterable project grid; project pages with before/after compare slider and a
-  gallery lightbox.
-- **Get a Quote** — a four-step estimator (size → scope → package → contact) that
-  returns a ballpark range in ₹ with Indian digit grouping.
-- Contact form with inline validation, honeypot, and no-reload submit. Phone is
-  required on both forms.
-- Team page, blog, FAQ, branded 404, sitemap and `GeneralContractor` structured
-  data.
-- Responsive down to mobile; keyboard accessible; `prefers-reduced-motion` turns
-  all motion off; content stays visible if scripts or CDNs fail.
-
-## Linting & formatting
+No build step is needed to view the site; serve `public/` with any static server:
 
 ```bash
-ruff check app/ alembic/ scripts/
-ruff format app/ alembic/ scripts/
+npx serve public          # or: python -m http.server -d public 8000
 ```
+
+The static server won't apply `vercel.json`'s rewrites, so pages for
+CMS-created records (like `/projects/new-slug`) only work on Vercel or with
+`npx vercel dev`.
+
+## Editing the site
+
+- **Content** — use `/admin`.
+- **Brand colours / fonts** — `tailwind.config.js` and `public/static/css/input.css`.
+- **Markup** — edit the HTML in `public/`. The navigation and footer are repeated
+  in each page, so change them in every file (a find-and-replace works).
+- **Stylesheet** — after changing markup classes or the theme, rebuild it:
+
+  ```bash
+  npm install && npm run build:css       # or: npm run watch:css
+  ```
+
+  or with the standalone Tailwind CLI (v3.4):
+  `tailwindcss -c tailwind.config.js -i public/static/css/input.css -o public/static/css/output.css --minify`
+
+- **Quote prices** — the `BASE_RANGES`, `SCOPE_INCREMENT` and `PACKAGES` tables
+  at the top of the estimator section in `public/static/js/site.js`.
+- **Contact details** — phone, email and address live in the footer and contact
+  section of each page.
+
+## Plans and costs
+
+- **Vercel Hobby** is for personal, non-commercial use; a business site belongs
+  on **Pro** (about $20/month).
+- **Supabase Free** pauses the project after a week of inactivity, which would
+  take the content and forms offline until you resume it. **Pro** (about
+  $25/month) doesn't pause.
+
+Check both vendors' current pricing and terms before launch.
 
 ## Before you launch
 
-- [ ] `SECRET_KEY` and `ADMIN_PASSWORD` set to real values.
-- [ ] `/admin` loads and shows the seeded content.
-- [ ] Email configured; send a test enquiry and a test quote.
-- [ ] Replace placeholder copy and stock photos with real project content.
-- [ ] `CONTACT_*` set to the real phone, email and address.
-- [ ] `SITE_URL` set to the production address; custom domain added.
+- [ ] `config.js` has your Supabase URL and anon key.
+- [ ] `setup.sql` and `seed.sql` have run, sign-ups are disabled, you are in `admins`.
+- [ ] You can sign in to `/admin` and edit a project.
+- [ ] A test enquiry and a test quote appear under Enquiries / Quotes.
+- [ ] Replace placeholder copy, contact details and stock photos with real ones.
+- [ ] Domain added; canonical URL updated in the HTML, sitemap and robots.txt.

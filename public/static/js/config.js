@@ -1,0 +1,13 @@
+/* Public Supabase connection settings.
+ *
+ * Both values are safe to ship in the browser — access is enforced by Row Level
+ * Security (see supabase/setup.sql). Find them in the Supabase dashboard under
+ * Project Settings → API (Project URL, and the anon / publishable key).
+ *
+ * NEVER put the service_role / secret key here.
+ */
+window.OBS_CONFIG = {
+  supabaseUrl: "",
+  supabaseAnonKey: "",
+  storageBucket: "media",
+};

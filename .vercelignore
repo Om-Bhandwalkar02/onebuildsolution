@@ -1,13 +1,5 @@
 .venv
-venv
 node_modules
-tailwindcss.exe
 tailwindcss
-*.db
-*.sqlite3
-.env
-.env.*
-!.env.example
-__pycache__
-.ruff_cache
-.git
+tailwindcss.exe
+supabase
