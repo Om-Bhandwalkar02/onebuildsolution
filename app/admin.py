@@ -3,12 +3,13 @@
 Provides editable views for Service, Project, TeamMember and Post, plus a
 read-only view of ContactSubmission. Access is gated behind a username/password
 login (``ADMIN_USERNAME`` / ``ADMIN_PASSWORD``). Each image field can be filled
-by pasting a URL *or* by uploading a file, which is stored on Cloudinary.
+by pasting a URL *or* by uploading a file, which is stored in Supabase Storage.
 """
 
 from __future__ import annotations
 
 import logging
+import secrets
 from pathlib import Path
 
 from sqladmin import Admin, ModelView
@@ -37,7 +38,9 @@ class AdminAuth(AuthenticationBackend):
         form = await request.form()
         username = (form.get("username") or "").strip()
         password = form.get("password") or ""
-        if username == settings.ADMIN_USERNAME and password == settings.ADMIN_PASSWORD:
+        valid_user = secrets.compare_digest(username.encode(), settings.ADMIN_USERNAME.encode())
+        valid_pass = secrets.compare_digest(password.encode(), settings.ADMIN_PASSWORD.encode())
+        if valid_user and valid_pass:
             request.session["admin_authenticated"] = True
             return True
         return False
@@ -54,8 +57,10 @@ class _UploadMixin:
     """Adds optional file-upload fields that write to a URL column.
 
     Map ``upload_field_name -> url_column_name`` in ``upload_fields``. When a
-    file is provided it is stored on Cloudinary and the resulting URL is written
-    to the column; otherwise any pasted URL is kept.
+    file is provided it is stored in Supabase Storage and the resulting URL is
+    written to the column; otherwise any pasted URL is kept. Problems are
+    raised so SQLAdmin shows them on the form instead of saving silently
+    without the image.
     """
 
     upload_fields: dict[str, str] = {}
@@ -63,18 +68,23 @@ class _UploadMixin:
     async def on_model_change(self, data: dict, model, is_created: bool, request: Request) -> None:
         for upload_name, url_column in self.upload_fields.items():
             upload = data.pop(upload_name, None)
-            filename = getattr(upload, "filename", None)
-            if upload is not None and filename:
-                if not storage_available():
-                    log.warning(
-                        "Upload for %s ignored — CLOUDINARY_URL not set. Paste a URL instead.",
-                        url_column,
-                    )
-                    continue
-                try:
-                    data[url_column] = await upload_image(upload)
-                except Exception:  # noqa: BLE001
-                    log.exception("Cloudinary upload failed for %s", url_column)
+            if upload is None or not getattr(upload, "filename", None):
+                continue
+            if not storage_available():
+                raise RuntimeError(
+                    "Uploads need SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY to be set. "
+                    "Paste an image URL instead, or configure Supabase Storage."
+                )
+            try:
+                data[url_column] = await upload_image(upload)
+            except ValueError:
+                raise
+            except Exception as exc:
+                log.exception("Supabase upload failed for %s", url_column)
+                raise RuntimeError(
+                    "The image upload failed. Check that the storage bucket exists "
+                    "and the service role key is correct."
+                ) from exc
 
 
 class ServiceAdmin(_UploadMixin, ModelView, model=Service):

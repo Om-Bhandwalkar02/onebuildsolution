@@ -32,5 +32,9 @@ Thumbs.db
 *.db
 *.sqlite3
 
-# Note: app/static/css/output.css IS committed so the site renders without a
-# Node/Tailwind build step on deploy. Regenerate it with `npm run build:css`.
+# Note: public/static/css/output.css IS committed so Vercel serves the compiled
+# stylesheet without a Node/Tailwind build step. Regenerate it with
+# `npm run build:css` after changing templates or the theme.
+
+# Vercel
+.vercel

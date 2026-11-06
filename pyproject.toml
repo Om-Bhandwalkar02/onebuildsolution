@@ -11,3 +11,6 @@ select = ["E", "F", "W", "I"]
 
 [tool.ruff.format]
 quote-style = "double"
+
+[tool.vercel]
+entrypoint = "app.main:app"

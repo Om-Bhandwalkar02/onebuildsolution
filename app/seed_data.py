@@ -553,6 +553,86 @@ PROCESS = [
 # --------------------------------------------------------------------------
 # Database seeding
 # --------------------------------------------------------------------------
+def seed_rows() -> list[tuple[type, dict]]:
+    """Every starter row as ``(model class, column values)``.
+
+    The single source for both ``seed_database()`` and the generated
+    ``supabase/seed.sql`` (see ``scripts/export_supabase_sql.py``).
+    """
+    from .models import Post, Project, Service, TeamMember
+
+    rows: list[tuple[type, dict]] = []
+    for s in SERVICES:
+        rows.append(
+            (
+                Service,
+                {
+                    "name": s.name,
+                    "slug": s.slug,
+                    "tagline": s.tagline,
+                    "description": s.description,
+                    "image_url": s.image_url,
+                    "icon": s.icon,
+                    "order": s.order,
+                },
+            )
+        )
+    for p in PROJECTS:
+        rows.append(
+            (
+                Project,
+                {
+                    "title": p.title,
+                    "slug": p.slug,
+                    "category": p.category,
+                    "location": p.location,
+                    "year": p.year,
+                    "summary": p.summary,
+                    "description": p.description,
+                    "before_image_url": p.before_image_url,
+                    "after_image_url": p.after_image_url,
+                    "gallery_urls": p.gallery_urls,
+                    "testimonial": p.testimonial,
+                    "testimonial_author": p.testimonial_author,
+                    "is_featured": p.is_featured,
+                    "order": p.order,
+                },
+            )
+        )
+    for m in TEAM:
+        rows.append(
+            (
+                TeamMember,
+                {
+                    "name": m.name,
+                    "role": m.role,
+                    "bio": m.bio,
+                    "photo_url": m.photo_url,
+                    "order": m.order,
+                },
+            )
+        )
+    for post in POSTS:
+        rows.append(
+            (
+                Post,
+                {
+                    "title": post.title,
+                    "slug": post.slug,
+                    "excerpt": post.excerpt,
+                    "body": post.body,
+                    "cover_image_url": post.cover_image_url,
+                    "author": post.author,
+                    "is_published": post.is_published,
+                    # "March 2026" -> a real date, so seeded posts sort
+                    # chronologically rather than all sharing the insert time.
+                    "published_at": datetime.strptime(post.published_at, "%B %Y"),
+                },
+            )
+        )
+    return rows
+
+
 async def seed_database() -> None:
     """Populate an empty database with the starter content above.
 
@@ -561,67 +641,14 @@ async def seed_database() -> None:
     from sqlalchemy import select
 
     from .database import async_session_maker
-    from .models import Post, Project, Service, TeamMember
+    from .models import Service
 
     if async_session_maker is None:
         return
 
     async with async_session_maker() as session:
-        existing = await session.scalar(select(Service).limit(1))
-        if existing is not None:
+        if await session.scalar(select(Service).limit(1)) is not None:
             return
-
-        for s in SERVICES:
-            session.add(
-                Service(
-                    name=s.name,
-                    slug=s.slug,
-                    tagline=s.tagline,
-                    description=s.description,
-                    image_url=s.image_url,
-                    icon=s.icon,
-                    order=s.order,
-                )
-            )
-        for p in PROJECTS:
-            session.add(
-                Project(
-                    title=p.title,
-                    slug=p.slug,
-                    category=p.category,
-                    location=p.location,
-                    year=p.year,
-                    summary=p.summary,
-                    description=p.description,
-                    before_image_url=p.before_image_url,
-                    after_image_url=p.after_image_url,
-                    gallery_urls=p.gallery_urls,
-                    testimonial=p.testimonial,
-                    testimonial_author=p.testimonial_author,
-                    is_featured=p.is_featured,
-                    order=p.order,
-                )
-            )
-        for m in TEAM:
-            session.add(
-                TeamMember(
-                    name=m.name, role=m.role, bio=m.bio, photo_url=m.photo_url, order=m.order
-                )
-            )
-        for post in POSTS:
-            session.add(
-                Post(
-                    title=post.title,
-                    slug=post.slug,
-                    excerpt=post.excerpt,
-                    body=post.body,
-                    cover_image_url=post.cover_image_url,
-                    author=post.author,
-                    is_published=post.is_published,
-                    # Parse the seed's display string ("March 2026") into a real
-                    # date so seeded posts sort chronologically instead of all
-                    # landing on the moment the database was first seeded.
-                    published_at=datetime.strptime(post.published_at, "%B %Y"),
-                )
-            )
+        for model, values in seed_rows():
+            session.add(model(**values))
         await session.commit()

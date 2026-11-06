@@ -62,11 +62,32 @@ class Settings(BaseSettings):
     SMTP_PASSWORD: str | None = None
     SMTP_USE_TLS: bool = True
 
-    # --- Media storage (Cloudinary) for SQLAdmin image uploads -----------
-    CLOUDINARY_URL: str | None = None  # cloudinary://<key>:<secret>@<cloud>
-    CLOUDINARY_FOLDER: str = "onebuildsolution"
+    # --- Media storage (Supabase Storage) for SQLAdmin image uploads ------
+    # SUPABASE_URL is the project URL (https://<ref>.supabase.co). The service
+    # role key is a server-side secret: it is only ever sent from this app to
+    # Supabase and must never be exposed to the browser.
+    SUPABASE_URL: str | None = None
+    SUPABASE_SERVICE_ROLE_KEY: str | None = None
+    SUPABASE_STORAGE_BUCKET: str = "media"
+
+    # Set automatically by Vercel ("1") at build and run time.
+    VERCEL: str | None = None
 
     # ---------------------------------------------------------------------
+    @property
+    def on_vercel(self) -> bool:
+        return bool(self.VERCEL)
+
+    @property
+    def insecure_defaults(self) -> list[str]:
+        """Names of secrets still set to their shipped placeholder values."""
+        found = []
+        if self.SECRET_KEY.startswith("change-me"):
+            found.append("SECRET_KEY")
+        if self.ADMIN_PASSWORD in {"change-me", "admin", "admin123", "password"}:
+            found.append("ADMIN_PASSWORD")
+        return found
+
     @property
     def database_configured(self) -> bool:
         return bool(self.DATABASE_URL)
@@ -75,8 +96,9 @@ class Settings(BaseSettings):
     def async_database_url(self) -> str | None:
         """Return DATABASE_URL normalised to an asyncpg driver URL.
 
-        Railway/Heroku hand out ``postgres://`` and ``postgresql://`` URLs;
-        SQLAlchemy's async engine needs the ``postgresql+asyncpg://`` form.
+        Supabase hands out ``postgresql://`` URLs; SQLAlchemy's async engine
+        needs the ``postgresql+asyncpg://`` form. Query parameters that
+        libpq/Prisma-style URLs carry but asyncpg rejects are dropped.
         """
         url = self.DATABASE_URL
         if not url:
@@ -85,10 +107,10 @@ class Settings(BaseSettings):
             url = "postgresql+asyncpg://" + url[len("postgres://") :]
         elif url.startswith("postgresql://"):
             url = "postgresql+asyncpg://" + url[len("postgresql://") :]
-        # Strip a libpq-style sslmode query param asyncpg doesn't understand.
         if "?" in url:
             base, _, query = url.partition("?")
-            params = [p for p in query.split("&") if not p.startswith("sslmode=")]
+            unsupported = ("sslmode=", "pgbouncer=", "connection_limit=", "pool_timeout=")
+            params = [p for p in query.split("&") if not p.startswith(unsupported)]
             url = base + (("?" + "&".join(params)) if params else "")
         return url
 

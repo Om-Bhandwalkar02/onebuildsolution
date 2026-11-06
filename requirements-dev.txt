@@ -1,3 +1,8 @@
-# Development-only tooling (linting/formatting). Not needed to run the app.
+# Local development and maintenance tooling. Not installed on Vercel.
 -r requirements.txt
-ruff>=0.16
+
+uvicorn[standard]>=0.30     # local dev server
+aiosqlite>=0.20             # run the full app locally on a SQLite file
+alembic>=1.13               # schema migrations
+psycopg2-binary>=2.9        # sync driver used by Alembic
+ruff>=0.16                  # lint + format
