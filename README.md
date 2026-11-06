@@ -1,263 +1,181 @@
 # OneBuildSolution
 
-Production website for **OneBuildSolution** — a construction & interior design
-company. *"We build the structure. We design the space."*
+Website for **OneBuildSolution**, a construction and interior design company in
+Pune, India. *"We build the structure. We design the space."*
 
-A single monolithic **FastAPI** app that renders **Jinja2** templates, styled
-with **Tailwind CSS**, animated with **GSAP + ScrollTrigger + Lenis**, made
-interactive with **Alpine.js**, backed by **PostgreSQL** (async SQLAlchemy +
-Alembic), and edited through a **SQLAdmin** CMS at `/admin`.
+A **static site on Vercel** with **Supabase as the entire backend** — no server
+of our own. Plain HTML, Tailwind CSS, Alpine.js and GSAP + Lenis on the front;
+Supabase Postgres, Auth and Storage behind it.
 
-> The homepage runs and looks fully designed **without a database** — route
-> handlers fall back to bundled seed content — so you can review the design
-> before Postgres is wired up.
+## Contents
 
----
-
-## Table of contents
-- [Tech stack](#tech-stack)
+- [How it works](#how-it-works)
 - [Project structure](#project-structure)
-- [Quick start (local)](#quick-start-local)
-- [Rebuilding the CSS](#rebuilding-the-css)
-- [Database & migrations](#database--migrations)
-- [The CMS (`/admin`)](#the-cms-admin)
-- [Email notifications](#email-notifications)
-- [Image uploads](#image-uploads)
-- [Deploying to Railway](#deploying-to-railway)
-- [Environment variables](#environment-variables)
-- [Accessibility & performance](#accessibility--performance)
-- [Before you launch](#before-you-launch)
+- [Setup: Supabase](#setup-supabase)
+- [Setup: Vercel](#setup-vercel)
+- [The CMS](#the-cms-admin)
+- [Email alerts (optional)](#email-alerts-optional)
+- [Local development](#local-development)
+- [Editing the site](#editing-the-site)
+- [Plans and costs](#plans-and-costs)
 
----
+## How it works
 
-## Tech stack
+| Concern     | Choice                                                                    |
+|-------------|---------------------------------------------------------------------------|
+| Hosting     | Vercel, serving the `public/` folder as static files                      |
+| Content     | Supabase Postgres (`services`, `projects`, `team_members`, `posts`)       |
+| Forms       | Browser inserts straight into Supabase (`contact_submissions`, `quote_requests`) |
+| CMS         | `/admin` — Supabase Auth login plus forms that read and write the tables  |
+| Images      | Supabase Storage (public `media` bucket)                                  |
+| Styling     | Tailwind CSS 3, compiled to `public/static/css/output.css`                |
 
-| Concern        | Choice                                              |
-|----------------|-----------------------------------------------------|
-| Web framework  | FastAPI (Jinja2 templates, one app)                 |
-| Styling        | Tailwind CSS, compiled via the Tailwind CLI         |
-| Interactivity  | Alpine.js (tabs, mobile nav, filters, hero divider) |
-| Scroll motion  | GSAP + ScrollTrigger, Lenis smooth-scroll (CDN)     |
-| Database       | PostgreSQL, async SQLAlchemy 2.0 + asyncpg          |
-| Migrations     | Alembic                                             |
-| CMS            | SQLAdmin at `/admin` (auth-protected)               |
-| Email          | Resend **or** SMTP                                   |
-| Media uploads  | Cloudinary                                          |
-| Deploy target  | Railway (single service + Postgres plugin)          |
+**Pages are pre-built HTML**, so they load fast, are indexable, and work even
+before Supabase is configured (they show the bundled starter content). When
+Supabase is connected, `site.js` swaps in the live content, and builds the pages
+for anything you add in the CMS (`/projects/<slug>`, `/services/<slug>`,
+`/blog/<slug>` fall back to a client-rendered page for records that don't have a
+pre-built file).
+
+**Security is Row Level Security.** The anon key in the browser can only read
+published content and *insert* leads. Only the user listed in `public.admins`
+can change content or read leads. The `service_role` key is never used here —
+**never put it in this repo.**
 
 ## Project structure
 
 ```
-app/
-  main.py              # app entry point, routers, middleware, admin mount
-  config.py            # env-driven settings
-  database.py          # async engine + session (optional / graceful no-DB)
-  models.py            # SQLAlchemy models
-  content.py           # data access with seed-data fallback
-  seed_data.py         # bundled starter content + DB seeding
-  media.py             # verified image URLs + responsive-image helpers
-  email_utils.py       # Resend / SMTP notifications
-  storage.py           # Cloudinary uploads for the CMS
-  admin.py             # SQLAdmin views + auth
-  templating.py        # shared Jinja2 env + globals
-  routers/             # pages, services, projects, contact
-  templates/           # base, pages, partials/ (hero, sections, form, …)
+public/                     everything Vercel serves
+  index.html, about.html, team.html, blog.html, contact.html, estimate.html ...
+  services/, projects/, blog/, estimate/    pre-built detail pages
+  project.html, service.html, post.html     client-rendered pages for new CMS records
+  admin/index.html          the CMS
+  sitemap.xml, robots.txt
   static/
-    css/input.css      # Tailwind source
-    css/output.css     # compiled (committed — no build step needed to deploy)
-    js/main.js         # GSAP/Lenis/Alpine wiring + contact-form fetch
-alembic/               # migrations
-requirements.txt  package.json  tailwind.config.js  .env.example  Procfile  railway.json
+    css/    input.css (Tailwind source), output.css (compiled), admin.css
+    js/     config.js   Supabase URL + anon key (edit this)
+            supabase.js minimal Supabase client (REST, Auth, Storage)
+            site.js     live content, forms, quote estimator
+            admin.js    the CMS
+            main.js     animation and scroll behaviour
+supabase/
+  setup.sql               tables, Row Level Security, storage bucket
+  seed.sql                starter content
+  functions/notify-lead/  optional email-alert Edge Function
+vercel.json               output folder, URL rewrites, headers
+tailwind.config.js        brand tokens
 ```
 
-## Quick start (local)
+## Setup: Supabase
 
-Requires **Python 3.11+** (3.12 recommended). Node is **not** required — the
-compiled `output.css` is committed.
+1. Create a project at [supabase.com](https://supabase.com). Choose the region
+   nearest your visitors (**South Asia / Mumbai** for Pune).
+2. **SQL Editor** → paste [`supabase/setup.sql`](supabase/setup.sql) → **Run**.
+3. Paste [`supabase/seed.sql`](supabase/seed.sql) → **Run** for the starter
+   content (re-running does nothing).
+4. **Authentication → Users → Add user**: your email and a strong password, with
+   **Auto Confirm** ticked.
+5. **Authentication → Sign In / Providers** → turn **off** "Allow new users to
+   sign up".
+6. In the SQL Editor, make that user the admin (use your email):
 
-```bash
-# 1. Create a virtual environment and install dependencies
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-
-# 2. (Optional) create a .env — the site runs fine without one
-cp .env.example .env
-
-# 3. Run it
-uvicorn app.main:app --reload
-```
-
-Open <http://localhost:8000>. With no `DATABASE_URL`, the site serves seed
-content and `/admin` is disabled — perfect for reviewing the design.
-
-## Rebuilding the CSS
-
-`output.css` is committed, so you only need this if you change templates or the
-theme. Two options:
-
-**With Node:**
-```bash
-npm install
-npm run build:css      # or: npm run watch:css
-```
-
-**Without Node** (uses the standalone Tailwind CLI binary):
-```bash
-# download tailwindcss(.exe) for your OS from the Tailwind releases page, then:
-./tailwindcss -c ./tailwind.config.js -i ./app/static/css/input.css -o ./app/static/css/output.css --minify
-```
-
-## Database & migrations
-
-The app works with **or without** a database.
-
-- **No `DATABASE_URL`** → seed content, `/admin` off. Good for design review.
-- **With `DATABASE_URL`** → live data + CMS.
-
-`DATABASE_URL` may be `postgres://`, `postgresql://`, or
-`postgresql+asyncpg://`; it is normalised automatically.
-
-**Schema options:**
-
-1. **Auto (default):** on startup the app creates tables and seeds starter
-   content (`AUTO_INIT_DB=true`). Zero-config; great for a first deploy.
-2. **Alembic (recommended for production):** set `AUTO_INIT_DB=false` and run:
-   ```bash
-   alembic upgrade head
+   ```sql
+   insert into public.admins (user_id)
+   select id from auth.users where email = 'you@example.com'
+   on conflict do nothing;
    ```
-   To generate new migrations after changing models:
-   ```bash
-   alembic revision --autogenerate -m "describe change"
-   ```
-   > If you use Alembic, run `alembic upgrade head` **before** the app first
-   > boots (or keep `AUTO_INIT_DB=false`) to avoid table-already-exists clashes.
+
+7. **Project Settings → API**: copy the **Project URL** and the **anon /
+   publishable** key into [`public/static/js/config.js`](public/static/js/config.js).
+   These two values are meant to be public.
+
+## Setup: Vercel
+
+1. Push this repository to GitHub, then **Add New → Project** in Vercel and
+   import it.
+2. Leave the framework as **Other** and build settings empty — `vercel.json`
+   already sets `public` as the output folder.
+3. **Deploy.** Add your domain under Settings → Domains.
+4. Replace `https://onebuildsolution.com` in the HTML (`JSON-LD` block),
+   `public/sitemap.xml` and `public/robots.txt` if your final domain differs.
 
 ## The CMS (`/admin`)
 
-Mounted only when a database is configured. Log in with `ADMIN_USERNAME` /
-`ADMIN_PASSWORD`. You can manage **Services**, **Projects** and **Team**, and
-review **Enquiries** (contact submissions, read-only) — export them to CSV.
+Open `/admin` on the live site and sign in with the user from step 4. You can
+add, edit and delete **Projects**, **Services**, **Team** and **Journal** posts
+(images can be pasted as a URL or uploaded to Storage), and read, export (CSV) or
+delete **Enquiries** and **Quotes**.
 
-**⚠️ Change `ADMIN_USERNAME`, `ADMIN_PASSWORD` and `SECRET_KEY` before launch.**
+A signed-in user who isn't in `public.admins` sees "No admin access" and can't
+read or change anything — the database enforces it, not the page.
 
-## Email notifications
+Changes appear on the site immediately. New projects/services/posts get their
+own page automatically; their URLs are not in `sitemap.xml` until you add them.
 
-On a successful contact submission the owner (`EMAIL_TO`) is notified. Configure
-**one** backend:
+## Email alerts (optional)
 
-- **Resend:** set `RESEND_API_KEY` (and a verified `EMAIL_FROM` domain).
-- **SMTP:** set `SMTP_HOST` / `SMTP_PORT` / `SMTP_USERNAME` / `SMTP_PASSWORD`.
+Leads are always saved and visible in `/admin`. To also get an email:
 
-If neither is set, submissions are still saved; the email step is logged and
-skipped. Email sending never blocks or fails the user's request.
+1. Create a [Resend](https://resend.com) account and verify a sending domain.
+2. Deploy the function and set its secrets (Supabase CLI):
 
-## Image uploads
-
-The starter photography hot-links Pexels/Unsplash CDN URLs (free for commercial
-use). To use the client's own photos, either **paste an image URL** into any
-image field in the CMS, or **upload a file** — uploads go to **Cloudinary**
-(set `CLOUDINARY_URL`). Railway's filesystem is ephemeral, so local-disk uploads
-are intentionally not supported.
-
-## Deploying to Railway
-
-1. Push this repo to GitHub and create a Railway project from it.
-2. Add the **PostgreSQL** plugin. In the web service's Variables tab, add a
-   variable named `DATABASE_URL` and set its value to a **reference** to the
-   Postgres service's own `DATABASE_URL` (Railway's "Add Reference" picker) —
-   this isn't always wired automatically and the app falls back to seed data
-   (with `/admin` disabled) until it is.
-3. Set service variables (see below): at minimum `SECRET_KEY`,
-   `ADMIN_USERNAME`, `ADMIN_PASSWORD`, and your email vars.
-4. Start command (already in `Procfile` / `railway.json`):
+   ```bash
+   supabase functions deploy notify-lead --no-verify-jwt
+   supabase secrets set RESEND_API_KEY=... NOTIFY_TO=you@yourdomain.in \
+     NOTIFY_FROM="OneBuildSolution <hello@yourdomain.in>" WEBHOOK_SECRET=<random string>
    ```
-   uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips=*
-   ```
-   `--proxy-headers` is required — without it, Uvicorn doesn't trust Railway's
-   `X-Forwarded-Proto` header, so any absolute URLs the app generates (e.g.
-   SQLAdmin's own CSS/JS) come out as `http://` on an `https://` page and get
-   silently blocked as mixed content, leaving `/admin` completely unstyled.
-5. Health check: `/healthz`.
 
-No build step is required (compiled CSS is committed). Nixpacks installs
-`requirements.txt` from `.python-version` (3.12); `nixpacks.toml` forces the
-Python provider explicitly, since auto-detection can otherwise pick Node
-(triggered by the root `package.json`, used only for the optional local
-Tailwind CLI) and skip installing Python dependencies entirely.
+3. **Database → Webhooks → Create**: table `contact_submissions`, event
+   **Insert**, type **Supabase Edge Functions** → `notify-lead`, add header
+   `x-webhook-secret: <the same string>`. Repeat for `quote_requests`.
 
-## Environment variables
+## Local development
 
-See [`.env.example`](.env.example) for the full annotated list. The essentials:
-
-| Variable | Purpose |
-|----------|---------|
-| `SECRET_KEY` | Session signing — **set a long random value** |
-| `DATABASE_URL` | Postgres connection (Railway injects this) |
-| `AUTO_INIT_DB` | Auto create+seed on boot (default `true`) |
-| `ADMIN_USERNAME` / `ADMIN_PASSWORD` | `/admin` login |
-| `EMAIL_TO` / `EMAIL_FROM` | Contact notification addresses |
-| `RESEND_API_KEY` *or* `SMTP_*` | Email backend |
-| `CLOUDINARY_URL` | CMS image uploads |
-| `CONTACT_EMAIL` / `CONTACT_PHONE` / `CONTACT_ADDRESS` | Shown on the site |
-
-## Interactive features
-
-- **Signature hero** — draggable structure↔design divider (native range input →
-  clip-path reveal), with light parallax on the background layers.
-- **Smooth scrolling** — Lenis wired into GSAP's ticker (includes Lenis's
-  required CSS so it never fights the browser), with a scroll-progress bar,
-  scroll-spy nav highlighting, and a back-to-top button.
-- **Scroll motion** — staggered section entrances, image scale-in reveals,
-  count-up stats, and a process timeline whose connector draws in on scroll.
-- **Projects** — Alpine category filter; each project page has an interactive
-  **before/after drag-to-compare** slider and a **click-to-zoom lightbox**.
-- **FAQ** — accessible accordion (pure-CSS grid collapse, no extra plugin).
-- **Contact** — inline-validated form that submits via `fetch()` (no reload),
-  swapping to a success or error state.
-
-All of the above respect `prefers-reduced-motion` and degrade gracefully if the
-animation CDNs are unavailable.
-
-## SEO
-
-- `/sitemap.xml` — generated from live content (static pages + every service and
-  project slug); `robots.txt` points at it.
-- **Structured data** — `GeneralContractor` JSON-LD (name, contact, address,
-  services) on every page for rich local-search results.
-- Per-page `<title>` / meta description and Open Graph tags.
-
-Set `SITE_URL` to the production domain so the sitemap and structured data emit
-absolute URLs.
-
-## Linting & formatting
+No build step is needed to view the site; serve `public/` with any static server:
 
 ```bash
-pip install -r requirements-dev.txt
-ruff check app/ alembic/
-ruff format app/ alembic/
+npx serve public          # or: python -m http.server -d public 8000
 ```
 
-Configuration lives in `pyproject.toml`.
+The static server won't apply `vercel.json`'s rewrites, so pages for
+CMS-created records (like `/projects/new-slug`) only work on Vercel or with
+`npx vercel dev`.
 
-## Accessibility & performance
+## Editing the site
 
-- Fully responsive; the hero divider and nav adapt down to mobile (hamburger).
-- Keyboard-accessible: visible focus rings, the hero range slider and project
-  filters are operable without a mouse.
-- **`prefers-reduced-motion` is respected everywhere** — with it set, the site
-  skips straight to the final state with no motion (and no Lenis).
-- Images are lazy-loaded (except the hero) with `srcset`; animations use
-  transforms only, so there's no layout shift.
-- If the animation CDNs fail to load, the page still renders fully (content is
-  only hidden once JS confirms it can animate it).
+- **Content** — use `/admin`.
+- **Brand colours / fonts** — `tailwind.config.js` and `public/static/css/input.css`.
+- **Markup** — edit the HTML in `public/`. The navigation and footer are repeated
+  in each page, so change them in every file (a find-and-replace works).
+- **Stylesheet** — after changing markup classes or the theme, rebuild it:
+
+  ```bash
+  npm install && npm run build:css       # or: npm run watch:css
+  ```
+
+  or with the standalone Tailwind CLI (v3.4):
+  `tailwindcss -c tailwind.config.js -i public/static/css/input.css -o public/static/css/output.css --minify`
+
+- **Quote prices** — the `BASE_RANGES`, `SCOPE_INCREMENT` and `PACKAGES` tables
+  at the top of the estimator section in `public/static/js/site.js`.
+- **Contact details** — phone, email and address live in the footer and contact
+  section of each page.
+
+## Plans and costs
+
+- **Vercel Hobby** is for personal, non-commercial use; a business site belongs
+  on **Pro** (about $20/month).
+- **Supabase Free** pauses the project after a week of inactivity, which would
+  take the content and forms offline until you resume it. **Pro** (about
+  $25/month) doesn't pause.
+
+Check both vendors' current pricing and terms before launch.
 
 ## Before you launch
 
-- [ ] Set `SECRET_KEY`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`.
-- [ ] Provision Postgres and confirm `/admin` loads.
-- [ ] Configure email (`RESEND_API_KEY` or `SMTP_*`) and send a test enquiry.
-- [ ] Replace placeholder copy and swap in the client's real project photos.
-- [ ] Update `CONTACT_EMAIL` / `CONTACT_PHONE` / `CONTACT_ADDRESS`.
-- [ ] (Optional) Set `CLOUDINARY_URL` if staff will upload images.
-- [ ] Point the client's domain at the Railway service.
+- [ ] `config.js` has your Supabase URL and anon key.
+- [ ] `setup.sql` and `seed.sql` have run, sign-ups are disabled, you are in `admins`.
+- [ ] You can sign in to `/admin` and edit a project.
+- [ ] A test enquiry and a test quote appear under Enquiries / Quotes.
+- [ ] Replace placeholder copy, contact details and stock photos with real ones.
+- [ ] Domain added; canonical URL updated in the HTML, sitemap and robots.txt.

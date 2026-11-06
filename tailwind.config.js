@@ -1,8 +1,8 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
-    "./app/templates/**/*.html",
-    "./app/static/js/**/*.js",
+    "./public/**/*.html",
+    "./public/static/js/**/*.js",
   ],
   theme: {
     extend: {
