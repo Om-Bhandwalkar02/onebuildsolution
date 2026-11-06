@@ -163,12 +163,23 @@
 
   /* ------------------------------------------------------ detail pages --- */
 
-  function pageHeader(eyebrow, heading, sub, meta) {
+  function breadcrumbs(items) {
+    if (!items) return "";
+    return (
+      '<nav aria-label="Breadcrumb" class="mb-6 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-concrete/55" data-reveal><ol class="flex flex-wrap items-center gap-x-2 gap-y-1">' +
+      items.map(function (c, i) {
+        if (i === items.length - 1) return '<li aria-current="page" class="text-concrete/85">' + esc(c[0]) + "</li>";
+        return '<li><a href="' + c[1] + '" class="transition hover:text-oak">' + esc(c[0]) + '</a></li><li aria-hidden="true">/</li>';
+      }).join("") + "</ol></nav>"
+    );
+  }
+
+  function pageHeader(eyebrow, heading, sub, meta, crumbs) {
     return (
       '<header class="relative overflow-hidden bg-charcoal pt-32 pb-16 text-concrete sm:pt-40 sm:pb-20">' +
       '<div class="absolute inset-0 blueprint-lines opacity-40" aria-hidden="true"></div>' +
       '<div class="absolute inset-x-0 bottom-0 h-px bg-oak/40" aria-hidden="true"></div>' +
-      '<div class="container-page relative">' +
+      '<div class="container-page relative">' + breadcrumbs(crumbs) +
       (eyebrow ? '<p class="eyebrow" data-reveal>' + esc(eyebrow) + "</p>" : "") +
       '<h1 class="t-hero mt-4 max-w-5xl" data-split data-split-delay="0.05">' + esc(heading) + "</h1>" +
       (sub ? '<p class="mt-5 max-w-xl text-pretty text-lg text-concrete/70" data-reveal>' + esc(sub) + "</p>" : "") +
@@ -201,7 +212,7 @@
       .sort(function (a, b) { return (b.category === p.category) - (a.category === p.category); })
       .slice(0, 3);
 
-    var html = pageHeader(CATEGORY_LABEL[p.category] || p.category, p.title, p.summary, [p.location, p.year].filter(Boolean));
+    var html = pageHeader(CATEGORY_LABEL[p.category] || p.category, p.title, p.summary, [p.location, p.year].filter(Boolean), [["Home", "/"], ["Projects", "/#projects"], [p.title]]);
     html += '<section class="bg-concrete py-16 sm:py-20" x-data="{ lb: false, src: \'\' }"><div class="container-page">';
     if (coverUrl) {
       html +=
@@ -255,7 +266,7 @@
     var related = projects.filter(function (p) { return p.category === s.slug; }).slice(0, 3);
     var image = s.detail_image_url || s.image_url;
 
-    var html = pageHeader("Service", s.name, s.tagline);
+    var html = pageHeader("Service", s.name, s.tagline, null, [["Home", "/"], ["Services", "/#services"], [s.name]]);
     html += '<section class="bg-concrete py-20 sm:py-28"><div class="container-page grid items-start gap-14 lg:grid-cols-2"><div>';
     if (s.intro) html += '<p class="text-pretty text-xl leading-relaxed text-charcoal/85" data-reveal>' + esc(s.intro) + "</p>";
     html += '<p class="mt-6 text-pretty leading-relaxed text-slate" data-reveal>' + esc(s.description) + "</p>";
@@ -283,7 +294,7 @@
   function postPage(p, all) {
     var related = all.filter(function (o) { return o.slug !== p.slug; }).slice(0, 3);
     var meta = [p.author, formatDate(p.published_at)].filter(Boolean);
-    var html = pageHeader("Journal", p.title, p.excerpt, meta);
+    var html = pageHeader("Journal", p.title, p.excerpt, meta, [["Home", "/"], ["Journal", "/blog"], [p.title]]);
     html += '<section class="bg-concrete py-16 sm:py-20"><div class="container-page">';
     if (p.cover_image_url) {
       html += '<div class="overflow-hidden rounded-lg" data-reveal-img>' + img(p.cover_image_url, 1600, p.title, "100vw", "aspect-[16/9] w-full object-cover") + "</div>";
@@ -337,6 +348,8 @@
           return;
         }
         if (!rows || !rows.length) return;
+        var limit = parseInt(el.getAttribute("data-limit"), 10);
+        if (limit) rows = rows.slice(0, limit);
         var alreadyShown = !!el.querySelector(".in");
         var html = rows.map(source.card).join("");
         if (source === SOURCES.projects) html += projectCtaCard();
@@ -601,7 +614,7 @@
           '<p class="mt-6 font-mono text-xs uppercase tracking-[0.14em] text-slate">Your ballpark estimate</p>' +
             '<p class="mt-2 text-4xl font-700 text-charcoal sm:text-5xl">' + inr(range[0]) + " – " + inr(range[1]) + "</p>" +
             '<p class="mt-4 max-w-md text-pretty text-slate">Thanks, ' + firstName(data.name) + " — that's a planning-stage range based on what you told us. We'll follow up within one business day with a firmer number once we understand the site.</p>" +
-            '<a href="/" class="btn-outline mt-8">Back to home</a>'
+            '<div class="mt-8 flex flex-wrap justify-center gap-3"><a href="/#projects" class="btn-primary">See our work</a><a href="/" class="btn-outline">Back to home</a></div>'
         );
       };
       if (data.website) return thanks();
@@ -627,9 +640,28 @@
     });
   }
 
+  /* ---------------------------------------------------------- nav state -- */
+
+  function initNavState() {
+    var path = location.pathname;
+    var key = null;
+    if (/^\/services(\/|$)/.test(path)) key = "services";
+    else if (/^\/projects(\/|$)/.test(path)) key = "projects";
+    else if (/^\/(about|team)(\/|$)/.test(path)) key = "about";
+    else if (/^\/blog(\/|$)/.test(path)) key = "journal";
+    else if (/^\/contact(\/|$)/.test(path)) key = "contact";
+    if (!key) return;
+    var link = document.querySelector('[data-nav-key="' + key + '"]');
+    if (link) {
+      link.classList.add("is-active");
+      link.setAttribute("aria-current", "page");
+    }
+  }
+
   /* --------------------------------------------------------------- boot -- */
 
   function boot() {
+    initNavState();
     initContactForm();
     initEstimateForm();
     if (!api || !api.enabled()) return;

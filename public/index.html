@@ -61,7 +61,9 @@
   </script>
   
 </head>
-<body class="">
+<body class="pb-16 md:pb-0">
+  <a href="#top" class="skip-link">Skip to content</a>
+  
   <div class="intro-loader" data-intro aria-hidden="true">
     <span class="intro-loader__mark">
       <span class="brand-mark brand-mark--light" aria-hidden="true">O</span>
@@ -78,46 +80,38 @@
 <header
   id="site-nav"
   x-data="{ open: false }"
-  class="site-nav fixed inset-x-0 top-0 z-50 border-b border-transparent "
+  class="site-nav fixed inset-x-0 top-0 z-50 border-b border-transparent"
 >
   <nav class="container-page flex items-center justify-between py-4 md:py-5" aria-label="Primary">
-    <!-- Text wordmark -->
     <a href="/#top" class="wordmark-link nav-fg items-center gap-2.5" aria-label="OneBuildSolution home">
       <span class="brand-mark" aria-hidden="true">O</span>
       <span class="wordmark text-xl sm:text-2xl">OneBuildSolution<span class="dot">.</span></span>
     </a>
 
-    <!-- Desktop links -->
     <div class="hidden items-center gap-8 md:flex">
-      
-      <a href="/#services"
-         data-spy="services"
+      <a href="/#services" data-spy="services" data-nav-key="services"
          class="nav-link nav-fg font-mono text-xs uppercase tracking-[0.12em]">
         <span class="link-slide"><span>Services</span><span aria-hidden="true">Services</span></span>
       </a>
-      
-      <a href="/#about"
-         data-spy="about"
-         class="nav-link nav-fg font-mono text-xs uppercase tracking-[0.12em]">
-        <span class="link-slide"><span>About</span><span aria-hidden="true">About</span></span>
-      </a>
-      
-      <a href="/#projects"
-         data-spy="projects"
+      <a href="/#projects" data-spy="projects" data-nav-key="projects"
          class="nav-link nav-fg font-mono text-xs uppercase tracking-[0.12em]">
         <span class="link-slide"><span>Projects</span><span aria-hidden="true">Projects</span></span>
       </a>
-      
-      <a href="/#contact"
-         data-spy="contact"
+      <a href="/#about" data-spy="about" data-nav-key="about"
+         class="nav-link nav-fg font-mono text-xs uppercase tracking-[0.12em]">
+        <span class="link-slide"><span>About</span><span aria-hidden="true">About</span></span>
+      </a>
+      <a href="/blog" data-nav-key="journal"
+         class="nav-link nav-fg font-mono text-xs uppercase tracking-[0.12em]">
+        <span class="link-slide"><span>Journal</span><span aria-hidden="true">Journal</span></span>
+      </a>
+      <a href="/#contact" data-spy="contact" data-nav-key="contact"
          class="nav-link nav-fg font-mono text-xs uppercase tracking-[0.12em]">
         <span class="link-slide"><span>Contact</span><span aria-hidden="true">Contact</span></span>
       </a>
-      
       <a href="/estimate" class="btn-primary" data-magnetic="0.3">Get a Quote</a>
     </div>
 
-    <!-- Mobile toggle -->
     <button
       class="nav-fg inline-flex h-10 w-10 items-center justify-center rounded-sm md:hidden"
       :aria-expanded="open"
@@ -134,7 +128,6 @@
     </button>
   </nav>
 
-  <!-- Mobile menu -->
   <div
     id="mobile-menu"
     x-show="open"
@@ -146,28 +139,32 @@
     @click.outside="open = false"
   >
     <div class="container-page flex flex-col gap-1 py-4">
-      
       <a href="/#services" @click="open = false"
          class="rounded-sm px-2 py-3 font-mono text-sm uppercase tracking-[0.12em] text-charcoal hover:bg-charcoal/5 hover:text-oak">
         Services
       </a>
-      
-      <a href="/#about" @click="open = false"
-         class="rounded-sm px-2 py-3 font-mono text-sm uppercase tracking-[0.12em] text-charcoal hover:bg-charcoal/5 hover:text-oak">
-        About
-      </a>
-      
       <a href="/#projects" @click="open = false"
          class="rounded-sm px-2 py-3 font-mono text-sm uppercase tracking-[0.12em] text-charcoal hover:bg-charcoal/5 hover:text-oak">
         Projects
       </a>
-      
+      <a href="/#about" @click="open = false"
+         class="rounded-sm px-2 py-3 font-mono text-sm uppercase tracking-[0.12em] text-charcoal hover:bg-charcoal/5 hover:text-oak">
+        About
+      </a>
+      <a href="/team" @click="open = false"
+         class="rounded-sm px-2 py-3 font-mono text-sm uppercase tracking-[0.12em] text-charcoal hover:bg-charcoal/5 hover:text-oak">
+        Team
+      </a>
+      <a href="/blog" @click="open = false"
+         class="rounded-sm px-2 py-3 font-mono text-sm uppercase tracking-[0.12em] text-charcoal hover:bg-charcoal/5 hover:text-oak">
+        Journal
+      </a>
       <a href="/#contact" @click="open = false"
          class="rounded-sm px-2 py-3 font-mono text-sm uppercase tracking-[0.12em] text-charcoal hover:bg-charcoal/5 hover:text-oak">
         Contact
       </a>
-      
       <a href="/estimate" @click="open = false" class="btn-primary mt-2 w-full">Get a Quote</a>
+      <a href="tel:+919876543210" class="btn-outline mt-2 w-full">Call us</a>
     </div>
   </div>
 </header>
@@ -457,6 +454,7 @@
         <h2 class="t-h2 mt-4" data-split>One team for the structure and the space.</h2>
         <p class="mt-6 text-pretty text-lg leading-relaxed text-charcoal/80" data-reveal>Most projects are handed between a builder and a designer, and the seams always show. OneBuildSolution was founded to close that gap — structural construction and interior design under one roof, one contract, one accountable team.</p>
         <p class="mt-4 text-pretty leading-relaxed text-slate" data-reveal>We&#39;re builders who care about how a room feels, and designers who understand how a wall stands up. That combination lets us make decisions early — where the light lands, how the joinery meets the floor — that a handoff would leave to chance.</p>
+        <a href="/team" class="link-underline mt-5 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-oak" data-reveal>Meet the team <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
         <div class="mt-8" x-data="{ tab: 'History' }" data-reveal>
           <div class="flex gap-1 border-b border-charcoal/10" role="tablist" aria-label="About OneBuildSolution">
@@ -1054,10 +1052,152 @@
     </div>
   </div>
 </section>
+    <section id="team" class="relative bg-concrete py-24 sm:py-32">
+    <div class="container-page">
+      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div class="max-w-xl">
+          <p class="eyebrow" data-reveal><span class="opacity-45">05</span>&nbsp;&nbsp;The team</p>
+          <h2 class="t-h2 mt-4" data-split>The people behind the build.</h2>
+          <p class="mt-4 max-w-lg text-pretty text-slate" data-reveal>One accountable team, named — not a call centre. These are the people on your project.</p>
+        </div>
+        <a href="/team" class="link-underline inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-charcoal transition hover:text-oak" data-reveal>Meet the full team <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3" data-stagger data-bind="team" data-limit="3">
+        <div class="bracket-card group overflow-hidden rounded-lg border border-charcoal/8 bg-white/70 p-8 shadow-sm shadow-charcoal/5 transition-shadow duration-500 hover:shadow-xl hover:shadow-charcoal/10" data-reveal data-tilt>
+          
+          <div class="mx-auto grid h-24 w-24 place-items-center rounded-full bg-charcoal text-2xl font-700 text-concrete">
+            AK
+          </div>
+          
+          <h3 class="mt-6 text-center text-xl font-600 text-charcoal">Arvind Kulkarni</h3>
+          
+          <p class="mt-1 text-center font-mono text-xs uppercase tracking-[0.1em] text-oak">Founder &amp; Master Builder</p>
+          
+          
+          <p class="mt-4 text-pretty text-center text-sm leading-relaxed text-slate">Thirty years on site and in the drawing room. Arvind keeps every build honest to the plan.</p>
+          
+        </div><div class="bracket-card group overflow-hidden rounded-lg border border-charcoal/8 bg-white/70 p-8 shadow-sm shadow-charcoal/5 transition-shadow duration-500 hover:shadow-xl hover:shadow-charcoal/10" data-reveal data-tilt>
+          
+          <div class="mx-auto grid h-24 w-24 place-items-center rounded-full bg-charcoal text-2xl font-700 text-concrete">
+            AD
+          </div>
+          
+          <h3 class="mt-6 text-center text-xl font-600 text-charcoal">Anjali Deshpande</h3>
+          
+          <p class="mt-1 text-center font-mono text-xs uppercase tracking-[0.1em] text-oak">Head of Interior Design</p>
+          
+          
+          <p class="mt-4 text-pretty text-center text-sm leading-relaxed text-slate">Leads the design studio. Believes a room isn&#39;t finished until it works before it&#39;s beautiful.</p>
+          
+        </div><div class="bracket-card group overflow-hidden rounded-lg border border-charcoal/8 bg-white/70 p-8 shadow-sm shadow-charcoal/5 transition-shadow duration-500 hover:shadow-xl hover:shadow-charcoal/10" data-reveal data-tilt>
+          
+          <div class="mx-auto grid h-24 w-24 place-items-center rounded-full bg-charcoal text-2xl font-700 text-concrete">
+            RM
+          </div>
+          
+          <h3 class="mt-6 text-center text-xl font-600 text-charcoal">Rohan Mehta</h3>
+          
+          <p class="mt-1 text-center font-mono text-xs uppercase tracking-[0.1em] text-oak">Construction Director</p>
+          
+          
+          <p class="mt-4 text-pretty text-center text-sm leading-relaxed text-slate">Runs our sites and schedules. The reason projects hand over on time.</p>
+          
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <section id="journal" class="relative border-t border-charcoal/10 bg-[#E3E0D9] py-24 sm:py-32">
+    <div class="container-page">
+      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div class="max-w-xl">
+          <p class="eyebrow" data-reveal><span class="opacity-45">06</span>&nbsp;&nbsp;Journal</p>
+          <h2 class="t-h2 mt-4" data-split>Notes from the job site.</h2>
+          <p class="mt-4 max-w-lg text-pretty text-slate" data-reveal>How we price, build and design — written by the people doing the work.</p>
+        </div>
+        <a href="/blog" class="link-underline inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-charcoal transition hover:text-oak" data-reveal>All articles <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3" data-stagger data-bind="posts" data-limit="3">
+        <a href="/blog/how-we-price-a-construction-project"
+           class="bracket-card group flex flex-col overflow-hidden rounded-lg border border-charcoal/8 bg-white/70 shadow-sm shadow-charcoal/5 transition-shadow duration-500 hover:shadow-xl hover:shadow-charcoal/10"
+           data-reveal data-tilt>
+          <div class="relative aspect-[4/3] overflow-hidden" data-reveal-img>
+            <img src="https://images.pexels.com/photos/1216589/pexels-photo-1216589.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" srcset="https://images.pexels.com/photos/1216589/pexels-photo-1216589.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 480w, https://images.pexels.com/photos/1216589/pexels-photo-1216589.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 768w, https://images.pexels.com/photos/1216589/pexels-photo-1216589.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 1200w, https://images.pexels.com/photos/1216589/pexels-photo-1216589.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 1600w"
+                 sizes="(max-width: 640px) 100vw, 33vw" alt="How we price a construction project — and why the estimate takes a week" loading="lazy" decoding="async"
+                 class="h-full w-full object-cover transition duration-700 ease-build group-hover:scale-[1.05]" />
+          </div>
+          <div class="flex flex-1 flex-col p-6">
+            <p class="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-slate">
+              March 2026 · Rohan Mehta
+            </p>
+            <h2 class="mt-2 text-xl font-600 leading-snug text-charcoal">How we price a construction project — and why the estimate takes a week</h2>
+            
+            <p class="mt-3 flex-1 text-pretty text-sm leading-relaxed text-slate">A good estimate isn&#39;t a guess — it&#39;s a week of measuring, sourcing, and stress-testing a schedule before we put a number in front of you.</p>
+            
+            <span class="mt-5 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-charcoal transition group-hover:text-oak">
+              Read more
+              <svg viewBox="0 0 24 24" class="h-4 w-4 transition group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+        </a><a href="/blog/materials-that-age-well"
+           class="bracket-card group flex flex-col overflow-hidden rounded-lg border border-charcoal/8 bg-white/70 shadow-sm shadow-charcoal/5 transition-shadow duration-500 hover:shadow-xl hover:shadow-charcoal/10"
+           data-reveal data-tilt>
+          <div class="relative aspect-[4/3] overflow-hidden" data-reveal-img>
+            <img src="https://images.pexels.com/photos/2724749/pexels-photo-2724749.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" srcset="https://images.pexels.com/photos/2724749/pexels-photo-2724749.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 480w, https://images.pexels.com/photos/2724749/pexels-photo-2724749.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 768w, https://images.pexels.com/photos/2724749/pexels-photo-2724749.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 1200w, https://images.pexels.com/photos/2724749/pexels-photo-2724749.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 1600w"
+                 sizes="(max-width: 640px) 100vw, 33vw" alt="Five interior materials that actually age well in a busy family home" loading="lazy" decoding="async"
+                 class="h-full w-full object-cover transition duration-700 ease-build group-hover:scale-[1.05]" />
+          </div>
+          <div class="flex flex-1 flex-col p-6">
+            <p class="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-slate">
+              February 2026 · Anjali Deshpande
+            </p>
+            <h2 class="mt-2 text-xl font-600 leading-snug text-charcoal">Five interior materials that actually age well in a busy family home</h2>
+            
+            <p class="mt-3 flex-1 text-pretty text-sm leading-relaxed text-slate">Trend-proof doesn&#39;t mean boring. Here are the finishes we keep specifying for clients with kids, pets, and real life happening indoors.</p>
+            
+            <span class="mt-5 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-charcoal transition group-hover:text-oak">
+              Read more
+              <svg viewBox="0 0 24 24" class="h-4 w-4 transition group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+        </a><a href="/blog/renovating-an-occupied-home"
+           class="bracket-card group flex flex-col overflow-hidden rounded-lg border border-charcoal/8 bg-white/70 shadow-sm shadow-charcoal/5 transition-shadow duration-500 hover:shadow-xl hover:shadow-charcoal/10"
+           data-reveal data-tilt>
+          <div class="relative aspect-[4/3] overflow-hidden" data-reveal-img>
+            <img src="https://images.pexels.com/photos/280229/pexels-photo-280229.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" srcset="https://images.pexels.com/photos/280229/pexels-photo-280229.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 480w, https://images.pexels.com/photos/280229/pexels-photo-280229.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 768w, https://images.pexels.com/photos/280229/pexels-photo-280229.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 1200w, https://images.pexels.com/photos/280229/pexels-photo-280229.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 1600w"
+                 sizes="(max-width: 640px) 100vw, 33vw" alt="Renovating an occupied home: how we keep a family living through the work" loading="lazy" decoding="async"
+                 class="h-full w-full object-cover transition duration-700 ease-build group-hover:scale-[1.05]" />
+          </div>
+          <div class="flex flex-1 flex-col p-6">
+            <p class="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-slate">
+              January 2026 · Arvind Kulkarni
+            </p>
+            <h2 class="mt-2 text-xl font-600 leading-snug text-charcoal">Renovating an occupied home: how we keep a family living through the work</h2>
+            
+            <p class="mt-3 flex-1 text-pretty text-sm leading-relaxed text-slate">Not every renovation client can move out. Here&#39;s how we sequence a project so a household can keep functioning around the dust.</p>
+            
+            <span class="mt-5 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-charcoal transition group-hover:text-oak">
+              Read more
+              <svg viewBox="0 0 24 24" class="h-4 w-4 transition group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+        </a>
+        
+      </div>
+    </div>
+  </section>
+
   <section id="faq" class="relative bg-concrete py-24 sm:py-32">
   <div class="container-page grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
     <div data-reveal-group="left">
-      <p class="eyebrow" data-reveal><span class="opacity-45">05</span>&nbsp;&nbsp;Good to know</p>
+      <p class="eyebrow" data-reveal><span class="opacity-45">07</span>&nbsp;&nbsp;Good to know</p>
       <h2 class="t-h2 mt-4" data-split>
         Questions,<br class="hidden sm:block" /> answered straight.
       </h2>
@@ -1215,7 +1355,7 @@
   <div class="container-page grid gap-14 lg:grid-cols-[0.85fr_1.15fr]">
     <!-- Intro + details -->
     <div data-reveal-group="left">
-      <p class="eyebrow" data-reveal><span class="opacity-45">06</span>&nbsp;&nbsp;Talk to us</p>
+      <p class="eyebrow" data-reveal><span class="opacity-45">08</span>&nbsp;&nbsp;Talk to us</p>
       <h2 class="t-h2 mt-4" data-split>
         Let's talk about<br class="hidden sm:block" /> your project.
       </h2>
@@ -1228,7 +1368,12 @@
         Want a ballpark number first? Try our <a href="/estimate" class="link-underline text-oak">instant estimate tool</a>.
       </p>
 
-      <dl class="mt-10 space-y-6" data-reveal>
+      <div class="mt-8 flex flex-wrap gap-3" data-reveal>
+          <a href="tel:+919876543210" class="btn-primary">Call now</a>
+          <a href="https://wa.me/919876543210?text=Hi%20OneBuildSolution%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="btn-outline">Chat on WhatsApp</a>
+        </div>
+
+        <dl class="mt-10 space-y-6" data-reveal>
         <div class="flex items-start gap-4">
           <span class="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-sm bg-charcoal text-concrete">
             <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4zM4 7l8 6 8-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1396,6 +1541,21 @@
     </div>
   </div>
 </footer>
+
+    <div class="action-bar fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-charcoal/15 bg-concrete/95 backdrop-blur md:hidden" data-action-bar>
+    <a href="tel:+919876543210" class="flex flex-col items-center gap-0.5 py-2.5 font-mono text-[0.65rem] uppercase tracking-[0.1em] text-charcoal">
+      <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Call
+    </a>
+    <a href="https://wa.me/919876543210?text=Hi%20OneBuildSolution%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="flex flex-col items-center gap-0.5 py-2.5 font-mono text-[0.65rem] uppercase tracking-[0.1em] text-charcoal">
+      <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8.5 8.5 0 01-12.6 7.4L3 21l1.7-5.2A8.5 8.5 0 1121 12z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      WhatsApp
+    </a>
+    <a href="/estimate" class="flex flex-col items-center gap-0.5 bg-oak py-2.5 font-mono text-[0.65rem] uppercase tracking-[0.1em] text-white">
+      <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 7h6M9 11h6M9 15h3M6 3h12a1 1 0 011 1v16a1 1 0 01-1 1H6a1 1 0 01-1-1V4a1 1 0 011-1z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Get a quote
+    </a>
+  </div>
 
   <button class="to-top" data-to-top type="button" aria-label="Back to top">
     <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2">

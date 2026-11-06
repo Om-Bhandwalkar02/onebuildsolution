@@ -883,3 +883,23 @@ html.anim [data-curtain].in img { transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .kenburns { animation: none !important; }
 }
+
+/* Skip link + mobile action bar spacing */
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: #22201C;
+  color: #EDEBE6;
+  font: 500 0.8rem "IBM Plex Mono", monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: top 0.2s;
+}
+.skip-link:focus { top: 1rem; }
+
+@media (max-width: 767px) {
+  .to-top { bottom: 4.75rem; }
+}
