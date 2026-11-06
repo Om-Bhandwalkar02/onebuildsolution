@@ -7,7 +7,7 @@
  * NEVER put the service_role / secret key here.
  */
 window.OBS_CONFIG = {
-  supabaseUrl: "",
-  supabaseAnonKey: "",
+  supabaseUrl: "https://dwjgobmhsjxwikpyfjih.supabase.co",
+  supabaseAnonKey: "sb_publishable_NtYCvkK1lUn3tviyJD28Kw_fkA70VUm",
   storageBucket: "media",
 };
