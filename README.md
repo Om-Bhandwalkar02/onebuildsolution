@@ -146,27 +146,37 @@ own page automatically; their URLs are not in `sitemap.xml` until you add them.
 
 Mistri is an AI assistant that answers visitors in English and Hinglish, runs
 cost estimates from your pricing tables, and saves callback requests as leads.
-It only states facts from **Admin → Mistri knowledge** and the site details.
+It only states facts from **Admin → Mistri knowledge** and the site details. It
+uses Google Gemini (the free tier works).
 
 The chat button stays hidden until you finish these steps:
 
 1. **Database:** run [`supabase/chat.sql`](supabase/chat.sql) once in the Supabase SQL
    editor (after the other SQL files). It creates the chat tables and starter
    knowledge taken from the website. Review that knowledge in the admin.
-2. **AI key:** create an account at console.anthropic.com, add a payment method,
-   **set a monthly spending limit**, and create an API key.
+2. **AI key:** create a key at aistudio.google.com/apikey.
 3. **Deploy the function:** Supabase → **Edge Functions → Deploy a new function →
    Via Editor**. Name it `mistri-chat`, paste
    [`supabase/functions/mistri-chat/index.ts`](supabase/functions/mistri-chat/index.ts),
    switch **Verify JWT** OFF, and deploy. (CLI alternative:
    `supabase functions deploy mistri-chat --no-verify-jwt`.)
-4. **Secrets:** Edge Functions → **Secrets** → add `ANTHROPIC_API_KEY`. Optional:
-   `MISTRI_MODEL` (default `claude-sonnet-5-5`), `ALLOWED_ORIGINS` (your site
-   addresses, comma separated) and `DAILY_MESSAGE_CAP` (default 1500 a day).
+4. **Secrets:** Edge Functions → **Secrets** → add `GEMINI_API_KEY`. Optional:
+   `MISTRI_MODEL` (default `gemini-2.5-flash-lite`; use the exact model name shown in
+   AI Studio), `ALLOWED_ORIGINS` (your site addresses, comma separated) and
+   `DAILY_MESSAGE_CAP` (default 150 visitor messages a day).
 5. **Switch it on:** set `mistri: true` in `public/static/js/config.js` and push.
 6. **Check it:** open the site, chat with Mistri, then read the transcript under
    Admin → Conversations. Leads Mistri saves appear in Enquiries with the source
    "Mistri chat".
+
+**Free tier limits and privacy.** The free Gemini quota is per day and per minute and
+counts every model request; one visitor message can use up to three (when Mistri
+looks up an estimate or saves a lead). When the quota runs out Mistri tells the
+visitor it is busy and points to WhatsApp and call. Under Google's free terms,
+content sent to the API may be used to improve Google's products, which includes
+the names and phone numbers visitors type into the chat. If that is a concern,
+switch the Gemini project to a paid plan or ask for the lead form to be moved
+outside the model.
 
 Protections built in: limits per visitor, per chat and per day for the whole site,
 short messages only, an allow-list of site addresses, leads saved only after the

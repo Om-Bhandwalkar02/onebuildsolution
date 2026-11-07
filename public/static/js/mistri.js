@@ -227,6 +227,8 @@
     var msg =
       code === 429
         ? "Aaj ke liye is chat ki limit poori ho gayi ji. Aap seedhe WhatsApp ya call kar lijiye, team turant madad karegi."
+        : code === 503
+        ? "Mistri abhi thoda busy hai ji. Thodi der baad dobara try kijiye, ya seedhe WhatsApp ya call kar lijiye."
         : "Maaf kijiye ji, abhi connection mein dikkat hai. Aap WhatsApp ya call karke seedhe humse baat kar sakte hain.";
     addMsg("bot", msg);
     addCta();

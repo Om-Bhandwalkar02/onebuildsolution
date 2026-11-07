@@ -1,14 +1,15 @@
 // Mistri — the OneBuildSolution chat assistant (Supabase Edge Function).
 //
 // The browser sends a visitor's message; this function keeps the AI key secret,
-// loads the approved business knowledge, calls the model, runs two tools
+// loads the approved business knowledge, calls Google Gemini, runs two tools
 // (cost estimate, save lead) and stores the conversation for the admin.
 //
 // Secrets (Supabase → Edge Functions → Secrets):
-//   ANTHROPIC_API_KEY   required
-//   MISTRI_MODEL        optional, default claude-sonnet-5-5
+//   GEMINI_API_KEY      required (free key from aistudio.google.com/apikey)
+//   MISTRI_MODEL        optional, default gemini-2.5-flash-lite
 //   ALLOWED_ORIGINS     optional, comma-separated site origins
-//   DAILY_MESSAGE_CAP   optional, default 1500 messages per day for the whole site
+//   DAILY_MESSAGE_CAP   optional, default 150 visitor messages per day for the whole site
+//                       (each message can use 1 to 3 model requests; the free tier has a daily quota)
 //   MISTRI_DB_KEY       optional, only if SUPABASE_SERVICE_ROLE_KEY is not provided
 // SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided by Supabase itself.
 
@@ -18,15 +19,15 @@ declare const process: any;
 const env = (name: string): string =>
   (typeof Deno !== "undefined" ? Deno.env.get(name) : process.env[name]) ?? "";
 
-const MODEL = () => env("MISTRI_MODEL") || "claude-sonnet-5-5";
-const DAILY_CAP = () => parseInt(env("DAILY_MESSAGE_CAP"), 10) || 1500;
+const MODEL = () => env("MISTRI_MODEL") || "gemini-2.5-flash-lite";
+const DAILY_CAP = () => parseInt(env("DAILY_MESSAGE_CAP"), 10) || 150;
 const ORIGINS = () =>
   (env("ALLOWED_ORIGINS") || "https://onebuildsolution.in,https://www.onebuildsolution.in,https://onebuildsolution.vercel.app")
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);
 
-const LIMITS = { message: 600, perSession: 50, perIpHour: 60, history: 16, toolRounds: 4 };
+const LIMITS = { message: 600, perSession: 50, perIpHour: 60, history: 12, toolRounds: 3 };
 
 /* ------------------------------------------------------------- estimate -- */
 
@@ -217,14 +218,44 @@ function reply(body: unknown, status: number, cors: Record<string, string>): Res
   return new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json" } });
 }
 
-async function claude(system: string, messages: unknown[]): Promise<any> {
-  const res = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: { "x-api-key": env("ANTHROPIC_API_KEY"), "anthropic-version": "2023-06-01", "content-type": "application/json" },
-    body: JSON.stringify({ model: MODEL(), max_tokens: 700, system, tools: TOOLS, messages }),
-  });
-  if (!res.ok) throw new Error(`anthropic ${res.status}: ${(await res.text()).slice(0, 300)}`);
-  return res.json();
+function geminiSchema(schema: any): any {
+  const out: any = { type: String(schema.type).toUpperCase() };
+  if (schema.description) out.description = schema.description;
+  if (schema.enum) out.enum = schema.enum;
+  if (schema.properties) {
+    out.properties = {};
+    for (const [key, value] of Object.entries(schema.properties)) out.properties[key] = geminiSchema(value);
+  }
+  if (schema.required) out.required = schema.required;
+  return out;
+}
+
+const GEMINI_TOOLS = [
+  { functionDeclarations: TOOLS.map((t) => ({ name: t.name, description: t.description, parameters: geminiSchema(t.input_schema) })) },
+];
+
+async function gemini(system: string, contents: unknown[]): Promise<any> {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(MODEL())}:generateContent`;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "x-goog-api-key": env("GEMINI_API_KEY"), "content-type": "application/json" },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: system }] },
+        contents,
+        tools: GEMINI_TOOLS,
+        generationConfig: { maxOutputTokens: 700, temperature: 0.6 },
+      }),
+    });
+    if (res.ok) return res.json();
+    if ((res.status === 429 || res.status === 503) && attempt === 0) {
+      await new Promise((r) => setTimeout(r, 1500));
+      continue;
+    }
+    const err: any = new Error(`gemini ${res.status}: ${(await res.text()).slice(0, 300)}`);
+    err.status = res.status;
+    throw err;
+  }
 }
 
 export async function handle(req: Request): Promise<Response> {
@@ -233,7 +264,7 @@ export async function handle(req: Request): Promise<Response> {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
   if (req.method !== "POST") return reply({ error: "method_not_allowed" }, 405, cors);
   if (origin && !ORIGINS().includes(origin)) return reply({ error: "forbidden" }, 403, cors);
-  if (!env("ANTHROPIC_API_KEY") || !env("SUPABASE_URL") || !(env("MISTRI_DB_KEY") || env("SUPABASE_SERVICE_ROLE_KEY"))) {
+  if (!env("GEMINI_API_KEY") || !env("SUPABASE_URL") || !(env("MISTRI_DB_KEY") || env("SUPABASE_SERVICE_ROLE_KEY"))) {
     return reply({ error: "not_configured", message: "Chat is not set up yet." }, 503, cors);
   }
 
@@ -290,20 +321,23 @@ export async function handle(req: Request): Promise<Response> {
     for (const r of siteRows) site[r.key] = r.value;
     const system = buildSystem(knowledge, site);
 
-    const messages: any[] = history.reverse().map((m: any) => ({ role: m.role, content: m.content }));
-    messages.push({ role: "user", content: message });
+    const contents: any[] = history.reverse().map((m: any) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] }));
+    while (contents.length && contents[0].role === "model") contents.shift(); // Gemini needs a user turn first
+    contents.push({ role: "user", parts: [{ text: message }] });
 
     let leadSaved = false;
     let finalText = "";
     for (let round = 0; round <= LIMITS.toolRounds; round++) {
-      const out = await claude(system, messages);
-      const blocks: any[] = out.content ?? [];
-      finalText = blocks.filter((b) => b.type === "text").map((b) => b.text).join("\n").trim();
-      if (out.stop_reason !== "tool_use" || round === LIMITS.toolRounds) break;
+      const out = await gemini(system, contents);
+      const parts: any[] = out.candidates?.[0]?.content?.parts ?? [];
+      finalText = parts.filter((p) => typeof p.text === "string").map((p) => p.text).join("\n").trim();
+      const calls = parts.filter((p) => p.functionCall);
+      if (!calls.length || round === LIMITS.toolRounds) break;
 
-      messages.push({ role: "assistant", content: blocks });
-      const results: any[] = [];
-      for (const use of blocks.filter((b) => b.type === "tool_use")) {
+      contents.push({ role: "model", parts });
+      const responses: any[] = [];
+      for (const call of calls) {
+        const use = { name: call.functionCall.name, input: call.functionCall.args ?? {} };
         let result: unknown;
         if (use.name === "get_estimate") {
           result = estimate(use.input?.category, use.input?.size, use.input?.package, use.input?.areas);
@@ -330,9 +364,9 @@ export async function handle(req: Request): Promise<Response> {
         } else {
           result = { error: "Unknown tool" };
         }
-        results.push({ type: "tool_result", tool_use_id: use.id, content: JSON.stringify(result) });
+        responses.push({ functionResponse: { name: use.name, response: { result } } });
       }
-      messages.push({ role: "user", content: results });
+      contents.push({ role: "user", parts: responses });
     }
 
     if (!finalText) finalText = "Maaf kijiye ji, abhi jawab dene mein dikkat aa rahi hai. Aap WhatsApp ya call karke seedhe humse baat kar sakte hain.";
@@ -354,6 +388,7 @@ export async function handle(req: Request): Promise<Response> {
     return reply({ session_id: session.id, reply: finalText, lead_saved: leadSaved }, 200, cors);
   } catch (e) {
     console.error("mistri-chat", e instanceof Error ? e.message : e);
+    if ((e as any)?.status === 429) return reply({ error: "busy", message: "Mistri is very busy right now." }, 503, cors);
     return reply({ error: "server_error", message: "Something went wrong." }, 500, cors);
   }
 }

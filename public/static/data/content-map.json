@@ -2944,7 +2944,7 @@
  {
   "key": "who-we-are.when-you-send-an-enquiry-or.7bdbfb",
   "kind": "text",
-  "default": "When you send an enquiry or use the quote tool we collect the details you type in: your name, email address, phone number, the type of project and your message, plus the size, scope, package and timeline you choose in the quote tool. If analytics is switched on we also collect anonymous information about how pages are used, such as which pages are visited and which buttons are clicked. If you use the Mistri chat assistant we also keep the messages you type and, if you choose to share them, the name and phone number you give so the team can call you back. The assistant is an AI, so please do not type sensitive details such as bank information or passwords.",
+  "default": "When you send an enquiry or use the quote tool we collect the details you type in: your name, email address, phone number, the type of project and your message, plus the size, scope, package and timeline you choose in the quote tool. If analytics is switched on we also collect anonymous information about how pages are used, such as which pages are visited and which buttons are clicked. If you use the Mistri chat assistant we also keep the messages you type and, if you choose to share them, the name and phone number you give so the team can call you back. The assistant is an AI, and your messages are sent to Google's Gemini service to produce the replies, so please do not type sensitive details such as bank information or passwords.",
   "pages": [
    "privacy"
   ],
