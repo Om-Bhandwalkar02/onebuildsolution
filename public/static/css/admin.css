@@ -108,3 +108,12 @@ textarea { resize: vertical; }
   .side nav { flex-direction: row; flex-wrap: wrap; }
   .side-foot { margin-top: 1rem; }
 }
+
+/* site content editor */
+.cms-body { padding: 1.5rem; max-width: 780px; display: grid; gap: 0.9rem; }
+.cms-body .sec { margin: 1.25rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); font: 600 1rem Archivo, sans-serif; }
+.cms-body .intro + .sec { border-top: 0; margin-top: 0.25rem; padding-top: 0; }
+.cms-body .intro { margin: 0; }
+.cms-meta { display: flex; justify-content: flex-end; }
+.cms-meta .link { font-size: 0.78rem; padding: 0; }
+.badge { margin-left: 0.4rem; padding: 0.05rem 0.4rem; border-radius: 3px; background: rgba(168, 112, 63, 0.15); color: var(--oak); font-size: 0.62rem; }

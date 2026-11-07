@@ -216,6 +216,10 @@
     Object.keys(RESOURCES).forEach(function (k) {
       nav += '<button data-nav="resource:' + k + '">' + RESOURCES[k].label + "</button>";
     });
+    nav += '<p class="nav-label">Site content</p>';
+    CONTENT_GROUPS.forEach(function (g) {
+      nav += '<button data-nav="content:' + g[0] + '">' + g[1] + "</button>";
+    });
     nav += '<p class="nav-label">Leads</p>';
     Object.keys(LEADS).forEach(function (k) {
       nav += '<button data-nav="lead:' + k + '">' + LEADS[k].label + "</button>";
@@ -224,7 +228,7 @@
     app.innerHTML =
       '<div class="layout"><aside class="side"><div class="brand light"><span class="mark">O</span><span class="word">OneBuildSolution<span class="dot">.</span></span></div>' +
       '<p class="nav-label">Content</p><nav>' + nav + "</nav>" +
-      '<div class="side-foot"><a href="/" target="_blank" rel="noopener">View site ↗</a><span>' + esc(session && session.email) + '</span><button class="link" id="signout">Sign out</button></div></aside>' +
+      '<div class="side-foot"><a href="/" target="_blank" rel="noopener">View site ↗</a><span>' + esc(session && session.email) + '</span><button class="link" id="password">Change password</button><button class="link" id="signout">Sign out</button></div></aside>' +
       '<main class="main" id="main"></main></div>';
 
     app.querySelectorAll("[data-nav]").forEach(function (b) {
@@ -237,6 +241,19 @@
       await api.signOut();
       showLogin();
     });
+    document.getElementById("password").addEventListener("click", changePassword);
+  }
+
+  async function changePassword() {
+    var next = prompt("New password (at least 10 characters):");
+    if (next === null) return;
+    if (next.length < 10) return toast("Use at least 10 characters.", true);
+    try {
+      await api.changePassword(next, await token());
+      toast("Password changed.");
+    } catch (e) {
+      if (e.message !== "signed-out") toast(e.message, true);
+    }
   }
 
   function go(kind, key) {
@@ -245,6 +262,7 @@
       b.classList.toggle("active", b.getAttribute("data-nav") === kind + ":" + key);
     });
     if (kind === "resource") listView(key);
+    else if (kind === "content") contentView(key);
     else leadView(key);
   }
 
@@ -511,6 +529,186 @@
           if (e.message !== "signed-out") toast(e.message, true);
         }
       });
+    });
+  }
+
+  /* ------------------------------------------------------ site content ---- */
+
+  var CONTENT_GROUPS = [
+    ["settings", "Contact details"],
+    ["global", "Menu, footer & banners"],
+    ["index", "Home page"],
+    ["about", "About page"],
+    ["team", "Team page"],
+    ["blog", "Journal page"],
+    ["contact", "Contact page"],
+    ["estimate", "Quote pages"],
+    ["seo", "Page titles (SEO)"],
+    ["404", "Not-found page"],
+  ];
+
+  var INTRO = {
+    settings: "Used everywhere on the site: footer, contact section, call buttons and WhatsApp links.",
+    global: "Text shared across pages — the menu, footer and call-to-action banner. Change it once and it updates on every page.",
+    seo: "The title shown in the browser tab and the description shown on Google.",
+  };
+
+  var registry = null;
+  var saved = {};
+
+  function groupOf(entry) {
+    if (entry.kind === "setting") return "settings";
+    if (entry.kind === "meta") return "seo";
+    if (entry.pages.length > 2) return "global";
+    return entry.pages[0];
+  }
+
+  async function loadContent() {
+    if (!registry) {
+      var res = await fetch("/static/data/content-map.json", { cache: "no-store" });
+      registry = await res.json();
+    }
+    var rows = await api.select("site_content", "select=key,value", await token());
+    saved = {};
+    rows.forEach(function (r) {
+      saved[r.key] = r.value;
+    });
+  }
+
+  function pruneCache(key) {
+    try {
+      var c = JSON.parse(localStorage.getItem("obs.content.v1") || "null");
+      if (c) {
+        delete c[key];
+        localStorage.setItem("obs.content.v1", JSON.stringify(c));
+      }
+    } catch (e) {}
+  }
+
+  function has(key) {
+    return Object.prototype.hasOwnProperty.call(saved, key);
+  }
+
+  function cmsField(e) {
+    var val = has(e.key) ? saved[e.key] : e.default;
+    var label = e.label || (e.kind === "image" ? "Image" : e.kind === "number" ? "Number" : "Text");
+    var html =
+      '<div class="field cms" data-key="' + esc(e.key) + '" data-default="' + esc(e.default) + '">' +
+      "<label>" + esc(label) + (has(e.key) ? ' <span class="badge">edited</span>' : "") + "</label>";
+    if (e.kind === "image") {
+      html +=
+        '<div class="image-field"><input type="url" value="' + esc(val) + '" />' +
+        '<label class="btn small">Upload<input type="file" accept="image/*" hidden /></label></div>' +
+        '<img class="preview" alt="" src="' + esc(val) + '" />';
+    } else if (val.length > 70 || val.indexOf("\n") !== -1) {
+      html += '<textarea rows="' + Math.min(8, Math.max(3, Math.ceil(val.length / 80))) + '">' + esc(val) + "</textarea>";
+    } else {
+      html += '<input type="' + (e.kind === "number" ? "number" : "text") + '" value="' + esc(val) + '" />';
+    }
+    return html + '<div class="cms-meta"><button type="button" class="link" data-reset>Reset to original</button></div></div>';
+  }
+
+  async function contentView(group) {
+    var title = CONTENT_GROUPS.filter(function (g) { return g[0] === group; })[0][1];
+    main().innerHTML =
+      '<div class="head"><h1>' + title + '</h1><button class="btn primary" id="save-all" disabled>Save changes</button></div>' +
+      '<div id="list" class="card pad"><p class="muted">Loading…</p></div>';
+    try {
+      await loadContent();
+    } catch (e) {
+      if (e.message !== "signed-out") document.getElementById("list").innerHTML = '<p class="error">' + esc(e.message) + "</p>";
+      return;
+    }
+
+    var entries = registry.filter(function (e) { return groupOf(e) === group; });
+    var html = '<p class="muted intro">' + esc(INTRO[group] || "Edit any text, number or image. Leave a field alone to keep the original, or use “Reset to original”.") + "</p>";
+    var section = null;
+    entries.forEach(function (e) {
+      if (e.section !== section) {
+        section = e.section;
+        html += '<h2 class="sec">' + esc(section) + "</h2>";
+      }
+      html += cmsField(e);
+    });
+
+    var list = document.getElementById("list");
+    list.classList.remove("pad");
+    list.innerHTML = '<div class="cms-body">' + (entries.length ? html : '<p class="muted">Nothing to edit here.</p>') + "</div>";
+
+    var saveBtn = document.getElementById("save-all");
+    var dirty = {};
+
+    list.addEventListener("input", function (ev) {
+      var wrap = ev.target.closest(".cms");
+      if (!wrap || ev.target.type === "file") return;
+      dirty[wrap.getAttribute("data-key")] = true;
+      saveBtn.disabled = false;
+      var img = wrap.querySelector(".preview");
+      if (img) img.src = ev.target.value;
+    });
+
+    list.addEventListener("change", async function (ev) {
+      if (ev.target.type !== "file" || !ev.target.files.length) return;
+      var wrap = ev.target.closest(".cms");
+      var file = ev.target.files[0];
+      ev.target.value = "";
+      try {
+        if (file.size > 5 * 1024 * 1024) throw new Error(file.name + " is larger than 5 MB.");
+        toast("Uploading " + file.name + "…");
+        var url = await api.upload(file, await token());
+        wrap.querySelector("input[type=url]").value = url;
+        wrap.querySelector(".preview").src = url;
+        dirty[wrap.getAttribute("data-key")] = true;
+        saveBtn.disabled = false;
+        toast("Uploaded. Click Save changes to publish it.");
+      } catch (e) {
+        if (e.message !== "signed-out") toast(e.message, true);
+      }
+    });
+
+    list.addEventListener("click", async function (ev) {
+      if (!ev.target.hasAttribute("data-reset")) return;
+      var wrap = ev.target.closest(".cms");
+      var key = wrap.getAttribute("data-key");
+      var original = wrap.getAttribute("data-default");
+      try {
+        if (has(key)) {
+          await api.removeKeys("site_content", [key], await token());
+          delete saved[key];
+          pruneCache(key);
+        }
+        wrap.querySelector("input:not([type=file]), textarea").value = original;
+        var img = wrap.querySelector(".preview");
+        if (img) img.src = original;
+        var badge = wrap.querySelector(".badge");
+        if (badge) badge.remove();
+        delete dirty[key];
+        toast("Reset to the original.");
+      } catch (e) {
+        if (e.message !== "signed-out") toast(e.message, true);
+      }
+    });
+
+    saveBtn.addEventListener("click", async function () {
+      var rows = [];
+      list.querySelectorAll(".cms").forEach(function (wrap) {
+        var key = wrap.getAttribute("data-key");
+        if (!dirty[key]) return;
+        var v = wrap.querySelector("input:not([type=file]), textarea").value;
+        if (v.trim() === "") return;
+        rows.push({ key: key, value: v, updated_at: new Date().toISOString() });
+      });
+      if (!rows.length) return toast("Nothing to save.");
+      saveBtn.disabled = true;
+      try {
+        await api.upsert("site_content", rows, await token());
+        rows.forEach(function (r) { saved[r.key] = r.value; });
+        toast("Saved. The site shows it straight away.");
+        contentView(group);
+      } catch (e) {
+        saveBtn.disabled = false;
+        if (e.message !== "signed-out") toast(e.message, true);
+      }
     });
   }
 

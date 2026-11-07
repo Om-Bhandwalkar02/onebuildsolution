@@ -1,0 +1,2558 @@
+[
+ {
+  "key": "site.phone",
+  "kind": "setting",
+  "default": "+91 98765 43210",
+  "pages": [
+   "site"
+  ],
+  "section": "Contact details",
+  "label": "Phone number",
+  "order": 0
+ },
+ {
+  "key": "site.email",
+  "kind": "setting",
+  "default": "hello@onebuildsolution.com",
+  "pages": [
+   "site"
+  ],
+  "section": "Contact details",
+  "label": "Email address",
+  "order": 0
+ },
+ {
+  "key": "site.address",
+  "kind": "setting",
+  "default": "Office No. 302, Foundry Business Park, Baner, Pune, Maharashtra 411045",
+  "pages": [
+   "site"
+  ],
+  "section": "Contact details",
+  "label": "Studio address",
+  "order": 0
+ },
+ {
+  "key": "site.whatsapp",
+  "kind": "setting",
+  "default": "919876543210",
+  "pages": [
+   "site"
+  ],
+  "section": "Contact details",
+  "label": "WhatsApp number (digits with country code, no + or spaces)",
+  "order": 0
+ },
+ {
+  "key": "navigation.o.f18621",
+  "kind": "text",
+  "default": "O",
+  "pages": [
+   "index",
+   "404",
+   "about",
+   "blog",
+   "contact",
+   "estimate",
+   "post",
+   "project",
+   "projects",
+   "service",
+   "services",
+   "team"
+  ],
+  "section": "Navigation",
+  "label": null,
+  "order": 1
+ },
+ {
+  "key": "navigation.onebuildsolution.b731cd",
+  "kind": "text",
+  "default": "OneBuildSolution",
+  "pages": [
+   "index",
+   "404",
+   "about",
+   "blog",
+   "contact",
+   "estimate",
+   "post",
+   "project",
+   "projects",
+   "service",
+   "services",
+   "team"
+  ],
+  "section": "Navigation",
+  "label": null,
+  "order": 2
+ },
+ {
+  "key": "navigation.services.992a0f",
+  "kind": "text",
+  "default": "Services",
+  "pages": [
+   "index",
+   "404",
+   "about",
+   "blog",
+   "contact",
+   "estimate",
+   "post",
+   "project",
+   "projects",
+   "service",
+   "services",
+   "team"
+  ],
+  "section": "Navigation",
+  "label": null,
+  "order": 3
+ },
+ {
+  "key": "navigation.projects.54e1d4",
+  "kind": "text",
+  "default": "Projects",
+  "pages": [
+   "index",
+   "404",
+   "about",
+   "blog",
+   "contact",
+   "estimate",
+   "post",
+   "project",
+   "projects",
+   "service",
+   "services",
+   "team"
+  ],
+  "section": "Navigation",
+  "label": null,
+  "order": 4
+ },
+ {
+  "key": "navigation.about.8f7f4c",
+  "kind": "text",
+  "default": "About",
+  "pages": [
+   "index",
+   "404",
+   "about",
+   "blog",
+   "contact",
+   "estimate",
+   "post",
+   "project",
+   "projects",
+   "service",
+   "services",
+   "team"
+  ],
+  "section": "Navigation",
+  "label": null,
+  "order": 5
+ },
+ {
+  "key": "navigation.journal.6b2b56",
+  "kind": "text",
+  "default": "Journal",
+  "pages": [
+   "index",
+   "404",
+   "about",
+   "blog",
+   "contact",
+   "estimate",
+   "post",
+   "project",
+   "projects",
+   "service",
+   "services",
+   "team"
+  ],
+  "section": "Navigation",
+  "label": null,
+  "order": 6
+ },
+ {
+  "key": "navigation.contact.bbaff1",
+  "kind": "text",
+  "default": "Contact",
+  "pages": [
+   "index",
+   "404",
+   "about",
+   "blog",
+   "contact",
+   "estimate",
+   "post",
+   "project",
+   "projects",
+   "service",
+   "services",
+   "team"
+  ],
+  "section": "Navigation",
+  "label": null,
+  "order": 7
+ },
+ {
+  "key": "navigation.get-a-quote.ee9acf",
+  "kind": "text",
+  "default": "Get a Quote",
+  "pages": [
+   "index",
+   "404",
+   "about",
+   "blog",
+   "contact",
+   "estimate",
+   "post",
+   "project",
+   "projects",
+   "service",
+   "services",
+   "team"
+  ],
+  "section": "Navigation",
+  "label": null,
+  "order": 8
+ },
+ {
+  "key": "navigation.team.ac848f",
+  "kind": "text",
+  "default": "Team",
+  "pages": [
+   "index",
+   "404",
+   "about",
+   "blog",
+   "contact",
+   "estimate",
+   "post",
+   "project",
+   "projects",
+   "service",
+   "services",
+   "team"
+  ],
+  "section": "Navigation",
+  "label": null,
+  "order": 9
+ },
+ {
+  "key": "navigation.call-us.68e05a",
+  "kind": "text",
+  "default": "Call us",
+  "pages": [
+   "index",
+   "404",
+   "about",
+   "blog",
+   "contact",
+   "estimate",
+   "post",
+   "project",
+   "projects",
+   "service",
+   "services",
+   "team"
+  ],
+  "section": "Navigation",
+  "label": null,
+  "order": 10
+ },
+ {
+  "key": "hero.img-pexels-photo-1216589.fe3634",
+  "kind": "image",
+  "default": "https://images.pexels.com/photos/1216589/pexels-photo-1216589.jpeg?auto=compress&cs=tinysrgb&w=1600",
+  "pages": [
+   "index"
+  ],
+  "section": "Construction & interior design studio",
+  "label": "Image",
+  "order": 11
+ },
+ {
+  "key": "hero.img-pexels-photo-2724749.57fd7d",
+  "kind": "image",
+  "default": "https://images.pexels.com/photos/2724749/pexels-photo-2724749.jpeg?auto=compress&cs=tinysrgb&w=1600",
+  "pages": [
+   "index"
+  ],
+  "section": "Construction & interior design studio",
+  "label": "Image",
+  "order": 12
+ },
+ {
+  "key": "hero.structure.dc4c71",
+  "kind": "text",
+  "default": "Structure",
+  "pages": [
+   "index"
+  ],
+  "section": "Construction & interior design studio",
+  "label": null,
+  "order": 13
+ },
+ {
+  "key": "hero.design.1afa74",
+  "kind": "text",
+  "default": "Design",
+  "pages": [
+   "index"
+  ],
+  "section": "Construction & interior design studio",
+  "label": null,
+  "order": 14
+ },
+ {
+  "key": "hero.construction-interior-design.26d8af",
+  "kind": "text",
+  "default": "Construction & interior design studio",
+  "pages": [
+   "index"
+  ],
+  "section": "Construction & interior design studio",
+  "label": null,
+  "order": 15
+ },
+ {
+  "key": "hero.we-build-the-structure-we-de.d38982",
+  "kind": "text",
+  "default": "We build the structure.\nWe design the space.",
+  "pages": [
+   "index"
+  ],
+  "section": "Construction & interior design studio",
+  "label": null,
+  "order": 16
+ },
+ {
+  "key": "hero.one-accountable-team-for-the.db838c",
+  "kind": "text",
+  "default": "One accountable team for the whole project — structural construction and interior design under a single roof.",
+  "pages": [
+   "index"
+  ],
+  "section": "Construction & interior design studio",
+  "label": null,
+  "order": 17
+ },
+ {
+  "key": "hero.get-a-quote.ee9acf",
+  "kind": "text",
+  "default": "Get a Quote",
+  "pages": [
+   "index"
+  ],
+  "section": "Construction & interior design studio",
+  "label": null,
+  "order": 18
+ },
+ {
+  "key": "hero.see-our-work.b3308a",
+  "kind": "text",
+  "default": "See Our Work",
+  "pages": [
+   "index"
+  ],
+  "section": "Construction & interior design studio",
+  "label": null,
+  "order": 19
+ },
+ {
+  "key": "page.construction.2a0d30",
+  "kind": "text",
+  "default": "Construction",
+  "pages": [
+   "index"
+  ],
+  "section": "Page",
+  "label": null,
+  "order": 20
+ },
+ {
+  "key": "page.interior-design.b70d39",
+  "kind": "text",
+  "default": "Interior Design",
+  "pages": [
+   "index"
+  ],
+  "section": "Page",
+  "label": null,
+  "order": 21
+ },
+ {
+  "key": "page.renovation.31b41a",
+  "kind": "text",
+  "default": "Renovation",
+  "pages": [
+   "index"
+  ],
+  "section": "Page",
+  "label": null,
+  "order": 22
+ },
+ {
+  "key": "page.design-build.8c913e",
+  "kind": "text",
+  "default": "Design & Build",
+  "pages": [
+   "index"
+  ],
+  "section": "Page",
+  "label": null,
+  "order": 23
+ },
+ {
+  "key": "start-here.start-here.8b6db1",
+  "kind": "text",
+  "default": "Start here",
+  "pages": [
+   "index",
+   "about",
+   "blog",
+   "post",
+   "project",
+   "projects",
+   "service",
+   "services",
+   "team"
+  ],
+  "section": "Start here",
+  "label": null,
+  "order": 24
+ },
+ {
+  "key": "start-here.thinking-about-a-build-a-ren.63de1a",
+  "kind": "text",
+  "default": "Thinking about a build, a renovation, or a redesign?",
+  "pages": [
+   "index",
+   "about",
+   "blog",
+   "post",
+   "project",
+   "projects",
+   "service",
+   "services",
+   "team"
+  ],
+  "section": "Start here",
+  "label": null,
+  "order": 25
+ },
+ {
+  "key": "start-here.tell-us-what-you-re-planning.82c8d2",
+  "kind": "text",
+  "default": "Tell us what you're planning. We'll give you an honest read on scope, budget and timeline — no obligation, and no jargon.",
+  "pages": [
+   "index",
+   "about",
+   "blog",
+   "post",
+   "project",
+   "projects",
+   "service",
+   "services",
+   "team"
+  ],
+  "section": "Start here",
+  "label": null,
+  "order": 26
+ },
+ {
+  "key": "start-here.get-a-quote.ee9acf",
+  "kind": "text",
+  "default": "Get a Quote",
+  "pages": [
+   "index",
+   "about",
+   "blog",
+   "post",
+   "project",
+   "projects",
+   "service",
+   "services",
+   "team"
+  ],
+  "section": "Start here",
+  "label": null,
+  "order": 27
+ },
+ {
+  "key": "start-here.see-our-work.b3308a",
+  "kind": "text",
+  "default": "See Our Work",
+  "pages": [
+   "index",
+   "about",
+   "blog",
+   "post",
+   "project",
+   "projects",
+   "service",
+   "services",
+   "team"
+  ],
+  "section": "Start here",
+  "label": null,
+  "order": 28
+ },
+ {
+  "key": "services.what-we-do.784135",
+  "kind": "text",
+  "default": "What we do",
+  "pages": [
+   "index"
+  ],
+  "section": "What we do",
+  "label": null,
+  "order": 29
+ },
+ {
+  "key": "services.three-disciplines-one-accoun.b4fc00",
+  "kind": "text",
+  "default": "Three disciplines,\none accountable team.",
+  "pages": [
+   "index"
+  ],
+  "section": "What we do",
+  "label": null,
+  "order": 30
+ },
+ {
+  "key": "services.we-self-perform-the-work-mos.5a8668",
+  "kind": "text",
+  "default": "We self-perform the work most firms hand off. That means the people who draw your space are the people who build it — no gaps, no blame, no surprises at the seams.",
+  "pages": [
+   "index"
+  ],
+  "section": "What we do",
+  "label": null,
+  "order": 31
+ },
+ {
+  "key": "proof-not-promises.img-pexels-photo-8961065.24ed0f",
+  "kind": "image",
+  "default": "https://images.pexels.com/photos/8961065/pexels-photo-8961065.jpeg?auto=compress&cs=tinysrgb&w=1600",
+  "pages": [
+   "index",
+   "about"
+  ],
+  "section": "Proof, not promises",
+  "label": "Image",
+  "order": 32
+ },
+ {
+  "key": "proof-not-promises.proof-not-promises.cc75f8",
+  "kind": "text",
+  "default": "Proof, not promises",
+  "pages": [
+   "index",
+   "about"
+  ],
+  "section": "Proof, not promises",
+  "label": null,
+  "order": 33
+ },
+ {
+  "key": "proof-not-promises.count-240-0",
+  "kind": "number",
+  "default": "240",
+  "pages": [
+   "index",
+   "about"
+  ],
+  "section": "Proof, not promises",
+  "label": "Counter number",
+  "order": 34
+ },
+ {
+  "key": "proof-not-promises.projects-delivered.ca2b5f",
+  "kind": "text",
+  "default": "Projects delivered",
+  "pages": [
+   "index",
+   "about"
+  ],
+  "section": "Proof, not promises",
+  "label": null,
+  "order": 35
+ },
+ {
+  "key": "proof-not-promises.count-18-0",
+  "kind": "number",
+  "default": "18",
+  "pages": [
+   "index",
+   "about"
+  ],
+  "section": "Proof, not promises",
+  "label": "Counter number",
+  "order": 36
+ },
+ {
+  "key": "proof-not-promises.years-building-designing.19aec3",
+  "kind": "text",
+  "default": "Years building & designing",
+  "pages": [
+   "index",
+   "about"
+  ],
+  "section": "Proof, not promises",
+  "label": null,
+  "order": 37
+ },
+ {
+  "key": "proof-not-promises.count-94-0",
+  "kind": "number",
+  "default": "94",
+  "pages": [
+   "index",
+   "about"
+  ],
+  "section": "Proof, not promises",
+  "label": "Counter number",
+  "order": 38
+ },
+ {
+  "key": "proof-not-promises.repeat-referral-clients.1016c8",
+  "kind": "text",
+  "default": "Repeat & referral clients",
+  "pages": [
+   "index",
+   "about"
+  ],
+  "section": "Proof, not promises",
+  "label": null,
+  "order": 39
+ },
+ {
+  "key": "our-promise.our-promise.afd20a",
+  "kind": "text",
+  "default": "Our promise",
+  "pages": [
+   "index"
+  ],
+  "section": "— Our promise",
+  "label": null,
+  "order": 40
+ },
+ {
+  "key": "our-promise.we-don-t-hand-your-project-b.071cb5",
+  "kind": "text",
+  "default": "We don't hand your project between a builder and a designer. One team owns the structure and the space — from the first survey stake to the final styled shelf.",
+  "pages": [
+   "index"
+  ],
+  "section": "— Our promise",
+  "label": null,
+  "order": 41
+ },
+ {
+  "key": "about.who-we-are.6d5435",
+  "kind": "text",
+  "default": "Who we are",
+  "pages": [
+   "index",
+   "about"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 42
+ },
+ {
+  "key": "about.one-team-for-the-structure-a.10542c",
+  "kind": "text",
+  "default": "One team for the structure and the space.",
+  "pages": [
+   "index",
+   "about"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 43
+ },
+ {
+  "key": "about.most-projects-are-handed-bet.f36a05",
+  "kind": "text",
+  "default": "Most projects are handed between a builder and a designer, and the seams always show. OneBuildSolution was founded to close that gap — structural construction and interior design under one roof, one contract, one accountable team.",
+  "pages": [
+   "index",
+   "about"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 44
+ },
+ {
+  "key": "about.we-re-builders-who-care-abou.f69726",
+  "kind": "text",
+  "default": "We're builders who care about how a room feels, and designers who understand how a wall stands up. That combination lets us make decisions early — where the light lands, how the joinery meets the floor — that a handoff would leave to chance.",
+  "pages": [
+   "index",
+   "about"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 45
+ },
+ {
+  "key": "about.meet-the-team.e79c66",
+  "kind": "text",
+  "default": "Meet the team",
+  "pages": [
+   "index",
+   "about"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 46
+ },
+ {
+  "key": "about.history.16d2b3",
+  "kind": "text",
+  "default": "History",
+  "pages": [
+   "index",
+   "about"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 47
+ },
+ {
+  "key": "about.mission.70d529",
+  "kind": "text",
+  "default": "Mission",
+  "pages": [
+   "index",
+   "about"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 48
+ },
+ {
+  "key": "about.vision.99a062",
+  "kind": "text",
+  "default": "Vision",
+  "pages": [
+   "index",
+   "about"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 49
+ },
+ {
+  "key": "about.onebuildsolution-started-in.d042a4",
+  "kind": "text",
+  "default": "OneBuildSolution started in 2008 as a two-person site crew and grew by referral. When clients kept asking us to finish what we built, we built a design studio to match the build team — and never looked back.",
+  "pages": [
+   "index",
+   "about"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 50
+ },
+ {
+  "key": "about.to-deliver-buildings-and-int.a794f5",
+  "kind": "text",
+  "default": "To deliver buildings and interiors that are structurally honest and genuinely liveable, from a single team that owns the whole outcome — no finger-pointing, no seams between trades.",
+  "pages": [
+   "index",
+   "about"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 51
+ },
+ {
+  "key": "about.a-world-where-the-builder-an.ef99c0",
+  "kind": "text",
+  "default": "A world where 'the builder' and 'the designer' aren't two phone numbers. We want integrated design-build to be the default for anyone who cares how their space is made.",
+  "pages": [
+   "index",
+   "about"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 52
+ },
+ {
+  "key": "about.img-pexels-photo-1080721.57b535",
+  "kind": "image",
+  "default": "https://images.pexels.com/photos/1080721/pexels-photo-1080721.jpeg?auto=compress&cs=tinysrgb&w=900",
+  "pages": [
+   "index",
+   "about"
+  ],
+  "section": "Who we are",
+  "label": "Image",
+  "order": 53
+ },
+ {
+  "key": "about.img-pexels-photo-1216589.fe3634",
+  "kind": "image",
+  "default": "https://images.pexels.com/photos/1216589/pexels-photo-1216589.jpeg?auto=compress&cs=tinysrgb&w=700",
+  "pages": [
+   "index",
+   "about"
+  ],
+  "section": "Who we are",
+  "label": "Image",
+  "order": 54
+ },
+ {
+  "key": "about.how-we-work.1ef1eb",
+  "kind": "text",
+  "default": "How we work",
+  "pages": [
+   "index",
+   "about"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 55
+ },
+ {
+  "key": "about.a-clear-path-from-brief-to-k.b7d6d2",
+  "kind": "text",
+  "default": "A clear path from brief to keys.",
+  "pages": [
+   "index",
+   "about"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 56
+ },
+ {
+  "key": "about.consult-blueprint.dfa4b5",
+  "kind": "text",
+  "default": "Consult & Blueprint",
+  "pages": [
+   "index",
+   "about"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 57
+ },
+ {
+  "key": "about.we-listen-survey-the-site-an.032a36",
+  "kind": "text",
+  "default": "We listen, survey the site, and turn your brief into a costed, buildable plan before a single wall moves.",
+  "pages": [
+   "index",
+   "about"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 58
+ },
+ {
+  "key": "about.design-specify.404472",
+  "kind": "text",
+  "default": "Design & Specify",
+  "pages": [
+   "index",
+   "about"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 59
+ },
+ {
+  "key": "about.structure-and-interiors-are.81b9eb",
+  "kind": "text",
+  "default": "Structure and interiors are designed together, so every finish, fixture, and load path is resolved on paper first.",
+  "pages": [
+   "index",
+   "about"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 60
+ },
+ {
+  "key": "about.build-craft.31f458",
+  "kind": "text",
+  "default": "Build & Craft",
+  "pages": [
+   "index",
+   "about"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 61
+ },
+ {
+  "key": "about.one-accountable-crew-builds.e5930d",
+  "kind": "text",
+  "default": "One accountable crew builds it — self-performing the structural work and the finish carpentry that defines the space.",
+  "pages": [
+   "index",
+   "about"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 62
+ },
+ {
+  "key": "about.finish-handover.a45c57",
+  "kind": "text",
+  "default": "Finish & Handover",
+  "pages": [
+   "index",
+   "about"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 63
+ },
+ {
+  "key": "about.we-snag-clean-and-walk-you-t.c568d0",
+  "kind": "text",
+  "default": "We snag, clean, and walk you through every detail, then stand behind the work long after the keys change hands.",
+  "pages": [
+   "index",
+   "about"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 64
+ },
+ {
+  "key": "projects.selected-work.c7515c",
+  "kind": "text",
+  "default": "Selected work",
+  "pages": [
+   "index"
+  ],
+  "section": "Selected work",
+  "label": null,
+  "order": 65
+ },
+ {
+  "key": "projects.structures-we-ve-raised-spac.1b9215",
+  "kind": "text",
+  "default": "Structures we've raised, spaces we've shaped.",
+  "pages": [
+   "index"
+  ],
+  "section": "Selected work",
+  "label": null,
+  "order": 66
+ },
+ {
+  "key": "projects.all.b1c94c",
+  "kind": "text",
+  "default": "All",
+  "pages": [
+   "index"
+  ],
+  "section": "Selected work",
+  "label": null,
+  "order": 67
+ },
+ {
+  "key": "projects.construction.2a0d30",
+  "kind": "text",
+  "default": "Construction",
+  "pages": [
+   "index"
+  ],
+  "section": "Selected work",
+  "label": null,
+  "order": 68
+ },
+ {
+  "key": "projects.interior-design.b70d39",
+  "kind": "text",
+  "default": "Interior Design",
+  "pages": [
+   "index"
+  ],
+  "section": "Selected work",
+  "label": null,
+  "order": 69
+ },
+ {
+  "key": "projects.renovation.31b41a",
+  "kind": "text",
+  "default": "Renovation",
+  "pages": [
+   "index"
+  ],
+  "section": "Selected work",
+  "label": null,
+  "order": 70
+ },
+ {
+  "key": "in-motion.in-motion.2b299c",
+  "kind": "text",
+  "default": "In motion",
+  "pages": [
+   "index"
+  ],
+  "section": "In motion",
+  "label": null,
+  "order": 71
+ },
+ {
+  "key": "in-motion.structure-and-space-side-by.60ecdb",
+  "kind": "text",
+  "default": "Structure and space, side by side.",
+  "pages": [
+   "index"
+  ],
+  "section": "In motion",
+  "label": null,
+  "order": 72
+ },
+ {
+  "key": "in-motion.img-construction-site-bu.ce2e18",
+  "kind": "image",
+  "default": "https://images.pexels.com/photos/159306/construction-site-build-construction-work-159306.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "pages": [
+   "index"
+  ],
+  "section": "In motion",
+  "label": "Image",
+  "order": 73
+ },
+ {
+  "key": "in-motion.img-pexels-photo-1571460.ed6bbf",
+  "kind": "image",
+  "default": "https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "pages": [
+   "index"
+  ],
+  "section": "In motion",
+  "label": "Image",
+  "order": 74
+ },
+ {
+  "key": "in-motion.img-pexels-photo-8961065.24ed0f",
+  "kind": "image",
+  "default": "https://images.pexels.com/photos/8961065/pexels-photo-8961065.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "pages": [
+   "index"
+  ],
+  "section": "In motion",
+  "label": "Image",
+  "order": 75
+ },
+ {
+  "key": "in-motion.img-pexels-photo-2724749.57fd7d",
+  "kind": "image",
+  "default": "https://images.pexels.com/photos/2724749/pexels-photo-2724749.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "pages": [
+   "index"
+  ],
+  "section": "In motion",
+  "label": "Image",
+  "order": 76
+ },
+ {
+  "key": "in-motion.img-pexels-photo-280229.57ea85",
+  "kind": "image",
+  "default": "https://images.pexels.com/photos/280229/pexels-photo-280229.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "pages": [
+   "index"
+  ],
+  "section": "In motion",
+  "label": "Image",
+  "order": 77
+ },
+ {
+  "key": "in-motion.img-photo-1600585154340.a7e565",
+  "kind": "image",
+  "default": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=68",
+  "pages": [
+   "index"
+  ],
+  "section": "In motion",
+  "label": "Image",
+  "order": 78
+ },
+ {
+  "key": "in-motion.img-photo-1523217582562.cca791",
+  "kind": "image",
+  "default": "https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&w=600&q=68",
+  "pages": [
+   "index"
+  ],
+  "section": "In motion",
+  "label": "Image",
+  "order": 79
+ },
+ {
+  "key": "in-motion.img-pexels-photo-1866149.78476c",
+  "kind": "image",
+  "default": "https://images.pexels.com/photos/1866149/pexels-photo-1866149.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "pages": [
+   "index"
+  ],
+  "section": "In motion",
+  "label": "Image",
+  "order": 80
+ },
+ {
+  "key": "team.the-team.e51d7e",
+  "kind": "text",
+  "default": "The team",
+  "pages": [
+   "index"
+  ],
+  "section": "The team",
+  "label": null,
+  "order": 81
+ },
+ {
+  "key": "team.the-people-behind-the-build.38bfea",
+  "kind": "text",
+  "default": "The people behind the build.",
+  "pages": [
+   "index"
+  ],
+  "section": "The team",
+  "label": null,
+  "order": 82
+ },
+ {
+  "key": "team.one-accountable-team-named-n.11c504",
+  "kind": "text",
+  "default": "One accountable team, named — not a call centre. These are the people on your project.",
+  "pages": [
+   "index"
+  ],
+  "section": "The team",
+  "label": null,
+  "order": 83
+ },
+ {
+  "key": "team.meet-the-full-team.2124ff",
+  "kind": "text",
+  "default": "Meet the full team",
+  "pages": [
+   "index"
+  ],
+  "section": "The team",
+  "label": null,
+  "order": 84
+ },
+ {
+  "key": "journal.journal.6b2b56",
+  "kind": "text",
+  "default": "Journal",
+  "pages": [
+   "index"
+  ],
+  "section": "Journal",
+  "label": null,
+  "order": 85
+ },
+ {
+  "key": "journal.notes-from-the-job-site.d62530",
+  "kind": "text",
+  "default": "Notes from the job site.",
+  "pages": [
+   "index"
+  ],
+  "section": "Journal",
+  "label": null,
+  "order": 86
+ },
+ {
+  "key": "journal.how-we-price-build-and-desig.067c19",
+  "kind": "text",
+  "default": "How we price, build and design — written by the people doing the work.",
+  "pages": [
+   "index"
+  ],
+  "section": "Journal",
+  "label": null,
+  "order": 87
+ },
+ {
+  "key": "journal.all-articles.16b098",
+  "kind": "text",
+  "default": "All articles",
+  "pages": [
+   "index"
+  ],
+  "section": "Journal",
+  "label": null,
+  "order": 88
+ },
+ {
+  "key": "faq.good-to-know.7dadd2",
+  "kind": "text",
+  "default": "Good to know",
+  "pages": [
+   "index"
+  ],
+  "section": "Good to know",
+  "label": null,
+  "order": 89
+ },
+ {
+  "key": "faq.questions-answered-straight.c49d30",
+  "kind": "text",
+  "default": "Questions,\nanswered straight.",
+  "pages": [
+   "index"
+  ],
+  "section": "Good to know",
+  "label": null,
+  "order": 90
+ },
+ {
+  "key": "faq.still-wondering-about-someth.df752f",
+  "kind": "text",
+  "default": "Still wondering about something? Ask us directly — we'd rather tell you honestly than have you guess.",
+  "pages": [
+   "index"
+  ],
+  "section": "Good to know",
+  "label": null,
+  "order": 91
+ },
+ {
+  "key": "faq.ask-a-question.69d9a0",
+  "kind": "text",
+  "default": "Ask a question",
+  "pages": [
+   "index"
+  ],
+  "section": "Good to know",
+  "label": null,
+  "order": 92
+ },
+ {
+  "key": "faq.do-you-handle-both-the-build.bcab10",
+  "kind": "text",
+  "default": "Do you handle both the build and the interior design?",
+  "pages": [
+   "index"
+  ],
+  "section": "Good to know",
+  "label": null,
+  "order": 93
+ },
+ {
+  "key": "faq.yes-that-s-the-whole-point-o.b2eb01",
+  "kind": "text",
+  "default": "Yes — that's the whole point of OneBuildSolution. Structural construction and interior design sit under one roof, one contract and one project manager, so nothing gets lost in the handoff between trades.",
+  "pages": [
+   "index"
+  ],
+  "section": "Good to know",
+  "label": null,
+  "order": 94
+ },
+ {
+  "key": "faq.how-do-you-price-a-project.21a351",
+  "kind": "text",
+  "default": "How do you price a project?",
+  "pages": [
+   "index"
+  ],
+  "section": "Good to know",
+  "label": null,
+  "order": 95
+ },
+ {
+  "key": "faq.after-an-initial-consultatio.e797af",
+  "kind": "text",
+  "default": "After an initial consultation and site visit we prepare a detailed, itemised estimate — no vague ballparks. You'll see where every rupee goes before any work begins, and we flag anything that could move the number.",
+  "pages": [
+   "index"
+  ],
+  "section": "Good to know",
+  "label": null,
+  "order": 96
+ },
+ {
+  "key": "faq.what-areas-do-you-serve.04b421",
+  "kind": "text",
+  "default": "What areas do you serve?",
+  "pages": [
+   "index"
+  ],
+  "section": "Good to know",
+  "label": null,
+  "order": 97
+ },
+ {
+  "key": "faq.we-re-based-in-pune-and-work.b196b0",
+  "kind": "text",
+  "default": "We're based in Pune and work throughout Pune and the wider Pune Metropolitan Region. For larger builds we travel further — tell us where your project is and we'll let you know honestly whether we're the right fit.",
+  "pages": [
+   "index"
+  ],
+  "section": "Good to know",
+  "label": null,
+  "order": 98
+ },
+ {
+  "key": "faq.how-long-does-a-typical-proj.d90142",
+  "kind": "text",
+  "default": "How long does a typical project take?",
+  "pages": [
+   "index"
+  ],
+  "section": "Good to know",
+  "label": null,
+  "order": 99
+ },
+ {
+  "key": "faq.it-depends-on-scope-a-focuse.d56ad6",
+  "kind": "text",
+  "default": "It depends on scope: a focused interior or kitchen renovation can run 6–12 weeks, while a ground-up build spans several months. We give you a realistic schedule up front and keep you updated at every milestone.",
+  "pages": [
+   "index"
+  ],
+  "section": "Good to know",
+  "label": null,
+  "order": 100
+ },
+ {
+  "key": "faq.are-you-licensed-and-insured.5278fd",
+  "kind": "text",
+  "default": "Are you licensed and insured?",
+  "pages": [
+   "index"
+  ],
+  "section": "Good to know",
+  "label": null,
+  "order": 101
+ },
+ {
+  "key": "faq.fully-we-carry-general-liabi.d4601a",
+  "kind": "text",
+  "default": "Fully. We carry general liability cover and workmen's compensation insurance for every site, and every build is delivered to code and independently inspected. Documentation is available on request.",
+  "pages": [
+   "index"
+  ],
+  "section": "Good to know",
+  "label": null,
+  "order": 102
+ },
+ {
+  "key": "faq.can-you-work-with-my-archite.2ca92a",
+  "kind": "text",
+  "default": "Can you work with my architect or existing drawings?",
+  "pages": [
+   "index"
+  ],
+  "section": "Good to know",
+  "label": null,
+  "order": 103
+ },
+ {
+  "key": "faq.absolutely-we-re-happy-to-bu.453dec",
+  "kind": "text",
+  "default": "Absolutely. We're happy to build to another firm's drawings, or to take a project from a blank page. Either way, our design and build teams work together so buildability is considered from day one.",
+  "pages": [
+   "index"
+  ],
+  "section": "Good to know",
+  "label": null,
+  "order": 104
+ },
+ {
+  "key": "contact.talk-to-us.38c731",
+  "kind": "text",
+  "default": "Talk to us",
+  "pages": [
+   "index",
+   "contact"
+  ],
+  "section": "Talk to us",
+  "label": null,
+  "order": 105
+ },
+ {
+  "key": "contact.let-s-talk-about-your-projec.6f7a25",
+  "kind": "text",
+  "default": "Let's talk about\nyour project.",
+  "pages": [
+   "index",
+   "contact"
+  ],
+  "section": "Talk to us",
+  "label": null,
+  "order": 106
+ },
+ {
+  "key": "contact.whether-it-s-a-ground-up-bui.cf2f64",
+  "kind": "text",
+  "default": "Whether it's a ground-up build, a full renovation, or an interior you want to get exactly right — tell us what you have in mind and we'll take it from there.",
+  "pages": [
+   "index",
+   "contact"
+  ],
+  "section": "Talk to us",
+  "label": null,
+  "order": 107
+ },
+ {
+  "key": "contact.want-a-ballpark-number-first.c190da",
+  "kind": "text",
+  "default": "Want a ballpark number first? Try our",
+  "pages": [
+   "index",
+   "contact"
+  ],
+  "section": "Talk to us",
+  "label": null,
+  "order": 108
+ },
+ {
+  "key": "contact.instant-estimate-tool.a7dd6c",
+  "kind": "text",
+  "default": "instant estimate tool",
+  "pages": [
+   "index",
+   "contact"
+  ],
+  "section": "Talk to us",
+  "label": null,
+  "order": 109
+ },
+ {
+  "key": "contact.call-now.f5b252",
+  "kind": "text",
+  "default": "Call now",
+  "pages": [
+   "index",
+   "contact"
+  ],
+  "section": "Talk to us",
+  "label": null,
+  "order": 110
+ },
+ {
+  "key": "contact.chat-on-whatsapp.25c665",
+  "kind": "text",
+  "default": "Chat on WhatsApp",
+  "pages": [
+   "index",
+   "contact"
+  ],
+  "section": "Talk to us",
+  "label": null,
+  "order": 111
+ },
+ {
+  "key": "contact.email.ce8ae9",
+  "kind": "text",
+  "default": "Email",
+  "pages": [
+   "index",
+   "contact"
+  ],
+  "section": "Talk to us",
+  "label": null,
+  "order": 112
+ },
+ {
+  "key": "contact.phone.bcc254",
+  "kind": "text",
+  "default": "Phone",
+  "pages": [
+   "index",
+   "contact"
+  ],
+  "section": "Talk to us",
+  "label": null,
+  "order": 113
+ },
+ {
+  "key": "contact.studio.8bc227",
+  "kind": "text",
+  "default": "Studio",
+  "pages": [
+   "index",
+   "contact"
+  ],
+  "section": "Talk to us",
+  "label": null,
+  "order": 114
+ },
+ {
+  "key": "footer.o.f18621",
+  "kind": "text",
+  "default": "O",
+  "pages": [
+   "index",
+   "404",
+   "about",
+   "blog",
+   "contact",
+   "estimate",
+   "post",
+   "project",
+   "projects",
+   "service",
+   "services",
+   "team"
+  ],
+  "section": "Footer",
+  "label": null,
+  "order": 115
+ },
+ {
+  "key": "footer.onebuildsolution.b731cd",
+  "kind": "text",
+  "default": "OneBuildSolution",
+  "pages": [
+   "index",
+   "404",
+   "about",
+   "blog",
+   "contact",
+   "estimate",
+   "post",
+   "project",
+   "projects",
+   "service",
+   "services",
+   "team"
+  ],
+  "section": "Footer",
+  "label": null,
+  "order": 116
+ },
+ {
+  "key": "footer.we-build-the-structure-and-d.1aea73",
+  "kind": "text",
+  "default": "We build the structure and design the space — integrated construction, interior design and renovation from one accountable team.",
+  "pages": [
+   "index",
+   "404",
+   "about",
+   "blog",
+   "contact",
+   "estimate",
+   "post",
+   "project",
+   "projects",
+   "service",
+   "services",
+   "team"
+  ],
+  "section": "Footer",
+  "label": null,
+  "order": 117
+ },
+ {
+  "key": "footer.start-a-project.ceea35",
+  "kind": "text",
+  "default": "Start a project",
+  "pages": [
+   "index",
+   "404",
+   "about",
+   "blog",
+   "contact",
+   "estimate",
+   "post",
+   "project",
+   "projects",
+   "service",
+   "services",
+   "team"
+  ],
+  "section": "Footer",
+  "label": null,
+  "order": 118
+ },
+ {
+  "key": "footer.explore.181900",
+  "kind": "text",
+  "default": "Explore",
+  "pages": [
+   "index",
+   "404",
+   "about",
+   "blog",
+   "contact",
+   "estimate",
+   "post",
+   "project",
+   "projects",
+   "service",
+   "services",
+   "team"
+  ],
+  "section": "Footer",
+  "label": null,
+  "order": 119
+ },
+ {
+  "key": "footer.services.992a0f",
+  "kind": "text",
+  "default": "Services",
+  "pages": [
+   "index",
+   "404",
+   "about",
+   "blog",
+   "contact",
+   "estimate",
+   "post",
+   "project",
+   "projects",
+   "service",
+   "services",
+   "team"
+  ],
+  "section": "Footer",
+  "label": null,
+  "order": 120
+ },
+ {
+  "key": "footer.projects.54e1d4",
+  "kind": "text",
+  "default": "Projects",
+  "pages": [
+   "index",
+   "404",
+   "about",
+   "blog",
+   "contact",
+   "estimate",
+   "post",
+   "project",
+   "projects",
+   "service",
+   "services",
+   "team"
+  ],
+  "section": "Footer",
+  "label": null,
+  "order": 121
+ },
+ {
+  "key": "footer.about.8f7f4c",
+  "kind": "text",
+  "default": "About",
+  "pages": [
+   "index",
+   "404",
+   "about",
+   "blog",
+   "contact",
+   "estimate",
+   "post",
+   "project",
+   "projects",
+   "service",
+   "services",
+   "team"
+  ],
+  "section": "Footer",
+  "label": null,
+  "order": 122
+ },
+ {
+  "key": "footer.team.ac848f",
+  "kind": "text",
+  "default": "Team",
+  "pages": [
+   "index",
+   "404",
+   "about",
+   "blog",
+   "contact",
+   "estimate",
+   "post",
+   "project",
+   "projects",
+   "service",
+   "services",
+   "team"
+  ],
+  "section": "Footer",
+  "label": null,
+  "order": 123
+ },
+ {
+  "key": "footer.journal.6b2b56",
+  "kind": "text",
+  "default": "Journal",
+  "pages": [
+   "index",
+   "404",
+   "about",
+   "blog",
+   "contact",
+   "estimate",
+   "post",
+   "project",
+   "projects",
+   "service",
+   "services",
+   "team"
+  ],
+  "section": "Footer",
+  "label": null,
+  "order": 124
+ },
+ {
+  "key": "footer.contact.bbaff1",
+  "kind": "text",
+  "default": "Contact",
+  "pages": [
+   "index",
+   "404",
+   "about",
+   "blog",
+   "contact",
+   "estimate",
+   "post",
+   "project",
+   "projects",
+   "service",
+   "services",
+   "team"
+  ],
+  "section": "Footer",
+  "label": null,
+  "order": 125
+ },
+ {
+  "key": "footer.get-in-touch.7373ef",
+  "kind": "text",
+  "default": "Get in touch",
+  "pages": [
+   "index",
+   "404",
+   "about",
+   "blog",
+   "contact",
+   "estimate",
+   "post",
+   "project",
+   "projects",
+   "service",
+   "services",
+   "team"
+  ],
+  "section": "Footer",
+  "label": null,
+  "order": 126
+ },
+ {
+  "key": "footer.2026-onebuildsolution-all-ri.33688d",
+  "kind": "text",
+  "default": "© 2026 OneBuildSolution. All rights reserved.",
+  "pages": [
+   "index",
+   "404",
+   "about",
+   "blog",
+   "contact",
+   "estimate",
+   "post",
+   "project",
+   "projects",
+   "service",
+   "services",
+   "team"
+  ],
+  "section": "Footer",
+  "label": null,
+  "order": 127
+ },
+ {
+  "key": "footer.structure-space-under-one-ro.c6a9d6",
+  "kind": "text",
+  "default": "Structure & Space, under one roof.",
+  "pages": [
+   "index",
+   "404",
+   "about",
+   "blog",
+   "contact",
+   "estimate",
+   "post",
+   "project",
+   "projects",
+   "service",
+   "services",
+   "team"
+  ],
+  "section": "Footer",
+  "label": null,
+  "order": 128
+ },
+ {
+  "key": "mobile-bar.call.c3755e",
+  "kind": "text",
+  "default": "Call",
+  "pages": [
+   "index",
+   "404",
+   "about",
+   "blog",
+   "contact",
+   "estimate",
+   "post",
+   "project",
+   "projects",
+   "service",
+   "services",
+   "team"
+  ],
+  "section": "Mobile action bar",
+  "label": null,
+  "order": 129
+ },
+ {
+  "key": "mobile-bar.whatsapp.8b777e",
+  "kind": "text",
+  "default": "WhatsApp",
+  "pages": [
+   "index",
+   "404",
+   "about",
+   "blog",
+   "contact",
+   "estimate",
+   "post",
+   "project",
+   "projects",
+   "service",
+   "services",
+   "team"
+  ],
+  "section": "Mobile action bar",
+  "label": null,
+  "order": 130
+ },
+ {
+  "key": "mobile-bar.get-a-quote.88bb31",
+  "kind": "text",
+  "default": "Get a quote",
+  "pages": [
+   "index",
+   "404",
+   "about",
+   "blog",
+   "contact",
+   "estimate",
+   "post",
+   "project",
+   "projects",
+   "service",
+   "services",
+   "team"
+  ],
+  "section": "Mobile action bar",
+  "label": null,
+  "order": 131
+ },
+ {
+  "key": "this-wall-isn-t-lo.error-404.bfd56f",
+  "kind": "text",
+  "default": "Error 404",
+  "pages": [
+   "404"
+  ],
+  "section": "This wall isn't load-bearing.",
+  "label": null,
+  "order": 132
+ },
+ {
+  "key": "this-wall-isn-t-lo.this-wall-isn-t-load-bearing.656e33",
+  "kind": "text",
+  "default": "This wall isn't load-bearing.",
+  "pages": [
+   "404"
+  ],
+  "section": "This wall isn't load-bearing.",
+  "label": null,
+  "order": 133
+ },
+ {
+  "key": "this-wall-isn-t-lo.the-page-you-re-after-doesn.30f42b",
+  "kind": "text",
+  "default": "The page you're after doesn't exist — or it's still under construction. Let's get you back to solid ground.",
+  "pages": [
+   "404"
+  ],
+  "section": "This wall isn't load-bearing.",
+  "label": null,
+  "order": 134
+ },
+ {
+  "key": "this-wall-isn-t-lo.back-to-home.6110e3",
+  "kind": "text",
+  "default": "Back to home",
+  "pages": [
+   "404"
+  ],
+  "section": "This wall isn't load-bearing.",
+  "label": null,
+  "order": 135
+ },
+ {
+  "key": "this-wall-isn-t-lo.get-a-quote.88bb31",
+  "kind": "text",
+  "default": "Get a quote",
+  "pages": [
+   "404"
+  ],
+  "section": "This wall isn't load-bearing.",
+  "label": null,
+  "order": 136
+ },
+ {
+  "key": "about-header.home.8cf04a",
+  "kind": "text",
+  "default": "Home",
+  "pages": [
+   "about"
+  ],
+  "section": "About OneBuildSolution",
+  "label": null,
+  "order": 137
+ },
+ {
+  "key": "about-header.about.8f7f4c",
+  "kind": "text",
+  "default": "About",
+  "pages": [
+   "about"
+  ],
+  "section": "About OneBuildSolution",
+  "label": null,
+  "order": 138
+ },
+ {
+  "key": "about-header.about-onebuildsolution.09c74e",
+  "kind": "text",
+  "default": "About OneBuildSolution",
+  "pages": [
+   "about"
+  ],
+  "section": "About OneBuildSolution",
+  "label": null,
+  "order": 139
+ },
+ {
+  "key": "about-header.builders-who-design-designer.38c033",
+  "kind": "text",
+  "default": "Builders who design. Designers who build.",
+  "pages": [
+   "about"
+  ],
+  "section": "About OneBuildSolution",
+  "label": null,
+  "order": 140
+ },
+ {
+  "key": "about-header.we-founded-onebuildsolution.26a696",
+  "kind": "text",
+  "default": "We founded OneBuildSolution to close the gap between the people who put up the structure and the people who make the space worth being in.",
+  "pages": [
+   "about"
+  ],
+  "section": "About OneBuildSolution",
+  "label": null,
+  "order": 141
+ },
+ {
+  "key": "blog-header.home.8cf04a",
+  "kind": "text",
+  "default": "Home",
+  "pages": [
+   "blog"
+  ],
+  "section": "Journal",
+  "label": null,
+  "order": 142
+ },
+ {
+  "key": "blog-header.journal.6b2b56",
+  "kind": "text",
+  "default": "Journal",
+  "pages": [
+   "blog"
+  ],
+  "section": "Journal",
+  "label": null,
+  "order": 143
+ },
+ {
+  "key": "blog-header.notes-from-the-job-site.d62530",
+  "kind": "text",
+  "default": "Notes from the job site.",
+  "pages": [
+   "blog"
+  ],
+  "section": "Journal",
+  "label": null,
+  "order": 144
+ },
+ {
+  "key": "blog-header.how-we-price-build-and-desig.7d3e11",
+  "kind": "text",
+  "default": "How we price, build and design — written by the people doing the work, not a marketing team.",
+  "pages": [
+   "blog"
+  ],
+  "section": "Journal",
+  "label": null,
+  "order": 145
+ },
+ {
+  "key": "contact-header.home.8cf04a",
+  "kind": "text",
+  "default": "Home",
+  "pages": [
+   "contact"
+  ],
+  "section": "Contact",
+  "label": null,
+  "order": 146
+ },
+ {
+  "key": "contact-header.contact.bbaff1",
+  "kind": "text",
+  "default": "Contact",
+  "pages": [
+   "contact"
+  ],
+  "section": "Contact",
+  "label": null,
+  "order": 147
+ },
+ {
+  "key": "contact-header.let-s-build-something-good.127140",
+  "kind": "text",
+  "default": "Let's build something good.",
+  "pages": [
+   "contact"
+  ],
+  "section": "Contact",
+  "label": null,
+  "order": 148
+ },
+ {
+  "key": "contact-header.tell-us-what-you-re-planning.1a4a10",
+  "kind": "text",
+  "default": "Tell us what you're planning. We reply to every enquiry within one business day.",
+  "pages": [
+   "contact"
+  ],
+  "section": "Contact",
+  "label": null,
+  "order": 149
+ },
+ {
+  "key": "estimate-header.home.8cf04a",
+  "kind": "text",
+  "default": "Home",
+  "pages": [
+   "estimate"
+  ],
+  "section": "Get a quote",
+  "label": null,
+  "order": 150
+ },
+ {
+  "key": "estimate-header.get-a-quote.88bb31",
+  "kind": "text",
+  "default": "Get a quote",
+  "pages": [
+   "estimate"
+  ],
+  "section": "Get a quote",
+  "label": null,
+  "order": 151
+ },
+ {
+  "key": "estimate-header.get-an-instant-estimate.2bef23",
+  "kind": "text",
+  "default": "Get an instant estimate.",
+  "pages": [
+   "estimate"
+  ],
+  "section": "Get a quote",
+  "label": null,
+  "order": 152
+ },
+ {
+  "key": "estimate-header.answer-a-few-quick-questions.144294",
+  "kind": "text",
+  "default": "Answer a few quick questions and we'll give you a ballpark range in under a minute — no calls, no obligation.",
+  "pages": [
+   "estimate"
+  ],
+  "section": "Get a quote",
+  "label": null,
+  "order": 153
+ },
+ {
+  "key": "construction.construction.2a0d30",
+  "kind": "text",
+  "default": "Construction",
+  "pages": [
+   "estimate"
+  ],
+  "section": "Construction",
+  "label": null,
+  "order": 154
+ },
+ {
+  "key": "construction.ground-up-builds-and-structu.d301b0",
+  "kind": "text",
+  "default": "Ground-up builds and structural additions.",
+  "pages": [
+   "estimate"
+  ],
+  "section": "Construction",
+  "label": null,
+  "order": 155
+ },
+ {
+  "key": "construction.calculate.93f311",
+  "kind": "text",
+  "default": "Calculate",
+  "pages": [
+   "estimate"
+  ],
+  "section": "Construction",
+  "label": null,
+  "order": 156
+ },
+ {
+  "key": "construction.interior-design.b70d39",
+  "kind": "text",
+  "default": "Interior Design",
+  "pages": [
+   "estimate"
+  ],
+  "section": "Construction",
+  "label": null,
+  "order": 157
+ },
+ {
+  "key": "construction.a-full-interior-scheme-for-y.193225",
+  "kind": "text",
+  "default": "A full interior scheme for your home.",
+  "pages": [
+   "estimate"
+  ],
+  "section": "Construction",
+  "label": null,
+  "order": 158
+ },
+ {
+  "key": "construction.renovation.31b41a",
+  "kind": "text",
+  "default": "Renovation",
+  "pages": [
+   "estimate"
+  ],
+  "section": "Construction",
+  "label": null,
+  "order": 159
+ },
+ {
+  "key": "construction.rework-what-s-there-without.75f2a1",
+  "kind": "text",
+  "default": "Rework what's there without starting over.",
+  "pages": [
+   "estimate"
+  ],
+  "section": "Construction",
+  "label": null,
+  "order": 160
+ },
+ {
+  "key": "construction.prefer-to-just-send-us-a-mes.169162",
+  "kind": "text",
+  "default": "Prefer to just send us a message?",
+  "pages": [
+   "estimate"
+  ],
+  "section": "Construction",
+  "label": null,
+  "order": 161
+ },
+ {
+  "key": "construction.instead.37001e",
+  "kind": "text",
+  "default": "instead.",
+  "pages": [
+   "estimate"
+  ],
+  "section": "Construction",
+  "label": null,
+  "order": 162
+ },
+ {
+  "key": "construction.contact-us-directly.fcb475",
+  "kind": "text",
+  "default": "Contact us directly",
+  "pages": [
+   "estimate"
+  ],
+  "section": "Construction",
+  "label": null,
+  "order": 163
+ },
+ {
+  "key": "estimate-header.construction.2a0d30",
+  "kind": "text",
+  "default": "Construction",
+  "pages": [
+   "estimate"
+  ],
+  "section": "Get a quote — Construction",
+  "label": null,
+  "order": 164
+ },
+ {
+  "key": "estimate-header.get-a-quote-construction.563f22",
+  "kind": "text",
+  "default": "Get a quote — Construction",
+  "pages": [
+   "estimate"
+  ],
+  "section": "Get a quote — Construction",
+  "label": null,
+  "order": 165
+ },
+ {
+  "key": "estimate-header.let-s-scope-your-project.1ede63",
+  "kind": "text",
+  "default": "Let's scope your project.",
+  "pages": [
+   "estimate"
+  ],
+  "section": "Get a quote — Construction",
+  "label": null,
+  "order": 166
+ },
+ {
+  "key": "estimate-header.four-quick-steps-to-a-ballpa.eaf888",
+  "kind": "text",
+  "default": "Four quick steps to a ballpark estimate — no calls required.",
+  "pages": [
+   "estimate"
+  ],
+  "section": "Get a quote — Construction",
+  "label": null,
+  "order": 167
+ },
+ {
+  "key": "page.project-size.93347d",
+  "kind": "text",
+  "default": "Project size",
+  "pages": [
+   "estimate"
+  ],
+  "section": "Page",
+  "label": null,
+  "order": 168
+ },
+ {
+  "key": "page.scope.5d113f",
+  "kind": "text",
+  "default": "Scope",
+  "pages": [
+   "estimate"
+  ],
+  "section": "Page",
+  "label": null,
+  "order": 169
+ },
+ {
+  "key": "page.package.209802",
+  "kind": "text",
+  "default": "Package",
+  "pages": [
+   "estimate"
+  ],
+  "section": "Page",
+  "label": null,
+  "order": 170
+ },
+ {
+  "key": "page.get-quote.3d17f5",
+  "kind": "text",
+  "default": "Get quote",
+  "pages": [
+   "estimate"
+  ],
+  "section": "Page",
+  "label": null,
+  "order": 171
+ },
+ {
+  "key": "page.this-is-a-ballpark-estimate.5716a2",
+  "kind": "text",
+  "default": "This is a ballpark estimate for planning purposes — your final quote follows a site visit.",
+  "pages": [
+   "estimate"
+  ],
+  "section": "Page",
+  "label": null,
+  "order": 172
+ },
+ {
+  "key": "estimate-header.interior-design.b70d39",
+  "kind": "text",
+  "default": "Interior Design",
+  "pages": [
+   "estimate"
+  ],
+  "section": "Get a quote — Interior Design",
+  "label": null,
+  "order": 173
+ },
+ {
+  "key": "estimate-header.get-a-quote-interior-design.47a166",
+  "kind": "text",
+  "default": "Get a quote — Interior Design",
+  "pages": [
+   "estimate"
+  ],
+  "section": "Get a quote — Interior Design",
+  "label": null,
+  "order": 174
+ },
+ {
+  "key": "estimate-header.renovation.31b41a",
+  "kind": "text",
+  "default": "Renovation",
+  "pages": [
+   "estimate"
+  ],
+  "section": "Get a quote — Renovation",
+  "label": null,
+  "order": 175
+ },
+ {
+  "key": "estimate-header.get-a-quote-renovation.f237a1",
+  "kind": "text",
+  "default": "Get a quote — Renovation",
+  "pages": [
+   "estimate"
+  ],
+  "section": "Get a quote — Renovation",
+  "label": null,
+  "order": 176
+ },
+ {
+  "key": "team-header.home.8cf04a",
+  "kind": "text",
+  "default": "Home",
+  "pages": [
+   "team"
+  ],
+  "section": "Our team",
+  "label": null,
+  "order": 177
+ },
+ {
+  "key": "team-header.about.8f7f4c",
+  "kind": "text",
+  "default": "About",
+  "pages": [
+   "team"
+  ],
+  "section": "Our team",
+  "label": null,
+  "order": 178
+ },
+ {
+  "key": "team-header.team.ac848f",
+  "kind": "text",
+  "default": "Team",
+  "pages": [
+   "team"
+  ],
+  "section": "Our team",
+  "label": null,
+  "order": 179
+ },
+ {
+  "key": "team-header.our-team.edd6a0",
+  "kind": "text",
+  "default": "Our team",
+  "pages": [
+   "team"
+  ],
+  "section": "Our team",
+  "label": null,
+  "order": 180
+ },
+ {
+  "key": "team-header.the-people-behind-the-build.38bfea",
+  "kind": "text",
+  "default": "The people behind the build.",
+  "pages": [
+   "team"
+  ],
+  "section": "Our team",
+  "label": null,
+  "order": 181
+ },
+ {
+  "key": "team-header.one-accountable-team-named-n.ce6e0d",
+  "kind": "text",
+  "default": "One accountable team, named — not a call centre. These are the people who'll actually be on your project.",
+  "pages": [
+   "team"
+  ],
+  "section": "Our team",
+  "label": null,
+  "order": 182
+ },
+ {
+  "key": "meta.index.title",
+  "kind": "meta",
+  "default": "OneBuildSolution — Design-build construction & interiors",
+  "pages": [
+   "index"
+  ],
+  "section": "Page title (browser tab & Google)",
+  "label": "Home page — title",
+  "order": 183
+ },
+ {
+  "key": "meta.index.description",
+  "kind": "meta",
+  "default": "OneBuildSolution builds the structure and designs the space — integrated construction, interior design and renovation from one accountable team.",
+  "pages": [
+   "index"
+  ],
+  "section": "Page title (browser tab & Google)",
+  "label": "Home page — description",
+  "order": 184
+ },
+ {
+  "key": "meta.about.title",
+  "kind": "meta",
+  "default": "About — OneBuildSolution",
+  "pages": [
+   "about"
+  ],
+  "section": "Page title (browser tab & Google)",
+  "label": "About page — title",
+  "order": 185
+ },
+ {
+  "key": "meta.about.description",
+  "kind": "meta",
+  "default": "One team for the structure and the space. Meet OneBuildSolution — integrated design-build construction and interior design.",
+  "pages": [
+   "about"
+  ],
+  "section": "Page title (browser tab & Google)",
+  "label": "About page — description",
+  "order": 186
+ },
+ {
+  "key": "meta.blog.title",
+  "kind": "meta",
+  "default": "Journal — OneBuildSolution",
+  "pages": [
+   "blog"
+  ],
+  "section": "Page title (browser tab & Google)",
+  "label": "Journal page — title",
+  "order": 187
+ },
+ {
+  "key": "meta.blog.description",
+  "kind": "meta",
+  "default": "Notes from the OneBuildSolution team — how we price, build, and design, in plain language.",
+  "pages": [
+   "blog"
+  ],
+  "section": "Page title (browser tab & Google)",
+  "label": "Journal page — description",
+  "order": 188
+ },
+ {
+  "key": "meta.contact.title",
+  "kind": "meta",
+  "default": "Contact — OneBuildSolution",
+  "pages": [
+   "contact"
+  ],
+  "section": "Page title (browser tab & Google)",
+  "label": "Contact page — title",
+  "order": 189
+ },
+ {
+  "key": "meta.contact.description",
+  "kind": "meta",
+  "default": "Get a quote from OneBuildSolution. Tell us about your construction, interior design, or renovation project.",
+  "pages": [
+   "contact"
+  ],
+  "section": "Page title (browser tab & Google)",
+  "label": "Contact page — description",
+  "order": 190
+ },
+ {
+  "key": "meta.estimate.title",
+  "kind": "meta",
+  "default": "Get a Quote — OneBuildSolution",
+  "pages": [
+   "estimate"
+  ],
+  "section": "Page title (browser tab & Google)",
+  "label": "Quote pages — title",
+  "order": 191
+ },
+ {
+  "key": "meta.estimate.description",
+  "kind": "meta",
+  "default": "Get an instant ballpark estimate for your construction, interior design, or renovation project in under a minute.",
+  "pages": [
+   "estimate"
+  ],
+  "section": "Page title (browser tab & Google)",
+  "label": "Quote pages — description",
+  "order": 192
+ },
+ {
+  "key": "meta.team.title",
+  "kind": "meta",
+  "default": "Our Team — OneBuildSolution",
+  "pages": [
+   "team"
+  ],
+  "section": "Page title (browser tab & Google)",
+  "label": "Team page — title",
+  "order": 193
+ },
+ {
+  "key": "meta.team.description",
+  "kind": "meta",
+  "default": "Meet the people behind OneBuildSolution — the builders and designers who own your project from first sketch to final handover.",
+  "pages": [
+   "team"
+  ],
+  "section": "Page title (browser tab & Google)",
+  "label": "Team page — description",
+  "order": 194
+ }
+]

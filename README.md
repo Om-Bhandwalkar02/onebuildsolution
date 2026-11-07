@@ -106,6 +106,27 @@ add, edit and delete **Projects**, **Services**, **Team** and **Journal** posts
 (images can be pasted as a URL or uploaded to Storage), and read, export (CSV) or
 delete **Enquiries** and **Quotes**.
 
+**Site content** (second SQL step: run [`supabase/site-content.sql`](supabase/site-content.sql)
+once, after `setup.sql`). Every piece of text on the pages — headings,
+paragraphs, button labels, menu and footer, FAQ, stats numbers, images, page
+titles for Google, and the phone / email / address / WhatsApp number — is
+editable under **Site content** in the sidebar. Edits are stored per item; use
+**Reset to original** to undo one. Shared text (menu, footer, banners) is edited
+once and changes everywhere.
+
+Not editable from the admin: the field labels and validation messages inside the
+contact and quote forms, the quote price tables, and adding or removing whole
+sections or FAQ items (the text of the existing ones can be changed).
+
+**More admins:** create each person under Authentication → Users (Add user,
+Auto Confirm), then re-run the `insert into public.admins` statement at the
+bottom of `site-content.sql` with their email. Each admin can change their own
+password from the sidebar.
+
+`public/static/data/content-map.json` lists every editable item and its original
+text. Text added to the HTML by hand is not editable from the admin until it is
+tagged with a `data-cms` key and added to that file.
+
 A signed-in user who isn't in `public.admins` sees "No admin access" and can't
 read or change anything — the database enforces it, not the page.
 

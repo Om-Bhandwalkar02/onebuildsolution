@@ -66,6 +66,34 @@
     });
   }
 
+  function upsert(table, rows, token) {
+    return request(rest(table + "?on_conflict=key"), {
+      method: "POST",
+      headers: headers(token, { "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" }),
+      body: JSON.stringify(rows),
+    });
+  }
+
+  function removeKeys(table, keys, token) {
+    var list = keys
+      .map(function (k) {
+        return '"' + String(k).replace(/"/g, "") + '"';
+      })
+      .join(",");
+    return request(rest(table + "?key=in.(" + encodeURIComponent(list) + ")"), {
+      method: "DELETE",
+      headers: headers(token),
+    });
+  }
+
+  function changePassword(password, token) {
+    return request(base + "/auth/v1/user", {
+      method: "PUT",
+      headers: headers(token, { "Content-Type": "application/json" }),
+      body: JSON.stringify({ password: password }),
+    });
+  }
+
   function update(table, id, row, token) {
     return request(rest(table + "?id=eq." + encodeURIComponent(id)), {
       method: "PATCH",
@@ -175,6 +203,9 @@
     insert: insert,
     insertReturning: insertReturning,
     update: update,
+    upsert: upsert,
+    removeKeys: removeKeys,
+    changePassword: changePassword,
     remove: remove,
     rpc: rpc,
     signIn: signIn,
