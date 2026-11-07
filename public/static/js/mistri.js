@@ -1,8 +1,7 @@
 /* Mistri — the OneBuildSolution chat assistant (browser side).
  *
- * Off until `mistri: true` is set in config.js, after the chat function is
- * deployed. Talks to the Supabase Edge Function `mistri-chat`; the AI key never
- * reaches the browser.
+ * Off unless `mistri: true` is set in config.js. Talks to the Supabase Edge
+ * Function `mistri-chat`; the AI key never reaches the browser.
  */
 (function () {
   "use strict";
@@ -19,6 +18,14 @@
     greeting: "Namaste ji! Main Mistri hoon, OneBuildSolution ka assistant. Construction, interiors ya renovation, kya plan hai? Hinglish ya English, jaise aapko theek lage.",
     tagline: "OneBuildSolution ka AI assistant",
     tip: "Namaste ji! Kuch poochna hai?",
+  };
+
+  var STATUS = {
+    hello: "Namaste ji! Boliye, kya banwana hai?",
+    idle: "Main sun raha hoon ji.",
+    think: "Ek minute ji, soch raha hoon…",
+    type: "Jawab likh raha hoon…",
+    happy: "Ho gaya ji! Team aapko call karegi.",
   };
 
   var CHIPS = [
@@ -42,14 +49,16 @@
 
   /* ---------------------------------------------------------------- avatar */
 
-  function avatar(full, state) {
-    var vb = full ? "72 44 156 256" : "78 44 144 170";
-    var body = full
-      ? '<rect x="140" y="202" width="20" height="10" fill="#35566E"/><rect x="104" y="212" width="92" height="82" rx="22" fill="#35566E"/>' +
-        '<rect x="122" y="230" width="56" height="40" rx="12" fill="#22201C"/><circle cx="146" cy="249" r="9" fill="none" stroke="#EDEBE6" stroke-width="4"/><circle cx="162" cy="258" r="3.5" fill="#A8703F"/>' +
-        '<rect x="84" y="226" width="18" height="52" rx="9" fill="#35566E"/><circle cx="93" cy="282" r="11" fill="#EDEBE6"/>' +
-        '<g class="mi-arm"><rect x="198" y="226" width="18" height="52" rx="9" fill="#35566E"/><circle cx="207" cy="282" r="11" fill="#EDEBE6"/></g>'
-      : "";
+  // kind: "head" for the launcher, "bust" for the stage (head, shoulders, waving arm)
+  function avatar(kind, state) {
+    var vb = kind === "bust" ? "70 44 160 196" : "78 44 144 170";
+    var body =
+      kind === "bust"
+        ? '<rect x="140" y="202" width="20" height="10" fill="#35566E"/><rect x="104" y="212" width="92" height="82" rx="22" fill="#35566E"/>' +
+          '<rect x="122" y="230" width="56" height="40" rx="12" fill="#22201C"/><circle cx="146" cy="249" r="9" fill="none" stroke="#EDEBE6" stroke-width="4"/><circle cx="162" cy="258" r="3.5" fill="#A8703F"/>' +
+          '<rect x="84" y="226" width="18" height="52" rx="9" fill="#35566E"/><circle cx="93" cy="282" r="11" fill="#EDEBE6"/>' +
+          '<g class="mi-arm"><rect x="198" y="226" width="18" height="52" rx="9" fill="#35566E"/><circle cx="207" cy="282" r="11" fill="#EDEBE6"/></g>'
+        : "";
     return (
       '<div class="mi-av" data-s="' + state + '" aria-hidden="true"><svg viewBox="' + vb + '"><g class="mi-float">' +
       '<line x1="150" y1="76" x2="150" y2="58" stroke="#EDEBE6" stroke-width="4" stroke-linecap="round"/><circle class="mi-pulse" cx="150" cy="52" r="7" fill="#F0B574"/>' +
@@ -67,10 +76,14 @@
     );
   }
 
-  function setState(root, state) {
-    root.querySelectorAll(".mi-av").forEach(function (a) {
-      a.setAttribute("data-s", state);
-    });
+  // Small static face that sits beside each of Mistri's messages.
+  function mini() {
+    return (
+      '<span class="mi-mini" aria-hidden="true"><svg viewBox="82 66 136 138"><rect x="96" y="116" width="108" height="86" rx="26" fill="#EDEBE6" stroke="#22201C" stroke-width="3"/>' +
+      '<rect x="108" y="128" width="84" height="60" rx="18" fill="#22201C"/><rect x="123" y="146" width="14" height="20" rx="7" fill="#F0B574"/><rect x="163" y="146" width="14" height="20" rx="7" fill="#F0B574"/>' +
+      '<path d="M139 177Q150 185 161 177" fill="none" stroke="#F0B574" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M92 112Q92 70 150 70Q208 70 208 112Z" fill="#A8703F"/><rect x="82" y="108" width="136" height="11" rx="5.5" fill="#8F5C30"/></svg></span>'
+    );
   }
 
   /* ----------------------------------------------------------------- state */
@@ -104,14 +117,15 @@
   root.className = "mi-root";
   root.innerHTML =
     '<button class="mi-launcher" type="button" aria-label="Chat with Mistri, the OneBuildSolution assistant" aria-expanded="false" aria-controls="mi-panel">' +
-    avatar(false, "idle") + '<span class="mi-ping"></span></button>' +
+    avatar("head", "idle") + '<span class="mi-ping"></span><span class="mi-badge"></span></button>' +
     '<div class="mi-tip" hidden></div>' +
     '<section class="mi-panel" id="mi-panel" role="dialog" aria-label="Chat with Mistri" hidden>' +
-    '<header class="mi-head">' + avatar(false, "idle") +
-    '<div class="mi-title"><strong>Mistri</strong><span class="mi-tag"></span></div>' +
+    '<header class="mi-head"><div class="mi-title"><strong>Mistri<i class="mi-online"></i></strong><span class="mi-tag"></span></div>' +
     '<a class="mi-btn mi-wa" href="#" target="_blank" rel="noopener" aria-label="Talk to a person on WhatsApp" title="Talk to a person"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8.5 8.5 0 01-12.6 7.4L3 21l1.7-5.2A8.5 8.5 0 1121 12z" stroke-linecap="round" stroke-linejoin="round"/></svg></a>' +
     '<button class="mi-btn mi-close" type="button" aria-label="Close chat"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg></button></header>' +
-    '<div class="mi-body" role="log" aria-live="polite"><div class="mi-welcome">' + avatar(true, "hello") + "</div></div>" +
+    '<div class="mi-stage"><div class="mi-stage-av">' + avatar("bust", "hello") + "</div>" +
+    '<div class="mi-status" aria-live="off"><b>Mistri ji</b><span class="mi-status-text"></span></div></div>' +
+    '<div class="mi-body" role="log" aria-live="polite"></div>' +
     '<div class="mi-chips"></div>' +
     '<form class="mi-form" autocomplete="off"><input type="text" maxlength="600" placeholder="Apna sawaal likhiye…" aria-label="Your message" />' +
     '<button class="mi-send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>' +
@@ -126,8 +140,13 @@
   var form = root.querySelector(".mi-form");
   var input = form.querySelector("input");
   var sendBtn = form.querySelector(".mi-send");
+  var statusEl = root.querySelector(".mi-status-text");
+  var stageAv = root.querySelector(".mi-stage-av");
   var busy = false;
   var typingEl = null;
+  var revealTimer = null;
+  var revealDone = null;
+  var idleTimer = null;
 
   root.querySelector(".mi-tag").textContent = text("tagline");
   var wa = root.querySelector(".mi-wa");
@@ -136,21 +155,89 @@
   }
   refreshLinks();
 
+  function setState(state, override) {
+    root.querySelectorAll(".mi-av").forEach(function (a) {
+      a.setAttribute("data-s", state);
+    });
+    statusEl.textContent = override || STATUS[state] || STATUS.idle;
+  }
+
+  function settle(delay) {
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(function () {
+      setState("idle", "Aur kuch poochna hai ji?");
+    }, delay || 2200);
+  }
+
+  function nod() {
+    stageAv.classList.remove("nod");
+    void stageAv.offsetWidth;
+    stageAv.classList.add("nod");
+  }
+
   function scroll() {
     body.scrollTop = body.scrollHeight;
   }
 
-  function addMsg(role, msg, silent) {
+  function row(role) {
     var el = document.createElement("div");
-    el.className = "mi-msg " + (role === "user" ? "user" : "bot");
-    el.textContent = msg;
-    body.appendChild(el);
-    if (!silent) {
+    el.className = "mi-row " + (role === "user" ? "user" : "bot");
+    if (role !== "user") el.insertAdjacentHTML("beforeend", mini());
+    return el;
+  }
+
+  function bubble(role, msg) {
+    var b = document.createElement("div");
+    b.className = "mi-msg " + (role === "user" ? "user" : "bot");
+    b.textContent = msg;
+    return b;
+  }
+
+  function addMsg(role, msg, opts) {
+    opts = opts || {};
+    var r = row(role);
+    var b = bubble(role, opts.reveal ? "" : msg);
+    r.appendChild(b);
+    body.appendChild(r);
+    if (!opts.silent) {
       saved.msgs.push({ r: role, t: msg });
       persist();
     }
+    if (opts.reveal) reveal(b, msg);
     scroll();
-    return el;
+    return b;
+  }
+
+  // Types a reply out in front of the visitor, a few characters at a time.
+  function reveal(el, full) {
+    flushReveal();
+    if (reduced || full.length < 12) {
+      el.textContent = full;
+      return;
+    }
+    var i = 0;
+    var step = Math.max(2, Math.ceil(full.length / 110));
+    revealDone = function () {
+      el.textContent = full;
+      scroll();
+    };
+    setState("type");
+    revealTimer = setInterval(function () {
+      i += step;
+      if (i >= full.length) {
+        flushReveal();
+        return;
+      }
+      el.textContent = full.slice(0, i);
+      scroll();
+    }, 22);
+  }
+
+  function flushReveal() {
+    if (revealTimer) clearInterval(revealTimer);
+    revealTimer = null;
+    if (revealDone) revealDone();
+    revealDone = null;
   }
 
   function addCta(silent) {
@@ -171,10 +258,9 @@
 
   function showTyping() {
     hideTyping();
-    typingEl = document.createElement("div");
-    typingEl.className = "mi-typing";
-    typingEl.setAttribute("aria-label", "Mistri is typing");
-    typingEl.innerHTML = "<i></i><i></i><i></i>";
+    typingEl = row("bot");
+    typingEl.classList.add("typing");
+    typingEl.insertAdjacentHTML("beforeend", '<div class="mi-typing" aria-label="Mistri is typing"><i></i><i></i><i></i></div>');
     body.appendChild(typingEl);
     scroll();
   }
@@ -206,18 +292,13 @@
     chips.hidden = saved.msgs.length > 0;
   }
 
-  function hello() {
-    var g = document.createElement("div");
-    g.className = "mi-msg bot";
-    g.textContent = text("greeting");
-    body.appendChild(g);
-  }
-
   function restore() {
-    hello();
+    var r = row("bot");
+    r.appendChild(bubble("bot", text("greeting")));
+    body.appendChild(r);
     saved.msgs.forEach(function (m) {
       if (m.r === "cta") addCta(true);
-      else addMsg(m.r, m.t, true);
+      else addMsg(m.r, m.t, { silent: true });
     });
   }
 
@@ -230,6 +311,7 @@
         : code === 503
         ? "Mistri abhi thoda busy hai ji. Thodi der baad dobara try kijiye, ya seedhe WhatsApp ya call kar lijiye."
         : "Maaf kijiye ji, abhi connection mein dikkat hai. Aap WhatsApp ya call karke seedhe humse baat kar sakte hain.";
+    setState("idle", "Network ki dikkat hai ji.");
     addMsg("bot", msg);
     addCta();
   }
@@ -237,11 +319,13 @@
   function send(raw) {
     var msg = String(raw || input.value).trim().slice(0, 600);
     if (!msg || busy) return;
+    flushReveal();
+    clearTimeout(idleTimer);
     input.value = "";
     chips.hidden = true;
     addMsg("user", msg);
     setBusy(true);
-    setState(root, "think");
+    setState("think");
     showTyping();
     track("mistri_message", { page: location.pathname });
 
@@ -263,24 +347,22 @@
       })
       .then(function (res) {
         hideTyping();
-        if (!res.ok || !res.d || !res.d.reply) {
-          setState(root, "idle");
-          return fallback(res.status);
-        }
+        if (!res.ok || !res.d || !res.d.reply) return fallback(res.status);
         saved.sid = res.d.session_id || saved.sid;
-        setState(root, res.d.lead_saved ? "happy" : "type");
-        addMsg("bot", res.d.reply);
+        nod();
+        addMsg("bot", res.d.reply, { reveal: true });
         if (res.d.lead_saved) {
+          setState("happy");
           addCta();
           track("mistri_lead", { page: location.pathname });
+          settle(4500);
+        } else {
+          if (reduced || res.d.reply.length < 12) setState("idle", "Aur kuch poochna hai ji?");
+          else settle(Math.min(6000, 900 + res.d.reply.length * 22));
         }
-        setTimeout(function () {
-          setState(root, "idle");
-        }, 2200);
       })
       .catch(function () {
         hideTyping();
-        setState(root, "idle");
         fallback(0);
       })
       .then(function () {
@@ -296,16 +378,20 @@
     tip.hidden = true;
     launcher.setAttribute("aria-expanded", "true");
     refreshLinks();
-    setState(root, saved.msgs.length ? "idle" : "hello");
-    if (!saved.msgs.length) setTimeout(function () { setState(root, "idle"); }, 3600);
+    if (saved.msgs.length) setState("idle", "Wapas aaye ji! Boliye.");
+    else {
+      setState("hello");
+      settle(3800);
+    }
     track("mistri_open", { page: location.pathname });
     setTimeout(function () {
       input.focus();
       scroll();
-    }, 50);
+    }, 60);
   }
 
   function close() {
+    flushReveal();
     panel.hidden = true;
     launcher.setAttribute("aria-expanded", "false");
     launcher.focus();
@@ -327,8 +413,8 @@
 
   restore();
   renderChips();
+  setState("hello");
 
-  // One gentle nudge per session, never while the chat is open.
   var nudged = false;
   try {
     nudged = !!sessionStorage.getItem("obs.mistri.tip");
