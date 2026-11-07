@@ -60,10 +60,12 @@
 
   function hat() {
     return (
-      '<path d="M68 72Q68 22 110 22Q152 22 152 72Z" fill="#F2B01E"/><path d="M99 24Q110 18 121 24L121 72H99Z" fill="#E29F0E"/>' +
-      '<path d="M76 62Q80 38 100 30" fill="none" stroke="#FFD76A" stroke-width="3.5" stroke-linecap="round" opacity="0.8"/>' +
-      '<rect x="58" y="68" width="104" height="10" rx="5" fill="#D9970C"/><rect x="58" y="68" width="104" height="6" rx="3" fill="#F2B01E"/>' +
-      '<circle cx="110" cy="52" r="8" fill="#22201C"/><circle cx="113" cy="55" r="2.4" fill="#A8703F"/>'
+      // steel-blue hard hat with an oak band and the OneBuildSolution "O." tile
+      '<path d="M68 72Q68 22 110 22Q152 22 152 72Z" fill="#35566E"/><path d="M99 24Q110 18 121 24L121 72H99Z" fill="#2A4558"/>' +
+      '<path d="M68.4 61H151.6L152 72H68Z" fill="#A8703F"/>' +
+      '<path d="M76 56Q80 36 100 29" fill="none" stroke="#8FB0C6" stroke-width="3.5" stroke-linecap="round" opacity="0.9"/>' +
+      '<rect x="58" y="68" width="104" height="10" rx="5" fill="#1F3545"/><rect x="58" y="68" width="104" height="6" rx="3" fill="#35566E"/>' +
+      '<rect x="97" y="34" width="26" height="24" rx="6" fill="#EDEBE6"/><circle cx="108" cy="46" r="6" fill="none" stroke="#22201C" stroke-width="3.5"/><circle cx="116" cy="52" r="2.6" fill="#A8703F"/>'
     );
   }
 
@@ -101,9 +103,12 @@
       '<path d="M74 160Q74 146 92 146H128Q146 146 146 160L150 256Q110 264 70 256Z" fill="#35566E"/>' +
       '<path d="M96 146L110 168L124 146Z" fill="' + SKIN_D + '"/><path d="M92 146L110 172L102 148Z" fill="#EDEBE6"/><path d="M128 146L110 172L118 148Z" fill="#EDEBE6"/>' +
       '<line x1="110" y1="172" x2="110" y2="252" stroke="#243C4D" stroke-width="2"/>' +
-      '<rect x="120" y="178" width="19" height="22" rx="3" fill="#2C4A60"/><rect x="127" y="172" width="3" height="14" rx="1.5" fill="#F2B01E"/>' +
+      // charcoal work vest with oak reflective stripes and the company logo patch
+      '<path d="M74 160Q74 146 92 146L98 150L106 184L104 258Q86 258 70.500 256Z" fill="#22201C"/><path d="M146 160Q146 146 128 146L122 150L114 184L116 258Q134 258 149.500 256Z" fill="#22201C"/>' +
+      '<rect x="71.500" y="212" width="33" height="7" fill="#A8703F"/><rect x="115.500" y="212" width="33" height="7" fill="#A8703F"/>' +
+      '<rect x="122" y="168" width="20" height="20" rx="5" fill="#EDEBE6"/><circle cx="130" cy="177" r="5" fill="none" stroke="#22201C" stroke-width="3"/><circle cx="136" cy="183" r="2.2" fill="#A8703F"/>' +
       '<rect x="72" y="246" width="78" height="9" fill="#22201C"/><rect x="104" y="244" width="12" height="13" rx="2" fill="#A8703F"/>' +
-      '<rect x="80" y="252" width="16" height="16" rx="4" fill="#F2B01E"/><rect x="84" y="256" width="8" height="3" rx="1.5" fill="#22201C"/>' +
+      '<rect x="80" y="252" width="16" height="16" rx="4" fill="#EDEBE6" stroke="#A8703F" stroke-width="2.500"/><rect x="84" y="256" width="8" height="3" rx="1.5" fill="#22201C"/>' +
       // head
       '<g class="hm-head">' + faceBase(
         '<g class="hm-brows" fill="none" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"><path class="hm-brow-l" d="M89 90Q97 85 105 89"/><path class="hm-brow-r" d="M115 89Q123 85 131 90"/></g>' +
