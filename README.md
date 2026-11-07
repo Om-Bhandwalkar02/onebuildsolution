@@ -1,9 +1,9 @@
-# OneBuildSolution
+﻿# OneBuildSolution
 
 Website for **OneBuildSolution**, a construction and interior design company in
 Pune, India. *"We build the structure. We design the space."*
 
-A **static site on Vercel** with **Supabase as the entire backend** — no server
+A **static site on Vercel** with **Supabase as the entire backend** â€” no server
 of our own. Plain HTML, Tailwind CSS, Alpine.js and GSAP + Lenis on the front;
 Supabase Postgres, Auth and Storage behind it.
 
@@ -26,7 +26,7 @@ Supabase Postgres, Auth and Storage behind it.
 | Hosting     | Vercel, serving the `public/` folder as static files                      |
 | Content     | Supabase Postgres (`services`, `projects`, `team_members`, `posts`)       |
 | Forms       | Browser inserts straight into Supabase (`contact_submissions`, `quote_requests`) |
-| CMS         | `/admin` — Supabase Auth login plus forms that read and write the tables  |
+| CMS         | `/admin` â€” Supabase Auth login plus forms that read and write the tables  |
 | Images      | Supabase Storage (public `media` bucket)                                  |
 | Styling     | Tailwind CSS 3, compiled to `public/static/css/output.css`                |
 
@@ -39,7 +39,7 @@ pre-built file).
 
 **Security is Row Level Security.** The anon key in the browser can only read
 published content and *insert* leads. Only the user listed in `public.admins`
-can change content or read leads. The `service_role` key is never used here —
+can change content or read leads. The `service_role` key is never used here â€”
 **never put it in this repo.**
 
 ## Project structure
@@ -70,12 +70,12 @@ tailwind.config.js        brand tokens
 
 1. Create a project at [supabase.com](https://supabase.com). Choose the region
    nearest your visitors (**South Asia / Mumbai** for Pune).
-2. **SQL Editor** → paste [`supabase/setup.sql`](supabase/setup.sql) → **Run**.
-3. Paste [`supabase/seed.sql`](supabase/seed.sql) → **Run** for the starter
+2. **SQL Editor** â†’ paste [`supabase/setup.sql`](supabase/setup.sql) â†’ **Run**.
+3. Paste [`supabase/seed.sql`](supabase/seed.sql) â†’ **Run** for the starter
    content (re-running does nothing).
-4. **Authentication → Users → Add user**: your email and a strong password, with
+4. **Authentication â†’ Users â†’ Add user**: your email and a strong password, with
    **Auto Confirm** ticked.
-5. **Authentication → Sign In / Providers** → turn **off** "Allow new users to
+5. **Authentication â†’ Sign In / Providers** â†’ turn **off** "Allow new users to
    sign up".
 6. In the SQL Editor, make that user the admin (use your email):
 
@@ -85,17 +85,17 @@ tailwind.config.js        brand tokens
    on conflict do nothing;
    ```
 
-7. **Project Settings → API**: copy the **Project URL** and the **anon /
+7. **Project Settings â†’ API**: copy the **Project URL** and the **anon /
    publishable** key into [`public/static/js/config.js`](public/static/js/config.js).
    These two values are meant to be public.
 
 ## Setup: Vercel
 
-1. Push this repository to GitHub, then **Add New → Project** in Vercel and
+1. Push this repository to GitHub, then **Add New â†’ Project** in Vercel and
    import it.
-2. Leave the framework as **Other** and build settings empty — `vercel.json`
+2. Leave the framework as **Other** and build settings empty â€” `vercel.json`
    already sets `public` as the output folder.
-3. **Deploy.** Add your domain under Settings → Domains.
+3. **Deploy.** Add your domain under Settings â†’ Domains.
 4. Replace `https://onebuildsolution.com` in the HTML (`JSON-LD` block),
    `public/sitemap.xml` and `public/robots.txt` if your final domain differs.
 
@@ -107,9 +107,9 @@ add, edit and delete **Projects**, **Services**, **Team** and **Journal** posts
 delete **Enquiries** and **Quotes**.
 
 **Site content** (second SQL step: run [`supabase/site-content.sql`](supabase/site-content.sql)
-once, after `setup.sql`). Every piece of text on the pages — headings,
+once, after `setup.sql`). Every piece of text on the pages â€” headings,
 paragraphs, button labels, menu and footer, FAQ, stats numbers, images, page
-titles for Google, and the phone / email / address / WhatsApp number — is
+titles for Google, and the phone / email / address / WhatsApp number â€” is
 editable under **Site content** in the sidebar. Edits are stored per item; use
 **Reset to original** to undo one. Shared text (menu, footer, banners) is edited
 once and changes everywhere.
@@ -127,7 +127,7 @@ overview and sidebar count the leads still waiting for a first reply.
 `ga4Id` in `public/static/js/config.js`. It then records calls, WhatsApp and email
 clicks, enquiries and quote requests (IP anonymised). Leave it empty for none.
 
-**More admins:** create each person under Authentication → Users (Add user,
+**More admins:** create each person under Authentication â†’ Users (Add user,
 Auto Confirm), then re-run the `insert into public.admins` statement at the
 bottom of `site-content.sql` with their email. Each admin can change their own
 password from the sidebar.
@@ -137,7 +137,7 @@ text. Text added to the HTML by hand is not editable from the admin until it is
 tagged with a `data-cms` key and added to that file.
 
 A signed-in user who isn't in `public.admins` sees "No admin access" and can't
-read or change anything — the database enforces it, not the page.
+read or change anything â€” the database enforces it, not the page.
 
 Changes appear on the site immediately. New projects/services/posts get their
 own page automatically; their URLs are not in `sitemap.xml` until you add them.
@@ -146,27 +146,27 @@ own page automatically; their URLs are not in `sitemap.xml` until you add them.
 
 Mistri is an AI assistant that answers visitors in English and Hinglish, runs
 cost estimates from your pricing tables, and saves callback requests as leads.
-It only states facts from **Admin → Mistri knowledge** and the site details. It
+It only states facts from **Admin â†’ Mistri knowledge** and the site details. It
 uses Google Gemini (the free tier works).
 
-The chat button stays hidden until you finish these steps:
+Mistri stays off the site until you finish these steps:
 
 1. **Database:** run [`supabase/chat.sql`](supabase/chat.sql) once in the Supabase SQL
    editor (after the other SQL files). It creates the chat tables and starter
    knowledge taken from the website. Review that knowledge in the admin.
 2. **AI key:** create a key at aistudio.google.com/apikey.
-3. **Deploy the function:** Supabase → **Edge Functions → Deploy a new function →
+3. **Deploy the function:** Supabase â†’ **Edge Functions â†’ Deploy a new function â†’
    Via Editor**. Name it `mistri-chat`, paste
    [`supabase/functions/mistri-chat/index.ts`](supabase/functions/mistri-chat/index.ts),
    switch **Verify JWT** OFF, and deploy. (CLI alternative:
    `supabase functions deploy mistri-chat --no-verify-jwt`.)
-4. **Secrets:** Edge Functions → **Secrets** → add `GEMINI_API_KEY`. Optional:
+4. **Secrets:** Edge Functions â†’ **Secrets** â†’ add `GEMINI_API_KEY`. Optional:
    `MISTRI_MODEL` (default `gemini-2.5-flash-lite`; use the exact model name shown in
    AI Studio), `ALLOWED_ORIGINS` (your site addresses, comma separated) and
    `DAILY_MESSAGE_CAP` (default 150 visitor messages a day).
 5. **Switch it on:** set `mistri: true` in `public/static/js/config.js` and push.
 6. **Check it:** open the site, chat with Mistri, then read the transcript under
-   Admin → Conversations. Leads Mistri saves appear in Enquiries with the source
+   Admin â†’ Conversations. Leads Mistri saves appear in Enquiries with the source
    "Mistri chat".
 
 **Free tier limits and privacy.** The free Gemini quota is per day and per minute and
@@ -182,7 +182,7 @@ Protections built in: limits per visitor, per chat and per day for the whole sit
 short messages only, an allow-list of site addresses, leads saved only after the
 visitor confirms and gives a valid phone number, and no secret ever reaches the
 browser. The greeting, header line and pop-up are editable under
-**Site content → Mistri texts**.
+**Site content â†’ Mistri texts**.
 
 ## Email alerts (optional)
 
@@ -197,8 +197,8 @@ Leads are always saved and visible in `/admin`. To also get an email:
      NOTIFY_FROM="OneBuildSolution <hello@yourdomain.in>" WEBHOOK_SECRET=<random string>
    ```
 
-3. **Database → Webhooks → Create**: table `contact_submissions`, event
-   **Insert**, type **Supabase Edge Functions** → `notify-lead`, add header
+3. **Database â†’ Webhooks â†’ Create**: table `contact_submissions`, event
+   **Insert**, type **Supabase Edge Functions** â†’ `notify-lead`, add header
    `x-webhook-secret: <the same string>`. Repeat for `quote_requests`.
 
 ## Local development
@@ -215,11 +215,11 @@ CMS-created records (like `/projects/new-slug`) only work on Vercel or with
 
 ## Editing the site
 
-- **Content** — use `/admin`.
-- **Brand colours / fonts** — `tailwind.config.js` and `public/static/css/input.css`.
-- **Markup** — edit the HTML in `public/`. The navigation and footer are repeated
+- **Content** â€” use `/admin`.
+- **Brand colours / fonts** â€” `tailwind.config.js` and `public/static/css/input.css`.
+- **Markup** â€” edit the HTML in `public/`. The navigation and footer are repeated
   in each page, so change them in every file (a find-and-replace works).
-- **Stylesheet** — after changing markup classes or the theme, rebuild it:
+- **Stylesheet** â€” after changing markup classes or the theme, rebuild it:
 
   ```bash
   npm install && npm run build:css       # or: npm run watch:css
@@ -228,9 +228,9 @@ CMS-created records (like `/projects/new-slug`) only work on Vercel or with
   or with the standalone Tailwind CLI (v3.4):
   `tailwindcss -c tailwind.config.js -i public/static/css/input.css -o public/static/css/output.css --minify`
 
-- **Quote prices** — the `BASE_RANGES`, `SCOPE_INCREMENT` and `PACKAGES` tables
+- **Quote prices** â€” the `BASE_RANGES`, `SCOPE_INCREMENT` and `PACKAGES` tables
   at the top of the estimator section in `public/static/js/site.js`.
-- **Contact details** — phone, email and address live in the footer and contact
+- **Contact details** â€” phone, email and address live in the footer and contact
   section of each page.
 
 ## Plans and costs

@@ -1,30 +1,58 @@
-/* Mistri chat assistant */
+/* Mistri chat assistant: a full character on the page, a chat window beside him */
 
+.mi-root { --mi-sheet: min(72vh, 580px); }
+.mi-root[hidden], .mi-char[hidden], .mi-back[hidden], .mi-say[hidden] { display: none; }
+
+/* ---- the character ---- */
+.mi-char {
+  position: fixed; right: 0.9rem; bottom: 0; z-index: 56;
+  width: 112px; pointer-events: none;
+}
 .mi-launcher {
-  position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 56;
-  width: 64px; height: 64px; padding: 0; border-radius: 50%;
-  border: 2px solid #A8703F; background: #22201C; cursor: pointer;
-  display: grid; place-items: center;
-  transition: transform 0.25s;
+  position: relative; display: block; width: 100%; padding: 0; border: 0; background: none;
+  cursor: pointer; pointer-events: auto; transition: transform 0.25s;
+  -webkit-tap-highlight-color: transparent;
 }
-.mi-launcher:hover { transform: translateY(-3px) scale(1.04); }
-.mi-launcher:focus-visible, .mi-btn:focus-visible, .mi-chip:focus-visible, .mi-send:focus-visible { outline: 3px solid #A8703F; outline-offset: 2px; }
-.mi-launcher .mi-av { width: 44px; height: 50px; }
-.mi-ping { position: absolute; inset: -2px; border-radius: 50%; border: 2px solid #A8703F; opacity: 0; animation: mi-ping 2.8s ease-out infinite; pointer-events: none; }
-.mi-launcher[aria-expanded="true"] .mi-ping { display: none; }
-.mi-badge { position: absolute; top: 2px; right: 2px; width: 14px; height: 14px; border-radius: 50%; background: #25D366; border: 2px solid #22201C; }
+.mi-launcher:hover { transform: translateY(-3px); }
+.mi-launcher:focus-visible, .mi-hide:focus-visible, .mi-back:focus-visible, .mi-btn:focus-visible, .mi-chip:focus-visible, .mi-send:focus-visible { outline: 3px solid #A8703F; outline-offset: 2px; border-radius: 8px; }
+.mi-launcher .mi-av { width: 100%; filter: drop-shadow(0 8px 14px rgba(34, 32, 28, 0.28)); }
+.mi-badge { position: absolute; top: 20%; right: 8%; width: 13px; height: 13px; border-radius: 50%; background: #25D366; border: 2px solid #EDEBE6; }
+.mi-launcher[aria-expanded="true"] .mi-badge { display: none; }
 
-.mi-tip {
-  position: fixed; right: 5.5rem; bottom: 2rem; z-index: 56; max-width: 220px;
-  padding: 0.7rem 0.9rem; border-radius: 14px 14px 4px 14px; background: #EDEBE6; color: #22201C;
-  font: 500 0.88rem/1.35 "Work Sans", sans-serif; cursor: pointer;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25); animation: mi-in 0.35s ease both;
+.mi-hide {
+  position: absolute; top: 6px; left: 2px; width: 22px; height: 22px; display: grid; place-items: center;
+  padding: 0; border: 0; border-radius: 50%; background: #22201C; color: #EDEBE6; cursor: pointer;
+  pointer-events: auto; opacity: 0; transition: opacity 0.2s;
 }
-.mi-tip[hidden] { display: none; }
+.mi-char:hover .mi-hide, .mi-hide:focus-visible { opacity: 0.9; }
+@media (hover: none) { .mi-hide { opacity: 0.7; } }
 
+/* the "show Mistri" button once he has been hidden */
+.mi-back {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 56; width: 54px; height: 54px; padding: 8px;
+  border: 2px solid #A8703F; border-radius: 50%; background: #22201C; cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3); transition: transform 0.25s;
+}
+.mi-back:hover { transform: translateY(-3px); }
+.mi-back .mi-mini { display: block; width: 100%; height: 100%; }
+.mi-back .mi-badge { top: 2px; right: 2px; border-color: #22201C; }
+
+/* speech bubble above his head */
+.mi-say {
+  position: absolute; right: 4px; bottom: calc(100% - 4px); width: max-content; max-width: 140px;
+  padding: 0.5rem 0.7rem; border-radius: 14px 14px 4px 14px; background: #fff; color: #22201C;
+  box-shadow: 0 6px 22px rgba(34, 32, 28, 0.22); pointer-events: auto; cursor: pointer;
+  display: grid; gap: 0.05rem; animation: mi-in 0.3s ease both;
+}
+.mi-say::after { content: ""; position: absolute; right: 26px; bottom: -7px; border: 7px solid transparent; border-top-color: #fff; border-bottom: 0; }
+.mi-say b { font: 500 0.6rem "IBM Plex Mono", monospace; letter-spacing: 0.12em; text-transform: uppercase; color: #A8703F; }
+.mi-say-text { font: 500 0.8rem/1.3 "Work Sans", sans-serif; }
+.mi-root.is-open .mi-say { cursor: default; }
+
+/* ---- the chat window, beside him ---- */
 .mi-panel {
-  position: fixed; right: 1.25rem; bottom: 5.9rem; z-index: 90;
-  width: min(400px, calc(100vw - 2rem)); height: min(700px, calc(100vh - 7rem));
+  position: fixed; right: 9.9rem; bottom: 1.25rem; z-index: 90;
+  width: min(400px, calc(100vw - 11.5rem)); height: min(680px, calc(100vh - 2.5rem));
   display: flex; flex-direction: column; overflow: hidden;
   border-radius: 18px; background: #EDEBE6; color: #22201C;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
@@ -33,36 +61,14 @@
 }
 .mi-panel[hidden] { display: none; }
 
-/* header */
-.mi-head { display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 0.9rem; background: #22201C; color: #EDEBE6; flex: none; }
+.mi-head { display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 0.9rem; background: #22201C; color: #EDEBE6; flex: none; border-bottom: 4px solid #A8703F; }
+.mi-head .mi-mini { width: 34px; height: 35px; }
 .mi-title { flex: 1; min-width: 0; line-height: 1.2; }
 .mi-title strong { display: flex; align-items: center; gap: 0.45rem; font: 700 1.05rem "Archivo", sans-serif; }
 .mi-online { width: 8px; height: 8px; border-radius: 50%; background: #25D366; animation: mi-pulse 2.2s ease-in-out infinite; }
 .mi-title span { font-size: 0.78rem; color: rgba(237, 235, 230, 0.7); }
 .mi-btn { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(237, 235, 230, 0.1); color: #EDEBE6; cursor: pointer; text-decoration: none; transition: background 0.2s; }
 .mi-btn:hover { background: rgba(237, 235, 230, 0.2); }
-
-/* stage: Mistri stays here, always visible, while the messages scroll below */
-.mi-stage {
-  position: relative; flex: none; display: flex; align-items: flex-end; gap: 0.7rem;
-  padding: 0.8rem 1rem 0; min-height: 124px;
-  background-color: #E2DED6;
-  background-image: linear-gradient(rgba(53, 86, 110, 0.09) 1px, transparent 1px), linear-gradient(90deg, rgba(53, 86, 110, 0.09) 1px, transparent 1px);
-  background-size: 18px 18px;
-  border-bottom: 4px solid #A8703F;
-}
-.mi-stage-av { position: relative; flex: none; width: 92px; height: 112px; }
-.mi-stage-av::before { content: ""; position: absolute; left: 4px; bottom: 0; width: 84px; height: 84px; border-radius: 50%; background: rgba(168, 112, 63, 0.2); }
-.mi-stage-av .mi-av { position: relative; width: 100%; height: 100%; }
-.mi-stage-av.nod .mi-av { animation: mi-nod 0.5s ease; }
-.mi-status {
-  position: relative; align-self: center; margin-bottom: 0.4rem; padding: 0.55rem 0.8rem;
-  border-radius: 14px 14px 14px 4px; background: #fff; box-shadow: 0 3px 12px rgba(34, 32, 28, 0.1);
-  display: grid; gap: 0.1rem; min-width: 0;
-}
-.mi-status::before { content: ""; position: absolute; left: -7px; bottom: 6px; border: 7px solid transparent; border-right-color: #fff; border-left: 0; }
-.mi-status b { font: 500 0.66rem "IBM Plex Mono", monospace; letter-spacing: 0.12em; text-transform: uppercase; color: #A8703F; }
-.mi-status-text { font-size: 0.9rem; line-height: 1.3; font-weight: 500; }
 
 /* messages */
 .mi-body {
@@ -72,7 +78,7 @@
 }
 .mi-row { display: flex; align-items: flex-end; gap: 0.45rem; animation: mi-in 0.25s ease both; }
 .mi-row.user { justify-content: flex-end; }
-.mi-mini { flex: none; width: 30px; height: 31px; margin-bottom: 2px; }
+.mi-row .mi-mini { flex: none; width: 30px; height: 31px; margin-bottom: 2px; }
 .mi-mini svg { display: block; width: 100%; height: 100%; }
 .mi-msg { max-width: 84%; padding: 0.6rem 0.85rem; font-size: 0.93rem; line-height: 1.45; white-space: pre-wrap; word-wrap: break-word; }
 .mi-msg.bot { background: #fff; border-radius: 14px 14px 14px 4px; box-shadow: 0 1px 2px rgba(34, 32, 28, 0.08); }
@@ -91,20 +97,20 @@
 .mi-chip:hover { border-color: #A8703F; background: rgba(168, 112, 63, 0.12); }
 
 .mi-form { flex: none; display: flex; gap: 0.5rem; padding: 0.6rem 0.9rem; border-top: 1px solid rgba(34, 32, 28, 0.12); background: #f6f4ef; }
-.mi-form input { flex: 1; min-width: 0; padding: 0.65rem 0.85rem; border: 1px solid rgba(34, 32, 28, 0.25); border-radius: 999px; background: #fff; color: #22201C; font: 400 0.93rem "Work Sans", sans-serif; }
+.mi-form input { flex: 1; min-width: 0; padding: 0.65rem 0.85rem; border: 1px solid rgba(34, 32, 28, 0.25); border-radius: 999px; background: #fff; color: #22201C; font: 400 16px "Work Sans", sans-serif; }
 .mi-form input:focus { outline: 2px solid #A8703F; outline-offset: 1px; border-color: #A8703F; }
 .mi-send { display: grid; place-items: center; width: 42px; height: 42px; flex: none; border: 0; border-radius: 50%; background: #A8703F; color: #fff; cursor: pointer; }
 .mi-send:disabled { opacity: 0.45; cursor: not-allowed; }
 .mi-foot { flex: none; margin: 0; padding: 0.35rem 0.9rem 0.6rem; background: #f6f4ef; color: rgba(34, 32, 28, 0.6); font-size: 0.72rem; text-align: center; }
 .mi-foot a { color: #A8703F; }
 
-/* avatar */
+/* ---- his expressions ---- */
 .mi-av { display: block; }
-.mi-av svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.mi-av svg { display: block; width: 100%; height: auto; overflow: visible; }
 .mi-float { animation: mi-float 3.2s ease-in-out infinite; }
 .mi-blink { animation: mi-blink 4.5s infinite; transform-box: fill-box; transform-origin: center; }
 .mi-pulse { animation: mi-pulse 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.mi-arm { transform-origin: 206px 228px; transform: rotate(0); }
+.mi-arm { transform-origin: 206px 228px; transform: rotate(0); transition: transform 0.35s ease; }
 .mi-eyes-wrap { transition: transform 0.3s; }
 .mi-eyes-h, .mi-m-flat, .mi-m-open { opacity: 0; transition: opacity 0.25s; }
 .mi-av[data-s="hello"] .mi-arm { animation: mi-wave 1s ease-in-out infinite; }
@@ -112,37 +118,48 @@
 .mi-av[data-s="hello"] .mi-m-open, .mi-av[data-s="happy"] .mi-m-open { opacity: 1; }
 .mi-av[data-s="happy"] .mi-eyes { opacity: 0; }
 .mi-av[data-s="happy"] .mi-eyes-h { opacity: 1; }
-.mi-av[data-s="happy"] .mi-arm { transform: rotate(-150deg); }
+.mi-av[data-s="happy"] .mi-arm { transform: rotate(-150deg); animation: mi-cheer 0.7s ease-in-out infinite; }
+.mi-av[data-s="happy"] .mi-float { animation: mi-hop 0.7s ease-in-out infinite; }
+.mi-av[data-s="listen"] .mi-eyes-wrap { transform: translate(0, 4px); }
+.mi-av[data-s="listen"] .mi-m-smile { opacity: 1; }
 .mi-av[data-s="think"] .mi-eyes-wrap { animation: mi-scan 1.6s ease-in-out infinite; }
 .mi-av[data-s="think"] .mi-m-smile, .mi-av[data-s="type"] .mi-m-smile { opacity: 0; }
 .mi-av[data-s="think"] .mi-m-flat, .mi-av[data-s="type"] .mi-m-flat { opacity: 1; }
 .mi-av[data-s="think"] .mi-pulse { animation-duration: 0.7s; }
+.mi-av[data-s="type"] .mi-m-flat { animation: mi-talk 0.28s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.mi-av.nod { animation: mi-nod 0.5s ease; }
 
-@keyframes mi-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes mi-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes mi-hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
 @keyframes mi-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
 @keyframes mi-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.4); } }
 @keyframes mi-wave { 0%, 100% { transform: rotate(-125deg); } 50% { transform: rotate(-165deg); } }
+@keyframes mi-cheer { 0%, 100% { transform: rotate(-150deg); } 50% { transform: rotate(-172deg); } }
 @keyframes mi-scan { 0%, 100% { transform: translateX(-7px); } 50% { transform: translateX(7px); } }
+@keyframes mi-talk { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(5); } }
 @keyframes mi-dot { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-@keyframes mi-nod { 0% { transform: translateY(0) scale(1); } 40% { transform: translateY(-8px) scale(1.06); } 100% { transform: translateY(0) scale(1); } }
-@keyframes mi-ping { 0% { transform: scale(1); opacity: 0.7; } 70%, 100% { transform: scale(1.5); opacity: 0; } }
+@keyframes mi-nod { 0% { transform: translateY(0); } 35% { transform: translateY(6px); } 70% { transform: translateY(-3px); } 100% { transform: translateY(0); } }
 @keyframes mi-pop { from { opacity: 0; transform: translateY(12px) scale(0.96); } to { opacity: 1; transform: none; } }
 @keyframes mi-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-/* keep the back-to-top button clear of the launcher */
-body.mi-on .to-top { bottom: 6.2rem; }
+/* The back-to-top button moves left, out of his way (the WhatsApp button sits bottom-left, so it goes above it). */
+body.mi-on .to-top { right: auto; left: 1.25rem; bottom: 5rem; }
 
 @media (max-width: 767px) {
-  .mi-launcher { bottom: calc(4.9rem + env(safe-area-inset-bottom)); }
-  .mi-tip { bottom: calc(5.6rem + env(safe-area-inset-bottom)); }
-  body.mi-on .to-top { bottom: calc(10rem + env(safe-area-inset-bottom)); }
-  .mi-panel { right: 0; left: 0; bottom: 0; width: 100%; height: min(90vh, 700px); border-radius: 18px 18px 0 0; }
-  .mi-stage { min-height: 104px; padding-top: 0.6rem; }
-  .mi-stage-av { width: 78px; height: 96px; }
-  .mi-stage-av::before { width: 70px; height: 70px; }
-  .mi-status-text { font-size: 0.85rem; }
+  .mi-root { --mi-sheet: min(66vh, 540px); }
+  @supports (height: 1dvh) { .mi-root { --mi-sheet: min(66dvh, 540px); } }
+  .mi-char { right: 0.5rem; bottom: calc(3.4rem + env(safe-area-inset-bottom)); width: 72px; transition: bottom 0.28s ease; }
+  .mi-say { max-width: 170px; }
+  .mi-back { bottom: calc(4.2rem + env(safe-area-inset-bottom)); right: 0.75rem; }
+  body.mi-on .to-top { left: 1rem; right: auto; bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
+  /* the chat opens as a sheet from the bottom; he stands on top of it */
+  .mi-panel { right: 0; left: 0; bottom: 0; width: 100%; height: var(--mi-sheet); border-radius: 18px 18px 0 0; }
+  .mi-root.is-open .mi-char { bottom: var(--mi-sheet); }
+  .mi-root.is-open .mi-hide { display: none; }
+  .mi-root.is-open .mi-char { z-index: 91; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mi-float, .mi-blink, .mi-pulse, .mi-ping, .mi-online, .mi-typing i, .mi-av[data-s="hello"] .mi-arm, .mi-av[data-s="think"] .mi-eyes-wrap, .mi-stage-av.nod .mi-av, .mi-panel, .mi-row, .mi-msg, .mi-tip { animation: none; }
+  .mi-float, .mi-blink, .mi-pulse, .mi-online, .mi-typing i, .mi-av[data-s] .mi-arm, .mi-av[data-s] .mi-float, .mi-av[data-s] .mi-eyes-wrap, .mi-av[data-s] .mi-m-flat, .mi-av.nod, .mi-panel, .mi-row, .mi-msg, .mi-say { animation: none; }
+  .mi-char { transition: none; }
 }
