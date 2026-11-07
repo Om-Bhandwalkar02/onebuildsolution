@@ -365,6 +365,13 @@
     if (meta && page.description) meta.setAttribute("content", page.description);
     var robots = document.querySelector('meta[name="robots"]');
     if (robots) robots.remove();
+    var canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.setAttribute("rel", "canonical");
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute("href", "https://onebuildsolution.in" + location.pathname);
     var og = document.querySelector('meta[property="og:title"]');
     if (og) og.setAttribute("content", document.title);
   }

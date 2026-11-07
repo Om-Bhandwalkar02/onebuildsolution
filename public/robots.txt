@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-Sitemap: https://onebuildsolution.com/sitemap.xml
+Sitemap: https://onebuildsolution.in/sitemap.xml
