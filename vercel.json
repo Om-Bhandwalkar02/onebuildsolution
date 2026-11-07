@@ -5,9 +5,9 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/projects/:slug", "destination": "/project.html" },
-    { "source": "/services/:slug", "destination": "/service.html" },
-    { "source": "/blog/:slug", "destination": "/post.html" }
+    { "source": "/projects/:slug", "destination": "/project" },
+    { "source": "/services/:slug", "destination": "/service" },
+    { "source": "/blog/:slug", "destination": "/post" }
   ],
   "headers": [
     {
