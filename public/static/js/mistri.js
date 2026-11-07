@@ -16,8 +16,8 @@
   var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   var DEFAULTS = {
-    greeting: "Namaste ji! Main Mistri hoon, OneBuild ka assistant. Construction, interiors ya renovation, kya plan hai? Hinglish ya English, jaise aapko theek lage.",
-    tagline: "OneBuild ka AI assistant",
+    greeting: "Namaste ji! Main Mistri hoon, OneBuildSolution ka assistant. Construction, interiors ya renovation, kya plan hai? Hinglish ya English, jaise aapko theek lage.",
+    tagline: "OneBuildSolution ka AI assistant",
     tip: "Namaste ji! Kuch poochna hai?",
   };
 
@@ -103,7 +103,7 @@
   var root = document.createElement("div");
   root.className = "mi-root";
   root.innerHTML =
-    '<button class="mi-launcher" type="button" aria-label="Chat with Mistri, the OneBuild assistant" aria-expanded="false" aria-controls="mi-panel">' +
+    '<button class="mi-launcher" type="button" aria-label="Chat with Mistri, the OneBuildSolution assistant" aria-expanded="false" aria-controls="mi-panel">' +
     avatar(false, "idle") + '<span class="mi-ping"></span></button>' +
     '<div class="mi-tip" hidden></div>' +
     '<section class="mi-panel" id="mi-panel" role="dialog" aria-label="Chat with Mistri" hidden>' +

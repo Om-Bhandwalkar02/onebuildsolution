@@ -46,7 +46,7 @@
  {
   "key": "mistri.greeting",
   "kind": "text",
-  "default": "Namaste ji! Main Mistri hoon, OneBuild ka assistant. Construction, interiors ya renovation, kya plan hai? Hinglish ya English, jaise aapko theek lage.",
+  "default": "Namaste ji! Main Mistri hoon, OneBuildSolution ka assistant. Construction, interiors ya renovation, kya plan hai? Hinglish ya English, jaise aapko theek lage.",
   "pages": [
    "chat"
   ],
@@ -57,7 +57,7 @@
  {
   "key": "mistri.tagline",
   "kind": "text",
-  "default": "OneBuild ka AI assistant",
+  "default": "OneBuildSolution ka AI assistant",
   "pages": [
    "chat"
   ],
