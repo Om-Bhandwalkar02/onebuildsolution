@@ -107,6 +107,8 @@
       '<path d="M74 160Q74 146 92 146L98 150L106 184L104 258Q86 258 70.500 256Z" fill="#22201C"/><path d="M146 160Q146 146 128 146L122 150L114 184L116 258Q134 258 149.500 256Z" fill="#22201C"/>' +
       '<rect x="71.500" y="212" width="33" height="7" fill="#A8703F"/><rect x="115.500" y="212" width="33" height="7" fill="#A8703F"/>' +
       '<rect x="122" y="168" width="20" height="20" rx="5" fill="#EDEBE6"/><circle cx="130" cy="177" r="5" fill="none" stroke="#22201C" stroke-width="3"/><circle cx="136" cy="183" r="2.2" fill="#A8703F"/>' +
+      '<rect x="82" y="222" width="56" height="22" rx="3" fill="#EDEBE6"/>' +
+      '<g font-family="Archivo, sans-serif" font-weight="800" text-anchor="middle" font-size="10.500"><text x="110" y="232" textLength="50" lengthAdjust="spacingAndGlyphs" fill="#22201C">OneBuild</text><text x="110" y="242" textLength="50" lengthAdjust="spacingAndGlyphs" fill="#8F5C30">Solution</text></g>' +
       '<rect x="72" y="246" width="78" height="9" fill="#22201C"/><rect x="104" y="244" width="12" height="13" rx="2" fill="#A8703F"/>' +
       '<rect x="80" y="252" width="16" height="16" rx="4" fill="#EDEBE6" stroke="#A8703F" stroke-width="2.500"/><rect x="84" y="256" width="8" height="3" rx="1.5" fill="#22201C"/>' +
       // head
