@@ -1,4 +1,4 @@
-/* Mistri — the OneBuildSolution chat assistant (browser side).
+﻿/* Mistri — the OneBuildSolution chat assistant (browser side).
  *
  * Off unless `mistri: true` is set in config.js. Talks to the Supabase Edge
  * Function `mistri-chat`; the AI key never reaches the browser.
@@ -27,8 +27,8 @@
     hello: "Namaste ji! Boliye, kya banwana hai?",
     idle: "Main sun raha hoon ji.",
     listen: "Haan ji, bataiye…",
-    think: "Ek minute ji, soch raha hoon…",
-    type: "Jawab likh raha hoon…",
+    think: "Ek minute ji, dekh leta hoon…",
+    type: "Haan ji, suniye…",
     happy: "Ho gaya ji! Team aapko call karegi.",
   };
 
@@ -53,41 +53,84 @@
 
   /* ---------------------------------------------------------------- avatar */
 
-  // The full character: head, body, legs and boots. Only the upper body floats,
-  // so his boots stay planted on the ground.
-  function avatar(state) {
+  // Mistri is a person: a site foreman in a yellow hard hat, a moustache and a
+  // rolled-up plan in his hand. His face, brows, eyes, mouth and waving arm are
+  // separate parts so the chat can drive them (see the data-s rules in mistri.css).
+  var SKIN = "#C68A5C", SKIN_D = "#AE7449", INK = "#1D1B18";
+
+  function hat() {
     return (
-      '<div class="mi-av" data-s="' + state + '" aria-hidden="true"><svg viewBox="56 40 188 326"><ellipse cx="150" cy="361" rx="46" ry="6" fill="#22201C" opacity="0.18"/>' +
-      '<rect x="116" y="284" width="30" height="62" rx="9" fill="#22201C"/><rect x="154" y="284" width="30" height="62" rx="9" fill="#22201C"/>' +
-      '<rect x="108" y="338" width="42" height="21" rx="9" fill="#A8703F"/><rect x="150" y="338" width="42" height="21" rx="9" fill="#A8703F"/>' +
-      '<rect x="108" y="352" width="42" height="7" rx="3.5" fill="#8F5C30"/><rect x="150" y="352" width="42" height="7" rx="3.5" fill="#8F5C30"/>' +
+      '<path d="M68 72Q68 22 110 22Q152 22 152 72Z" fill="#F2B01E"/><path d="M99 24Q110 18 121 24L121 72H99Z" fill="#E29F0E"/>' +
+      '<path d="M76 62Q80 38 100 30" fill="none" stroke="#FFD76A" stroke-width="3.5" stroke-linecap="round" opacity="0.8"/>' +
+      '<rect x="58" y="68" width="104" height="10" rx="5" fill="#D9970C"/><rect x="58" y="68" width="104" height="6" rx="3" fill="#F2B01E"/>' +
+      '<circle cx="110" cy="52" r="8" fill="#22201C"/><circle cx="113" cy="55" r="2.4" fill="#A8703F"/>'
+    );
+  }
+
+  function faceBase(extra) {
+    return (
+      '<ellipse cx="76" cy="102" rx="7" ry="9" fill="' + SKIN_D + '"/><ellipse cx="144" cy="102" rx="7" ry="9" fill="' + SKIN_D + '"/>' +
+      '<path d="M78 76Q78 70 110 70Q142 70 142 76L142 108Q142 140 110 142Q78 140 78 108Z" fill="' + SKIN + '"/>' +
+      '<path d="M79 98Q78 114 85 124" fill="none" stroke="' + INK + '" stroke-width="4" stroke-linecap="round" opacity="0.85"/><path d="M141 98Q142 114 135 124" fill="none" stroke="' + INK + '" stroke-width="4" stroke-linecap="round" opacity="0.85"/>' +
+      extra
+    );
+  }
+
+  function mustache() {
+    return '<path d="M86 122Q98 112 110 119Q122 112 134 122Q126 129 110 123Q94 129 86 122Z" fill="' + INK + '"/>';
+  }
+
+  function avatar(state) {
+    var eye = function (x) {
+      return '<g class="mi-blink"><ellipse cx="' + x + '" cy="101" rx="6.5" ry="7" fill="#fff"/><circle class="hm-pupil" cx="' + x + '" cy="102" r="3.4" fill="' + INK + '"/></g>';
+    };
+    return (
+      '<div class="mi-av" data-s="' + state + '" aria-hidden="true"><svg viewBox="0 0 220 360">' +
+      // ground shadow and legs stay still
+      '<ellipse cx="110" cy="352" rx="48" ry="6" fill="#22201C" opacity="0.2"/>' +
+      '<rect x="82" y="250" width="26" height="86" rx="9" fill="#4A4640"/><rect x="112" y="250" width="26" height="86" rx="9" fill="#4A4640"/>' +
+      '<path d="M76 332H110V344Q110 350 104 350H80Q72 350 72 342Z" fill="#8F5C30"/><path d="M110 332H144L148 342Q148 350 140 350H116Q110 350 110 344Z" fill="#8F5C30"/>' +
+      '<rect x="72" y="344" width="38" height="6" rx="3" fill="#22201C"/><rect x="110" y="344" width="38" height="6" rx="3" fill="#22201C"/>' +
       '<g class="mi-float">' +
-      '<line x1="150" y1="76" x2="150" y2="58" stroke="#22201C" stroke-width="4" stroke-linecap="round"/><circle class="mi-pulse" cx="150" cy="52" r="7" fill="#F0B574"/>' +
-      '<rect x="88" y="146" width="10" height="28" rx="5" fill="#A8703F"/><rect x="202" y="146" width="10" height="28" rx="5" fill="#A8703F"/>' +
-      '<rect x="96" y="116" width="108" height="86" rx="26" fill="#EDEBE6" stroke="#22201C" stroke-width="3"/><rect x="108" y="128" width="84" height="60" rx="18" fill="#22201C"/>' +
-      '<g class="mi-eyes-wrap"><g class="mi-eyes"><rect class="mi-blink" x="123" y="146" width="14" height="20" rx="7" fill="#F0B574"/><rect class="mi-blink" x="163" y="146" width="14" height="20" rx="7" fill="#F0B574"/></g>' +
-      '<g class="mi-eyes-h" fill="none" stroke="#F0B574" stroke-width="4" stroke-linecap="round"><path d="M122 162Q130 148 138 162"/><path d="M162 162Q170 148 178 162"/></g></g>' +
-      '<path class="mi-m-smile" d="M139 177Q150 185 161 177" fill="none" stroke="#F0B574" stroke-width="3" stroke-linecap="round"/>' +
-      '<path class="mi-m-flat" d="M141 179H159" fill="none" stroke="#F0B574" stroke-width="3" stroke-linecap="round"/>' +
-      '<path class="mi-m-open" d="M137 175Q150 192 163 175Z" fill="#F0B574"/>' +
-      '<circle cx="117" cy="176" r="4" fill="#A8703F" opacity="0.7"/><circle cx="183" cy="176" r="4" fill="#A8703F" opacity="0.7"/>' +
-      '<path d="M92 112Q92 70 150 70Q208 70 208 112Z" fill="#A8703F"/><path d="M130 71Q150 65 170 71L170 112H130Z" fill="#C48A55"/>' +
-      '<path d="M106 100Q108 84 124 78" fill="none" stroke="#E2B07D" stroke-width="3" stroke-linecap="round"/><rect x="82" y="108" width="136" height="11" rx="5.5" fill="#8F5C30"/>' +
-      '<rect x="140" y="202" width="20" height="10" fill="#35566E"/><rect x="104" y="212" width="92" height="82" rx="22" fill="#35566E"/>' +
-      '<rect x="122" y="230" width="56" height="40" rx="12" fill="#22201C"/><circle cx="146" cy="249" r="9" fill="none" stroke="#EDEBE6" stroke-width="4"/><circle cx="162" cy="258" r="3.5" fill="#A8703F"/>' +
-      '<rect x="84" y="226" width="18" height="52" rx="9" fill="#35566E"/><circle cx="93" cy="282" r="11" fill="#EDEBE6" stroke="#22201C" stroke-width="2"/>' +
-      '<g class="mi-arm"><rect x="198" y="226" width="18" height="52" rx="9" fill="#35566E"/><circle cx="207" cy="282" r="11" fill="#EDEBE6" stroke="#22201C" stroke-width="2"/></g>' +
+      // the arm that holds the rolled plan
+      '<g><rect x="56" y="150" width="20" height="46" rx="10" fill="#35566E"/><rect x="59" y="188" width="15" height="34" rx="7.5" fill="' + SKIN + '"/>' +
+      '<g transform="rotate(14 70 236)"><rect x="58" y="206" width="15" height="58" rx="7.500" fill="#7FA3BA" stroke="' + INK + '" stroke-width="2"/><rect x="58" y="222" width="15" height="5" fill="#EDEBE6"/><rect x="58" y="248" width="15" height="4" fill="#EDEBE6"/></g>' +
+      '<circle cx="67" cy="226" r="9" fill="' + SKIN + '"/></g>' +
+      // torso
+      '<rect x="100" y="132" width="20" height="20" fill="' + SKIN_D + '"/>' +
+      '<path d="M74 160Q74 146 92 146H128Q146 146 146 160L150 256Q110 264 70 256Z" fill="#35566E"/>' +
+      '<path d="M96 146L110 168L124 146Z" fill="' + SKIN_D + '"/><path d="M92 146L110 172L102 148Z" fill="#EDEBE6"/><path d="M128 146L110 172L118 148Z" fill="#EDEBE6"/>' +
+      '<line x1="110" y1="172" x2="110" y2="252" stroke="#243C4D" stroke-width="2"/>' +
+      '<rect x="120" y="178" width="19" height="22" rx="3" fill="#2C4A60"/><rect x="127" y="172" width="3" height="14" rx="1.5" fill="#F2B01E"/>' +
+      '<rect x="72" y="246" width="78" height="9" fill="#22201C"/><rect x="104" y="244" width="12" height="13" rx="2" fill="#A8703F"/>' +
+      '<rect x="80" y="252" width="16" height="16" rx="4" fill="#F2B01E"/><rect x="84" y="256" width="8" height="3" rx="1.5" fill="#22201C"/>' +
+      // head
+      '<g class="hm-head">' + faceBase(
+        '<g class="hm-brows" fill="none" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"><path class="hm-brow-l" d="M89 90Q97 85 105 89"/><path class="hm-brow-r" d="M115 89Q123 85 131 90"/></g>' +
+        '<g class="mi-eyes">' + eye(97) + eye(123) + "</g>" +
+        '<g class="mi-eyes-h" fill="none" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"><path d="M90 104Q97 94 104 104"/><path d="M116 104Q123 94 130 104"/></g>' +
+        '<path d="M109 106Q115 116 107 118" fill="none" stroke="' + SKIN_D + '" stroke-width="3" stroke-linecap="round"/>' +
+        '<circle cx="88" cy="116" r="5" fill="#E0846A" opacity="0.35"/><circle cx="132" cy="116" r="5" fill="#E0846A" opacity="0.35"/>'
+      ) + mustache() +
+      '<path class="mi-m-smile" d="M100 129Q110 137 120 129" fill="none" stroke="#5A261C" stroke-width="3" stroke-linecap="round"/>' +
+      '<path class="mi-m-flat" d="M103 131H117" fill="none" stroke="#5A261C" stroke-width="3" stroke-linecap="round"/>' +
+      '<g class="mi-m-open"><path d="M100 127Q110 146 120 127Z" fill="#5A261C"/><path d="M104 136Q110 140 116 136Q110 133 104 136Z" fill="#D9695A"/></g>' +
+      hat() + "</g>" +
+      // the waving arm
+      '<g class="mi-arm"><rect x="144" y="150" width="20" height="46" rx="10" fill="#35566E"/><rect x="146" y="188" width="15" height="34" rx="7.5" fill="' + SKIN + '"/><circle cx="153.500" cy="228" r="10" fill="' + SKIN + '"/>' +
+      '<rect x="147" y="233" width="13" height="4" rx="2" fill="' + SKIN_D + '" opacity="0.6"/></g>' +
       "</g></svg></div>"
     );
   }
 
-  // Small static face: beside each of Mistri's messages, in the header, and as the "show Mistri" button.
+  // The same man, head only: beside each message, in the header, and as the "show Mistri" button.
   function mini() {
     return (
-      '<span class="mi-mini" aria-hidden="true"><svg viewBox="82 66 136 138"><rect x="96" y="116" width="108" height="86" rx="26" fill="#EDEBE6" stroke="#22201C" stroke-width="3"/>' +
-      '<rect x="108" y="128" width="84" height="60" rx="18" fill="#22201C"/><rect x="123" y="146" width="14" height="20" rx="7" fill="#F0B574"/><rect x="163" y="146" width="14" height="20" rx="7" fill="#F0B574"/>' +
-      '<path d="M139 177Q150 185 161 177" fill="none" stroke="#F0B574" stroke-width="3" stroke-linecap="round"/>' +
-      '<path d="M92 112Q92 70 150 70Q208 70 208 112Z" fill="#A8703F"/><rect x="82" y="108" width="136" height="11" rx="5.5" fill="#8F5C30"/></svg></span>'
+      '<span class="mi-mini" aria-hidden="true"><svg viewBox="56 14 108 134">' + faceBase(
+        '<ellipse cx="97" cy="101" rx="6.5" ry="7" fill="#fff"/><circle cx="97" cy="102" r="3.4" fill="' + INK + '"/><ellipse cx="123" cy="101" rx="6.5" ry="7" fill="#fff"/><circle cx="123" cy="102" r="3.4" fill="' + INK + '"/>' +
+        '<path d="M89 90Q97 85 105 89M115 89Q123 85 131 90" fill="none" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>'
+      ) + mustache() +
+      '<path d="M100 129Q110 137 120 129" fill="none" stroke="#5A261C" stroke-width="3" stroke-linecap="round"/>' + hat() + "</svg></span>"
     );
   }
 

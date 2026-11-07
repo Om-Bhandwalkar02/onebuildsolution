@@ -6,7 +6,7 @@
 /* ---- the character ---- */
 .mi-char {
   position: fixed; right: 0.9rem; bottom: 0; z-index: 56;
-  width: 112px; pointer-events: none;
+  width: 124px; pointer-events: none;
 }
 .mi-launcher {
   position: relative; display: block; width: 100%; padding: 0; border: 0; background: none;
@@ -16,7 +16,7 @@
 .mi-launcher:hover { transform: translateY(-3px); }
 .mi-launcher:focus-visible, .mi-hide:focus-visible, .mi-back:focus-visible, .mi-btn:focus-visible, .mi-chip:focus-visible, .mi-send:focus-visible { outline: 3px solid #A8703F; outline-offset: 2px; border-radius: 8px; }
 .mi-launcher .mi-av { width: 100%; filter: drop-shadow(0 8px 14px rgba(34, 32, 28, 0.28)); }
-.mi-badge { position: absolute; top: 20%; right: 8%; width: 13px; height: 13px; border-radius: 50%; background: #25D366; border: 2px solid #EDEBE6; }
+.mi-badge { position: absolute; top: 7%; right: 12%; width: 13px; height: 13px; border-radius: 50%; background: #25D366; border: 2px solid #EDEBE6; }
 .mi-launcher[aria-expanded="true"] .mi-badge { display: none; }
 
 .mi-hide {
@@ -51,8 +51,8 @@
 
 /* ---- the chat window, beside him ---- */
 .mi-panel {
-  position: fixed; right: 9.9rem; bottom: 1.25rem; z-index: 90;
-  width: min(400px, calc(100vw - 11.5rem)); height: min(680px, calc(100vh - 2.5rem));
+  position: fixed; right: 10.6rem; bottom: 1.25rem; z-index: 90;
+  width: min(400px, calc(100vw - 12.2rem)); height: min(680px, calc(100vh - 2.5rem));
   display: flex; flex-direction: column; overflow: hidden;
   border-radius: 18px; background: #EDEBE6; color: #22201C;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
@@ -107,38 +107,53 @@
 /* ---- his expressions ---- */
 .mi-av { display: block; }
 .mi-av svg { display: block; width: 100%; height: auto; overflow: visible; }
-.mi-float { animation: mi-float 3.2s ease-in-out infinite; }
-.mi-blink { animation: mi-blink 4.5s infinite; transform-box: fill-box; transform-origin: center; }
-.mi-pulse { animation: mi-pulse 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.mi-arm { transform-origin: 206px 228px; transform: rotate(0); transition: transform 0.35s ease; }
-.mi-eyes-wrap { transition: transform 0.3s; }
-.mi-eyes-h, .mi-m-flat, .mi-m-open { opacity: 0; transition: opacity 0.25s; }
+.mi-float { animation: mi-float 3.4s ease-in-out infinite; }
+.mi-blink { animation: mi-blink 4.6s infinite; transform-box: fill-box; transform-origin: center; }
+.hm-head { transform-origin: 110px 140px; transition: transform 0.35s ease; }
+.mi-arm { transform-origin: 154px 158px; transform: rotate(0); transition: transform 0.35s ease; }
+.hm-pupil { transition: transform 0.3s; }
+.hm-brows { transition: transform 0.25s; }
+.hm-brow-r { transition: transform 0.25s; }
+.mi-eyes-h, .mi-m-flat, .mi-m-open { opacity: 0; transition: opacity 0.2s; }
+
+/* hello: waves, brows up, open smile */
 .mi-av[data-s="hello"] .mi-arm { animation: mi-wave 1s ease-in-out infinite; }
+.mi-av[data-s="hello"] .hm-brows { transform: translateY(-2px); }
 .mi-av[data-s="hello"] .mi-m-smile, .mi-av[data-s="happy"] .mi-m-smile { opacity: 0; }
 .mi-av[data-s="hello"] .mi-m-open, .mi-av[data-s="happy"] .mi-m-open { opacity: 1; }
+/* listen: head tilts, eyes look down at what is being typed */
+.mi-av[data-s="listen"] .hm-head { transform: rotate(-5deg) translateY(2px); }
+.mi-av[data-s="listen"] .hm-pupil { transform: translateY(2.5px); }
+.mi-av[data-s="listen"] .hm-brows { transform: translateY(-2px); }
+/* think: looks up and around, one brow raised, lips together */
+.mi-av[data-s="think"] .hm-head { transform: rotate(5deg); }
+.mi-av[data-s="think"] .hm-pupil { animation: mi-look 1.8s ease-in-out infinite; }
+.mi-av[data-s="think"] .hm-brow-r { transform: translateY(-4px); }
+.mi-av[data-s="think"] .mi-m-smile, .mi-av[data-s="type"] .mi-m-smile { opacity: 0; }
+.mi-av[data-s="think"] .mi-m-flat { opacity: 1; }
+/* type: he is talking */
+.mi-av[data-s="type"] .mi-m-open { opacity: 1; animation: mi-talk 0.3s ease-in-out infinite; transform-box: fill-box; transform-origin: center top; }
+.mi-av[data-s="type"] .hm-head { animation: mi-bob 0.6s ease-in-out infinite; }
+.mi-av[data-s="type"] .hm-brows { transform: translateY(-1px); }
+/* happy: eyes crinkle shut, big grin, arm up, a little hop */
 .mi-av[data-s="happy"] .mi-eyes { opacity: 0; }
 .mi-av[data-s="happy"] .mi-eyes-h { opacity: 1; }
-.mi-av[data-s="happy"] .mi-arm { transform: rotate(-150deg); animation: mi-cheer 0.7s ease-in-out infinite; }
+.mi-av[data-s="happy"] .hm-brows { transform: translateY(-3px); }
+.mi-av[data-s="happy"] .mi-arm { transform: rotate(-165deg); animation: mi-cheer 0.7s ease-in-out infinite; }
 .mi-av[data-s="happy"] .mi-float { animation: mi-hop 0.7s ease-in-out infinite; }
-.mi-av[data-s="listen"] .mi-eyes-wrap { transform: translate(0, 4px); }
-.mi-av[data-s="listen"] .mi-m-smile { opacity: 1; }
-.mi-av[data-s="think"] .mi-eyes-wrap { animation: mi-scan 1.6s ease-in-out infinite; }
-.mi-av[data-s="think"] .mi-m-smile, .mi-av[data-s="type"] .mi-m-smile { opacity: 0; }
-.mi-av[data-s="think"] .mi-m-flat, .mi-av[data-s="type"] .mi-m-flat { opacity: 1; }
-.mi-av[data-s="think"] .mi-pulse { animation-duration: 0.7s; }
-.mi-av[data-s="type"] .mi-m-flat { animation: mi-talk 0.28s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.mi-av.nod { animation: mi-nod 0.5s ease; }
+.mi-av.nod .hm-head { animation: mi-hnod 0.55s ease; }
 
 @keyframes mi-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
 @keyframes mi-hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
 @keyframes mi-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
 @keyframes mi-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.4); } }
-@keyframes mi-wave { 0%, 100% { transform: rotate(-125deg); } 50% { transform: rotate(-165deg); } }
-@keyframes mi-cheer { 0%, 100% { transform: rotate(-150deg); } 50% { transform: rotate(-172deg); } }
-@keyframes mi-scan { 0%, 100% { transform: translateX(-7px); } 50% { transform: translateX(7px); } }
-@keyframes mi-talk { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(5); } }
+@keyframes mi-wave { 0%, 100% { transform: rotate(-135deg); } 50% { transform: rotate(-170deg); } }
+@keyframes mi-cheer { 0%, 100% { transform: rotate(-160deg); } 50% { transform: rotate(-178deg); } }
+@keyframes mi-look { 0%, 100% { transform: translate(-3px, -3px); } 50% { transform: translate(3px, -3px); } }
+@keyframes mi-talk { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.35); } }
+@keyframes mi-bob { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg) translateY(1px); } }
 @keyframes mi-dot { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-@keyframes mi-nod { 0% { transform: translateY(0); } 35% { transform: translateY(6px); } 70% { transform: translateY(-3px); } 100% { transform: translateY(0); } }
+@keyframes mi-hnod { 0% { transform: rotate(0); } 35% { transform: rotate(7deg) translateY(4px); } 70% { transform: rotate(-2deg); } 100% { transform: rotate(0); } }
 @keyframes mi-pop { from { opacity: 0; transform: translateY(12px) scale(0.96); } to { opacity: 1; transform: none; } }
 @keyframes mi-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
@@ -148,7 +163,7 @@ body.mi-on .to-top { right: auto; left: 1.25rem; bottom: 5rem; }
 @media (max-width: 767px) {
   .mi-root { --mi-sheet: min(66vh, 540px); }
   @supports (height: 1dvh) { .mi-root { --mi-sheet: min(66dvh, 540px); } }
-  .mi-char { right: 0.5rem; bottom: calc(3.4rem + env(safe-area-inset-bottom)); width: 72px; transition: bottom 0.28s ease; }
+  .mi-char { right: 0.5rem; bottom: calc(3.4rem + env(safe-area-inset-bottom)); width: 80px; transition: bottom 0.28s ease; }
   .mi-say { max-width: 170px; }
   .mi-back { bottom: calc(4.2rem + env(safe-area-inset-bottom)); right: 0.75rem; }
   body.mi-on .to-top { left: 1rem; right: auto; bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
@@ -160,6 +175,6 @@ body.mi-on .to-top { right: auto; left: 1.25rem; bottom: 5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mi-float, .mi-blink, .mi-pulse, .mi-online, .mi-typing i, .mi-av[data-s] .mi-arm, .mi-av[data-s] .mi-float, .mi-av[data-s] .mi-eyes-wrap, .mi-av[data-s] .mi-m-flat, .mi-av.nod, .mi-panel, .mi-row, .mi-msg, .mi-say { animation: none; }
+  .mi-float, .mi-blink, .mi-pulse, .mi-online, .mi-typing i, .mi-av[data-s] .mi-arm, .mi-av[data-s] .mi-float, .mi-av.nod .hm-head, .mi-av[data-s] .hm-head, .mi-av[data-s] .hm-pupil, .mi-av[data-s] .mi-m-open, .mi-panel, .mi-row, .mi-msg, .mi-say { animation: none; }
   .mi-char { transition: none; }
 }
