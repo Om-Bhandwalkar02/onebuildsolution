@@ -362,7 +362,7 @@
   }
 
   function setMeta(page) {
-    document.title = page.title + " — OneBuildSolution";
+    document.title = page.title + " | OneBuildSolution";
     var meta = document.querySelector('meta[name="description"]');
     if (meta && page.description) meta.setAttribute("content", page.description);
     var robots = document.querySelector('meta[name="robots"]');
@@ -416,7 +416,9 @@
     var cta = main.lastElementChild;
     main.innerHTML = page.html;
     if (cta && cta.tagName === "SECTION") main.appendChild(cta);
-    setMeta(page);
+    // Pre-built pages keep their hand-written search titles and descriptions;
+    // only pages created in the CMS get an automatically built one.
+    if (!prerendered) setMeta(page);
     refresh(main, prerendered);
   }
 
