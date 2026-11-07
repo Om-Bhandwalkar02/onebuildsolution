@@ -44,6 +44,39 @@
   "order": 0
  },
  {
+  "key": "mistri.greeting",
+  "kind": "text",
+  "default": "Namaste ji! Main Mistri hoon, OneBuild ka assistant. Construction, interiors ya renovation, kya plan hai? Hinglish ya English, jaise aapko theek lage.",
+  "pages": [
+   "chat"
+  ],
+  "section": "Mistri chat window",
+  "label": "Greeting shown when the chat opens",
+  "order": 0
+ },
+ {
+  "key": "mistri.tagline",
+  "kind": "text",
+  "default": "OneBuild ka AI assistant",
+  "pages": [
+   "chat"
+  ],
+  "section": "Mistri chat window",
+  "label": "Line under the name in the chat header",
+  "order": 0
+ },
+ {
+  "key": "mistri.tip",
+  "kind": "text",
+  "default": "Namaste ji! Kuch poochna hai?",
+  "pages": [
+   "chat"
+  ],
+  "section": "Mistri chat window",
+  "label": "Small pop-up next to the chat button",
+  "order": 0
+ },
+ {
   "key": "navigation.o.f18621",
   "kind": "text",
   "default": "O",
@@ -2911,7 +2944,7 @@
  {
   "key": "who-we-are.when-you-send-an-enquiry-or.7bdbfb",
   "kind": "text",
-  "default": "When you send an enquiry or use the quote tool we collect the details you type in: your name, email address, phone number, the type of project and your message, plus the size, scope, package and timeline you choose in the quote tool. If analytics is switched on we also collect anonymous information about how pages are used, such as which pages are visited and which buttons are clicked.",
+  "default": "When you send an enquiry or use the quote tool we collect the details you type in: your name, email address, phone number, the type of project and your message, plus the size, scope, package and timeline you choose in the quote tool. If analytics is switched on we also collect anonymous information about how pages are used, such as which pages are visited and which buttons are clicked. If you use the Mistri chat assistant we also keep the messages you type and, if you choose to share them, the name and phone number you give so the team can call you back. The assistant is an AI, so please do not type sensitive details such as bank information or passwords.",
   "pages": [
    "privacy"
   ],

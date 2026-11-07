@@ -130,3 +130,11 @@ a.btn { text-decoration: none; }
 .pill.st-visit { background: rgba(53, 86, 110, 0.85); color: #fff; }
 .pill.st-won { background: #2f7a4d; color: #fff; }
 .pill.st-lost { background: rgba(34, 32, 28, 0.1); color: var(--slate); }
+
+/* chat transcripts */
+.tr-msg { display: grid; gap: 0.15rem; margin: 0.6rem 0; max-width: 90%; }
+.tr-msg span { font: 500 0.66rem "IBM Plex Mono", monospace; letter-spacing: 0.1em; text-transform: uppercase; color: var(--slate); }
+.tr-msg p { margin: 0; padding: 0.6rem 0.8rem; border-radius: 10px; white-space: pre-wrap; word-break: break-word; color: var(--charcoal); }
+.tr-msg.u { justify-self: end; text-align: right; }
+.tr-msg.u p { background: rgba(168, 112, 63, 0.18); }
+.tr-msg.b p { background: rgba(34, 32, 28, 0.06); }

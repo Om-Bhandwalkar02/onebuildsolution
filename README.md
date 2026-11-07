@@ -142,6 +142,38 @@ read or change anything — the database enforces it, not the page.
 Changes appear on the site immediately. New projects/services/posts get their
 own page automatically; their URLs are not in `sitemap.xml` until you add them.
 
+## Mistri chat assistant (optional)
+
+Mistri is an AI assistant that answers visitors in English and Hinglish, runs
+cost estimates from your pricing tables, and saves callback requests as leads.
+It only states facts from **Admin → Mistri knowledge** and the site details.
+
+The chat button stays hidden until you finish these steps:
+
+1. **Database:** run [`supabase/chat.sql`](supabase/chat.sql) once in the Supabase SQL
+   editor (after the other SQL files). It creates the chat tables and starter
+   knowledge taken from the website. Review that knowledge in the admin.
+2. **AI key:** create an account at console.anthropic.com, add a payment method,
+   **set a monthly spending limit**, and create an API key.
+3. **Deploy the function:** Supabase → **Edge Functions → Deploy a new function →
+   Via Editor**. Name it `mistri-chat`, paste
+   [`supabase/functions/mistri-chat/index.ts`](supabase/functions/mistri-chat/index.ts),
+   switch **Verify JWT** OFF, and deploy. (CLI alternative:
+   `supabase functions deploy mistri-chat --no-verify-jwt`.)
+4. **Secrets:** Edge Functions → **Secrets** → add `ANTHROPIC_API_KEY`. Optional:
+   `MISTRI_MODEL` (default `claude-sonnet-5-5`), `ALLOWED_ORIGINS` (your site
+   addresses, comma separated) and `DAILY_MESSAGE_CAP` (default 1500 a day).
+5. **Switch it on:** set `mistri: true` in `public/static/js/config.js` and push.
+6. **Check it:** open the site, chat with Mistri, then read the transcript under
+   Admin → Conversations. Leads Mistri saves appear in Enquiries with the source
+   "Mistri chat".
+
+Protections built in: limits per visitor, per chat and per day for the whole site,
+short messages only, an allow-list of site addresses, leads saved only after the
+visitor confirms and gives a valid phone number, and no secret ever reaches the
+browser. The greeting, header line and pop-up are editable under
+**Site content → Mistri texts**.
+
 ## Email alerts (optional)
 
 Leads are always saved and visible in `/admin`. To also get an email:

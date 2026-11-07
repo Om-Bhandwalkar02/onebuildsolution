@@ -95,6 +95,20 @@
     },
   };
 
+  RESOURCES.chat_knowledge = {
+    label: "Mistri knowledge",
+    singular: "knowledge entry",
+    table: "chat_knowledge",
+    order: "order.asc,id.asc",
+    columns: [["topic", "Topic"], ["is_active", "Active"], ["order", "Order"]],
+    fields: [
+      { name: "topic", label: "Topic", type: "text", required: true, max: 160 },
+      { name: "content", label: "What Mistri may say", type: "textarea", rows: 8, required: true, hint: "Plain, accurate facts only. Mistri will not state anything that is not written here or in the site details." },
+      { name: "is_active", label: "Active", type: "checkbox", default: true, hint: "Untick to stop Mistri using this entry." },
+      { name: "order", label: "Display order", type: "number" },
+    ],
+  };
+
   var LEADS = {
     contact_submissions: {
       label: "Enquiries",
@@ -114,6 +128,7 @@
     ["team", "Team page", "/team"],
     ["blog", "Journal page", "/blog"],
     ["contact", "Contact page", "/contact"],
+    ["chat", "Mistri texts", "/"],
     ["privacy", "Privacy page", "/privacy"],
     ["estimate", "Quote pages", "/estimate"],
     ["seo", "Page titles (SEO)", "/"],
@@ -127,8 +142,9 @@
   };
 
   var SECTIONS = [
-    { id: "content", label: "Content", items: Object.keys(RESOURCES).map(function (k) { return ["resource", k, RESOURCES[k].label]; }) },
+    { id: "content", label: "Content", items: Object.keys(RESOURCES).filter(function (k) { return k !== "chat_knowledge"; }).map(function (k) { return ["resource", k, RESOURCES[k].label]; }) },
     { id: "site", label: "Site content", items: CONTENT_GROUPS.map(function (g) { return ["content", g[0], g[1]]; }) },
+    { id: "mistri", label: "Mistri chat", items: [["resource", "chat_knowledge", "Knowledge"], ["chat", "sessions", "Conversations"]] },
     { id: "leads", label: "Leads", items: Object.keys(LEADS).map(function (k) { return ["lead", k, LEADS[k].label]; }) },
   ];
 
@@ -457,6 +473,7 @@
     if (kind === "home") homeView();
     else if (kind === "resource") listView(key);
     else if (kind === "content") contentView(key);
+    else if (kind === "chat") chatView();
     else leadView(key);
   }
 
@@ -854,6 +871,7 @@
     if (col === "estimate") return inr(r.estimate_low) + " – " + inr(r.estimate_high);
     if (col === "category") return categoryLabel(r.category);
     if (col === "status") return statusLabel(r.status);
+    if (col === "source") return r.source === "chat" ? "Mistri chat" : "Website form";
     return r[col] == null ? "" : r[col];
   }
 
@@ -887,6 +905,7 @@
     setCount(key, pending(rows));
     var tracked = hasStatus(rows);
     var cols = tracked ? def.columns.slice(0, 1).concat([["status", "Status"]], def.columns.slice(1)) : def.columns;
+    if (rows.length && Object.prototype.hasOwnProperty.call(rows[0], "source")) cols = cols.concat([["source", "Source"]]);
     var list = document.getElementById("list");
     var q = document.getElementById("q");
     var csv = document.getElementById("csv");
@@ -983,6 +1002,62 @@
         await api.remove(key, r.id, await token());
         toast("Deleted.");
         refresh();
+      } catch (e) {
+        fail(e);
+      }
+    });
+  }
+
+  /* --------------------------------------------------------- conversations -- */
+
+  async function chatView() {
+    main().innerHTML =
+      '<div class="head"><div><h1>Conversations</h1><p class="muted">What visitors asked Mistri. Read these regularly, especially in the first weeks, and add or fix answers in Mistri knowledge.</p></div></div>' +
+      '<div id="list" class="card">' + loading() + "</div>";
+    var rows;
+    try {
+      rows = await api.select("chat_sessions", "select=*&order=last_at.desc&limit=100", await token());
+    } catch (e) {
+      if (e.message !== "signed-out") document.getElementById("list").innerHTML = '<p class="error pad">' + esc(e.message) + "</p>";
+      return;
+    }
+    var list = document.getElementById("list");
+    if (!rows.length) {
+      list.innerHTML = '<div class="empty"><p>No conversations yet. They appear here once visitors start chatting with Mistri.</p></div>';
+      return;
+    }
+    var html = "<table><thead><tr><th>Last message</th><th>Page</th><th>Messages</th><th>Lead</th><th></th></tr></thead><tbody>";
+    rows.forEach(function (r) {
+      html += '<tr class="click" data-id="' + esc(r.id) + '"><td>' + esc(ago(r.last_at)) + "</td><td>" + esc(r.page || "") + "</td><td>" + (r.message_count || 0) +
+        "</td><td>" + (r.lead_saved ? '<span class="pill st-won">Lead saved</span>' : "") + '</td><td class="actions"><button class="link">View</button></td></tr>';
+    });
+    list.innerHTML = html + "</tbody></table>";
+    list.addEventListener("click", function (ev) {
+      var tr = ev.target.closest("tr[data-id]");
+      if (tr) openChat(tr.getAttribute("data-id"));
+    });
+  }
+
+  async function openChat(id) {
+    var rows;
+    try {
+      rows = await api.select("chat_messages", "select=role,content,created_at&session_id=eq." + encodeURIComponent(id) + "&order=id.asc", await token());
+    } catch (e) {
+      return fail(e);
+    }
+    var body = rows.map(function (m) {
+      return '<div class="tr-msg ' + (m.role === "user" ? "u" : "b") + '"><span>' + (m.role === "user" ? "Visitor" : "Mistri") + "</span><p>" + esc(m.content) + "</p></div>";
+    }).join("");
+    var m = openModal("<h2>Conversation</h2>" + (body || '<p class="muted">No messages.</p>') +
+      '<div class="modal-actions spread"><button class="btn danger-ghost" data-del>Delete</button><span class="grow"></span><button class="btn" data-close>Close</button></div>');
+    m.el.querySelector("[data-del]").addEventListener("click", async function () {
+      m.close();
+      var ok = await confirmDialog("Delete this conversation?", "The transcript will be removed permanently.", "Delete", true);
+      if (!ok) return;
+      try {
+        await api.remove("chat_sessions", id, await token());
+        toast("Deleted.");
+        chatView();
       } catch (e) {
         fail(e);
       }
