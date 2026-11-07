@@ -118,6 +118,15 @@ Not editable from the admin: the field labels and validation messages inside the
 contact and quote forms, the quote price tables, and adding or removing whole
 sections or FAQ items (the text of the existing ones can be changed).
 
+**Lead tracking** (third SQL step: run [`supabase/lead-status.sql`](supabase/lead-status.sql)
+once). Each enquiry and quote request gets a status (New, Contacted, Site visit
+booked, Won, Lost) and private notes, set from the lead's details window. The
+overview and sidebar count the leads still waiting for a first reply.
+
+**Analytics (optional):** put a Google Analytics 4 Measurement ID in
+`ga4Id` in `public/static/js/config.js`. It then records calls, WhatsApp and email
+clicks, enquiries and quote requests (IP anonymised). Leave it empty for none.
+
 **More admins:** create each person under Authentication → Users (Add user,
 Auto Confirm), then re-run the `insert into public.admins` statement at the
 bottom of `site-content.sql` with their email. Each admin can change their own

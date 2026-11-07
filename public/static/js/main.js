@@ -234,13 +234,17 @@
   function initIntroLoader() {
     var loader = document.querySelector("[data-intro]");
     if (!loader) return;
-    if (reduced) {
+    var seen = root.classList.contains("intro-seen");
+    if (reduced || seen) {
       if (loader.parentNode) loader.parentNode.removeChild(loader);
       return;
     }
+    try {
+      sessionStorage.setItem("obs.intro", "1");
+    } catch (e) {}
     setTimeout(function () {
       if (loader.parentNode) loader.parentNode.removeChild(loader);
-    }, 2100);
+    }, 1250);
   }
 
   function initSmoothScroll() {

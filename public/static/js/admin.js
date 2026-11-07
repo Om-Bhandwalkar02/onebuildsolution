@@ -114,6 +114,7 @@
     ["team", "Team page", "/team"],
     ["blog", "Journal page", "/blog"],
     ["contact", "Contact page", "/contact"],
+    ["privacy", "Privacy page", "/privacy"],
     ["estimate", "Quote pages", "/estimate"],
     ["seo", "Page titles (SEO)", "/"],
     ["404", "Not-found page", "/404"],
@@ -476,6 +477,22 @@
     return rows.filter(function (r) { return new Date(r.created_at).getTime() >= cutoff; }).length;
   }
 
+  var STATUSES = [["new", "New"], ["contacted", "Contacted"], ["visit", "Site visit booked"], ["won", "Won"], ["lost", "Lost"]];
+
+  function statusLabel(v) {
+    return (STATUSES.filter(function (x) { return x[0] === v; })[0] || [0, "New"])[1];
+  }
+
+  function hasStatus(rows) {
+    return !!rows.length && Object.prototype.hasOwnProperty.call(rows[0], "status");
+  }
+
+  // Leads still waiting for a first reply (or, before status tracking exists, those from the last 7 days).
+  function pending(rows) {
+    if (hasStatus(rows)) return rows.filter(function (r) { return r.status === "new"; }).length;
+    return recent(rows);
+  }
+
   function setCount(key, n) {
     var el = app.querySelector('[data-count="' + key + '"]');
     if (!el) return;
@@ -499,12 +516,12 @@
       get("services", "select=id"),
       get("team_members", "select=id"),
       get("posts", "select=id,is_published"),
-      get("contact_submissions", "select=id,name,phone,project_type,message,created_at&order=created_at.desc&limit=200"),
-      get("quote_requests", "select=id,name,phone,category,estimate_low,estimate_high,created_at&order=created_at.desc&limit=200"),
+      get("contact_submissions", "select=*&order=created_at.desc&limit=200"),
+      get("quote_requests", "select=*&order=created_at.desc&limit=200"),
     ]);
     var enquiries = data[4], quotes = data[5];
-    setCount("contact_submissions", recent(enquiries));
-    setCount("quote_requests", recent(quotes));
+    setCount("contact_submissions", pending(enquiries));
+    setCount("quote_requests", pending(quotes));
 
     function stat(label, n, go, extra) {
       return '<button class="stat" data-go="' + go + '"><span class="num">' + n + '</span><span class="lbl">' + label + "</span>" + (extra ? '<span class="sub">' + extra + "</span>" : "") + "</button>";
@@ -513,8 +530,8 @@
     var html =
       '<div class="head"><div><h1>Overview</h1><p class="muted">Welcome back. Here is what is happening on the site.</p></div></div>' +
       '<div class="stats">' +
-      stat("New enquiries", recent(enquiries), "lead:contact_submissions", "last " + LEAD_WINDOW_DAYS + " days · " + enquiries.length + " total") +
-      stat("New quote requests", recent(quotes), "lead:quote_requests", "last " + LEAD_WINDOW_DAYS + " days · " + quotes.length + " total") +
+      stat("New enquiries", pending(enquiries), "lead:contact_submissions", (hasStatus(enquiries) ? "waiting for a reply" : "last " + LEAD_WINDOW_DAYS + " days") + " · " + enquiries.length + " total") +
+      stat("New quote requests", pending(quotes), "lead:quote_requests", (hasStatus(quotes) ? "waiting for a reply" : "last " + LEAD_WINDOW_DAYS + " days") + " · " + quotes.length + " total") +
       stat("Projects", data[0].length, "resource:projects") +
       stat("Services", data[1].length, "resource:services") +
       stat("Team", data[2].length, "resource:team_members") +
@@ -836,6 +853,7 @@
     if (col === "created_at") return fmtDate(r.created_at);
     if (col === "estimate") return inr(r.estimate_low) + " – " + inr(r.estimate_high);
     if (col === "category") return categoryLabel(r.category);
+    if (col === "status") return statusLabel(r.status);
     return r[col] == null ? "" : r[col];
   }
 
@@ -866,19 +884,30 @@
       if (e.message !== "signed-out") document.getElementById("list").innerHTML = '<p class="error pad">' + esc(e.message) + "</p>";
       return;
     }
-    setCount(key, recent(rows));
+    setCount(key, pending(rows));
+    var tracked = hasStatus(rows);
+    var cols = tracked ? def.columns.slice(0, 1).concat([["status", "Status"]], def.columns.slice(1)) : def.columns;
     var list = document.getElementById("list");
     var q = document.getElementById("q");
     var csv = document.getElementById("csv");
     csv.disabled = !rows.length;
-    csv.addEventListener("click", function () { downloadCsv(key, def.columns, rows); });
+    csv.addEventListener("click", function () { downloadCsv(key, cols, rows); });
+    var stSel = null;
+    if (tracked) {
+      document.querySelector(".toolbar").insertAdjacentHTML("beforeend",
+        '<select id="st" aria-label="Filter by status"><option value="">All statuses</option>' +
+        STATUSES.map(function (x) { return '<option value="' + x[0] + '">' + x[1] + "</option>"; }).join("") + "</select>");
+      stSel = document.getElementById("st");
+      stSel.addEventListener("change", function () { render(); });
+    }
 
-    var shortCols = def.columns.filter(function (c) { return ["message", "scope_labels", "size_label", "package_label", "timeline_label"].indexOf(c[0]) === -1; });
+    var shortCols = cols.filter(function (c) { return ["message", "scope_labels", "size_label", "package_label", "timeline_label"].indexOf(c[0]) === -1; });
 
     function render() {
       var term = q.value.trim().toLowerCase();
       var shown = rows.filter(function (r) {
-        return !term || def.columns.some(function (c) { return String(leadValue(c[0], r)).toLowerCase().indexOf(term) !== -1; });
+        if (stSel && stSel.value && r.status !== stSel.value) return false;
+        return !term || cols.some(function (c) { return String(leadValue(c[0], r)).toLowerCase().indexOf(term) !== -1; });
       });
       document.getElementById("count").textContent = shown.length + (shown.length === 1 ? " submission" : " submissions");
       if (!shown.length) {
@@ -890,7 +919,8 @@
         var fresh = Date.now() - new Date(r.created_at).getTime() < 48 * 3600000;
         html += '<tr class="click" data-id="' + r.id + '">' + shortCols.map(function (c, i) {
           var v = esc(leadValue(c[0], r));
-          if (c[0] === "created_at") v = esc(ago(r.created_at)) + (fresh ? ' <span class="pill">New</span>' : "");
+          if (c[0] === "created_at") v = esc(ago(r.created_at)) + (fresh && !tracked ? ' <span class="pill">New</span>' : "");
+          if (c[0] === "status") v = '<span class="pill st-' + esc(r.status) + '">' + v + "</span>";
           return "<td>" + v + "</td>";
         }).join("") + '<td class="actions"><button class="link" data-open="' + r.id + '">View</button></td></tr>';
       });
@@ -903,24 +933,48 @@
       var tr = ev.target.closest("tr[data-id]");
       if (!tr) return;
       var row = rows.filter(function (r) { return String(r.id) === tr.getAttribute("data-id"); })[0];
-      openLead(key, def, row, function () { leadView(key); });
+      openLead(key, cols, row, function () { leadView(key); });
     });
   }
 
   function openLead(key, def, r, refresh) {
     var digits = String(r.phone || "").replace(/\D/g, "");
     var wa = digits.length === 10 ? "91" + digits : digits;
-    var body = def.columns.map(function (c) {
+    var tracked = Object.prototype.hasOwnProperty.call(r, "status");
+    var cols = Array.isArray(def) ? def : def.columns;
+    var body = cols.filter(function (c) { return c[0] !== "status"; }).map(function (c) {
       var v = leadValue(c[0], r);
       return '<div class="kv"><dt>' + c[1] + "</dt><dd>" + (v === "" ? "—" : esc(v)) + "</dd></div>";
     }).join("");
+    var track = tracked
+      ? '<div class="lead-track"><label>Status<select data-status>' + STATUSES.map(function (x) {
+          return '<option value="' + x[0] + '"' + (x[0] === r.status ? " selected" : "") + ">" + x[1] + "</option>";
+        }).join("") + '</select></label><label>Private notes<textarea data-notes rows="3" placeholder="Call outcome, budget, site visit date…">' + esc(r.notes || "") +
+        '</textarea></label><button class="btn small" data-savetrack>Save status &amp; notes</button></div>'
+      : '<p class="hint">To track status and notes for each lead, run <code>supabase/lead-status.sql</code> once in Supabase.</p>';
     var m = openModal(
-      "<h2>" + esc(r.name) + '</h2><dl class="kvs">' + body + "</dl>" +
+      "<h2>" + esc(r.name) + '</h2><dl class="kvs">' + body + "</dl>" + track +
         '<div class="modal-actions spread"><button class="btn danger-ghost" data-del>Delete</button><span class="grow"></span>' +
         '<a class="btn" href="mailto:' + esc(r.email) + '">Email</a>' +
         '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/' + wa + '">WhatsApp</a>' +
         '<a class="btn primary" href="tel:' + esc(String(r.phone).replace(/[^\d+]/g, "")) + '">Call</a></div>'
     );
+    var saveTrack = m.el.querySelector("[data-savetrack]");
+    if (saveTrack) {
+      saveTrack.addEventListener("click", async function () {
+        saveTrack.disabled = true;
+        try {
+          var notes = m.el.querySelector("[data-notes]").value.trim();
+          await api.update(key, r.id, { status: m.el.querySelector("[data-status]").value, notes: notes || null }, await token());
+          toast("Saved.");
+          m.close();
+          refresh();
+        } catch (e) {
+          saveTrack.disabled = false;
+          fail(e);
+        }
+      });
+    }
     m.el.querySelector("[data-del]").addEventListener("click", async function () {
       m.close();
       var ok = await confirmDialog("Delete this submission?", "It will be removed permanently. You may want to export a CSV first.", "Delete", true);

@@ -55,6 +55,7 @@
    "contact",
    "estimate",
    "post",
+   "privacy",
    "project",
    "projects",
    "service",
@@ -77,6 +78,7 @@
    "contact",
    "estimate",
    "post",
+   "privacy",
    "project",
    "projects",
    "service",
@@ -99,6 +101,7 @@
    "contact",
    "estimate",
    "post",
+   "privacy",
    "project",
    "projects",
    "service",
@@ -121,6 +124,7 @@
    "contact",
    "estimate",
    "post",
+   "privacy",
    "project",
    "projects",
    "service",
@@ -143,6 +147,7 @@
    "contact",
    "estimate",
    "post",
+   "privacy",
    "project",
    "projects",
    "service",
@@ -165,6 +170,7 @@
    "contact",
    "estimate",
    "post",
+   "privacy",
    "project",
    "projects",
    "service",
@@ -187,6 +193,7 @@
    "contact",
    "estimate",
    "post",
+   "privacy",
    "project",
    "projects",
    "service",
@@ -209,6 +216,7 @@
    "contact",
    "estimate",
    "post",
+   "privacy",
    "project",
    "projects",
    "service",
@@ -231,6 +239,7 @@
    "contact",
    "estimate",
    "post",
+   "privacy",
    "project",
    "projects",
    "service",
@@ -253,6 +262,7 @@
    "contact",
    "estimate",
    "post",
+   "privacy",
    "project",
    "projects",
    "service",
@@ -415,6 +425,7 @@
    "about",
    "blog",
    "post",
+   "privacy",
    "project",
    "projects",
    "service",
@@ -434,6 +445,7 @@
    "about",
    "blog",
    "post",
+   "privacy",
    "project",
    "projects",
    "service",
@@ -453,6 +465,7 @@
    "about",
    "blog",
    "post",
+   "privacy",
    "project",
    "projects",
    "service",
@@ -472,6 +485,7 @@
    "about",
    "blog",
    "post",
+   "privacy",
    "project",
    "projects",
    "service",
@@ -491,6 +505,7 @@
    "about",
    "blog",
    "post",
+   "privacy",
    "project",
    "projects",
    "service",
@@ -535,6 +550,127 @@
   "order": 31
  },
  {
+  "key": "quick-estimate.instant-estimate.13ffb6",
+  "kind": "text",
+  "default": "Instant estimate",
+  "pages": [
+   "index"
+  ],
+  "section": "Instant estimate",
+  "label": null,
+  "order": 32
+ },
+ {
+  "key": "quick-estimate.what-could-your-project-cost.9940bd",
+  "kind": "text",
+  "default": "What could your\nproject cost?",
+  "pages": [
+   "index"
+  ],
+  "section": "Instant estimate",
+  "label": null,
+  "order": 33
+ },
+ {
+  "key": "quick-estimate.pick-a-service-a-size-and-a.eba034",
+  "kind": "text",
+  "default": "Pick a service, a size and a finish and see a ballpark range for Pune straight away. No phone call, no obligation.",
+  "pages": [
+   "index"
+  ],
+  "section": "Instant estimate",
+  "label": null,
+  "order": 34
+ },
+ {
+  "key": "quick-estimate.realistic-rupee-ranges-not-t.19ef9b",
+  "kind": "text",
+  "default": "Realistic rupee ranges, not teaser prices",
+  "pages": [
+   "index"
+  ],
+  "section": "Instant estimate",
+  "label": null,
+  "order": 35
+ },
+ {
+  "key": "quick-estimate.refine-it-in-the-full-quote.429ea5",
+  "kind": "text",
+  "default": "Refine it in the full quote tool in under a minute",
+  "pages": [
+   "index"
+  ],
+  "section": "Instant estimate",
+  "label": null,
+  "order": 36
+ },
+ {
+  "key": "quick-estimate.a-free-site-visit-confirms-t.254245",
+  "kind": "text",
+  "default": "A free site visit confirms the final number",
+  "pages": [
+   "index"
+  ],
+  "section": "Instant estimate",
+  "label": null,
+  "order": 37
+ },
+ {
+  "key": "quick-estimate.project-size.93347d",
+  "kind": "text",
+  "default": "Project size",
+  "pages": [
+   "index"
+  ],
+  "section": "Instant estimate",
+  "label": null,
+  "order": 38
+ },
+ {
+  "key": "quick-estimate.finish-level.8f6a26",
+  "kind": "text",
+  "default": "Finish level",
+  "pages": [
+   "index"
+  ],
+  "section": "Instant estimate",
+  "label": null,
+  "order": 39
+ },
+ {
+  "key": "quick-estimate.ballpark-range.1080cf",
+  "kind": "text",
+  "default": "Ballpark range",
+  "pages": [
+   "index"
+  ],
+  "section": "Instant estimate",
+  "label": null,
+  "order": 40
+ },
+ {
+  "key": "quick-estimate.planning-stage-range-for-the.97dabe",
+  "kind": "text",
+  "default": "Planning-stage range for the structure and main works. Add the areas you need in the full quote for a closer figure.",
+  "pages": [
+   "index"
+  ],
+  "section": "Instant estimate",
+  "label": null,
+  "order": 41
+ },
+ {
+  "key": "quick-estimate.get-my-detailed-quote.a30276",
+  "kind": "text",
+  "default": "Get my detailed quote",
+  "pages": [
+   "index"
+  ],
+  "section": "Instant estimate",
+  "label": null,
+  "order": 42
+ },
+ {
   "key": "proof-not-promises.img-pexels-photo-8961065.24ed0f",
   "kind": "image",
   "default": "https://images.pexels.com/photos/8961065/pexels-photo-8961065.jpeg?auto=compress&cs=tinysrgb&w=1600",
@@ -544,7 +680,7 @@
   ],
   "section": "Proof, not promises",
   "label": "Image",
-  "order": 32
+  "order": 43
  },
  {
   "key": "proof-not-promises.proof-not-promises.cc75f8",
@@ -556,7 +692,7 @@
   ],
   "section": "Proof, not promises",
   "label": null,
-  "order": 33
+  "order": 44
  },
  {
   "key": "proof-not-promises.count-240-0",
@@ -568,7 +704,7 @@
   ],
   "section": "Proof, not promises",
   "label": "Counter number",
-  "order": 34
+  "order": 45
  },
  {
   "key": "proof-not-promises.projects-delivered.ca2b5f",
@@ -580,7 +716,7 @@
   ],
   "section": "Proof, not promises",
   "label": null,
-  "order": 35
+  "order": 46
  },
  {
   "key": "proof-not-promises.count-18-0",
@@ -592,7 +728,7 @@
   ],
   "section": "Proof, not promises",
   "label": "Counter number",
-  "order": 36
+  "order": 47
  },
  {
   "key": "proof-not-promises.years-building-designing.19aec3",
@@ -604,7 +740,7 @@
   ],
   "section": "Proof, not promises",
   "label": null,
-  "order": 37
+  "order": 48
  },
  {
   "key": "proof-not-promises.count-94-0",
@@ -616,7 +752,7 @@
   ],
   "section": "Proof, not promises",
   "label": "Counter number",
-  "order": 38
+  "order": 49
  },
  {
   "key": "proof-not-promises.repeat-referral-clients.1016c8",
@@ -628,7 +764,7 @@
   ],
   "section": "Proof, not promises",
   "label": null,
-  "order": 39
+  "order": 50
  },
  {
   "key": "our-promise.our-promise.afd20a",
@@ -639,7 +775,7 @@
   ],
   "section": "— Our promise",
   "label": null,
-  "order": 40
+  "order": 51
  },
  {
   "key": "our-promise.we-don-t-hand-your-project-b.071cb5",
@@ -650,7 +786,7 @@
   ],
   "section": "— Our promise",
   "label": null,
-  "order": 41
+  "order": 52
  },
  {
   "key": "about.who-we-are.6d5435",
@@ -662,7 +798,7 @@
   ],
   "section": "Who we are",
   "label": null,
-  "order": 42
+  "order": 53
  },
  {
   "key": "about.one-team-for-the-structure-a.10542c",
@@ -674,7 +810,7 @@
   ],
   "section": "Who we are",
   "label": null,
-  "order": 43
+  "order": 54
  },
  {
   "key": "about.most-projects-are-handed-bet.f36a05",
@@ -686,7 +822,7 @@
   ],
   "section": "Who we are",
   "label": null,
-  "order": 44
+  "order": 55
  },
  {
   "key": "about.we-re-builders-who-care-abou.f69726",
@@ -698,7 +834,7 @@
   ],
   "section": "Who we are",
   "label": null,
-  "order": 45
+  "order": 56
  },
  {
   "key": "about.meet-the-team.e79c66",
@@ -710,7 +846,7 @@
   ],
   "section": "Who we are",
   "label": null,
-  "order": 46
+  "order": 57
  },
  {
   "key": "about.history.16d2b3",
@@ -722,7 +858,7 @@
   ],
   "section": "Who we are",
   "label": null,
-  "order": 47
+  "order": 58
  },
  {
   "key": "about.mission.70d529",
@@ -734,7 +870,7 @@
   ],
   "section": "Who we are",
   "label": null,
-  "order": 48
+  "order": 59
  },
  {
   "key": "about.vision.99a062",
@@ -746,7 +882,7 @@
   ],
   "section": "Who we are",
   "label": null,
-  "order": 49
+  "order": 60
  },
  {
   "key": "about.onebuildsolution-started-in.d042a4",
@@ -758,7 +894,7 @@
   ],
   "section": "Who we are",
   "label": null,
-  "order": 50
+  "order": 61
  },
  {
   "key": "about.to-deliver-buildings-and-int.a794f5",
@@ -770,7 +906,7 @@
   ],
   "section": "Who we are",
   "label": null,
-  "order": 51
+  "order": 62
  },
  {
   "key": "about.a-world-where-the-builder-an.ef99c0",
@@ -782,7 +918,7 @@
   ],
   "section": "Who we are",
   "label": null,
-  "order": 52
+  "order": 63
  },
  {
   "key": "about.img-pexels-photo-1080721.57b535",
@@ -794,7 +930,7 @@
   ],
   "section": "Who we are",
   "label": "Image",
-  "order": 53
+  "order": 64
  },
  {
   "key": "about.img-pexels-photo-1216589.fe3634",
@@ -806,7 +942,7 @@
   ],
   "section": "Who we are",
   "label": "Image",
-  "order": 54
+  "order": 65
  },
  {
   "key": "about.how-we-work.1ef1eb",
@@ -818,7 +954,7 @@
   ],
   "section": "Who we are",
   "label": null,
-  "order": 55
+  "order": 66
  },
  {
   "key": "about.a-clear-path-from-brief-to-k.b7d6d2",
@@ -830,7 +966,7 @@
   ],
   "section": "Who we are",
   "label": null,
-  "order": 56
+  "order": 67
  },
  {
   "key": "about.consult-blueprint.dfa4b5",
@@ -842,7 +978,7 @@
   ],
   "section": "Who we are",
   "label": null,
-  "order": 57
+  "order": 68
  },
  {
   "key": "about.we-listen-survey-the-site-an.032a36",
@@ -854,7 +990,7 @@
   ],
   "section": "Who we are",
   "label": null,
-  "order": 58
+  "order": 69
  },
  {
   "key": "about.design-specify.404472",
@@ -866,7 +1002,7 @@
   ],
   "section": "Who we are",
   "label": null,
-  "order": 59
+  "order": 70
  },
  {
   "key": "about.structure-and-interiors-are.81b9eb",
@@ -878,7 +1014,7 @@
   ],
   "section": "Who we are",
   "label": null,
-  "order": 60
+  "order": 71
  },
  {
   "key": "about.build-craft.31f458",
@@ -890,7 +1026,7 @@
   ],
   "section": "Who we are",
   "label": null,
-  "order": 61
+  "order": 72
  },
  {
   "key": "about.one-accountable-crew-builds.e5930d",
@@ -902,7 +1038,7 @@
   ],
   "section": "Who we are",
   "label": null,
-  "order": 62
+  "order": 73
  },
  {
   "key": "about.finish-handover.a45c57",
@@ -914,7 +1050,7 @@
   ],
   "section": "Who we are",
   "label": null,
-  "order": 63
+  "order": 74
  },
  {
   "key": "about.we-snag-clean-and-walk-you-t.c568d0",
@@ -926,7 +1062,7 @@
   ],
   "section": "Who we are",
   "label": null,
-  "order": 64
+  "order": 75
  },
  {
   "key": "projects.selected-work.c7515c",
@@ -937,7 +1073,7 @@
   ],
   "section": "Selected work",
   "label": null,
-  "order": 65
+  "order": 76
  },
  {
   "key": "projects.structures-we-ve-raised-spac.1b9215",
@@ -948,7 +1084,7 @@
   ],
   "section": "Selected work",
   "label": null,
-  "order": 66
+  "order": 77
  },
  {
   "key": "projects.all.b1c94c",
@@ -959,7 +1095,7 @@
   ],
   "section": "Selected work",
   "label": null,
-  "order": 67
+  "order": 78
  },
  {
   "key": "projects.construction.2a0d30",
@@ -970,7 +1106,7 @@
   ],
   "section": "Selected work",
   "label": null,
-  "order": 68
+  "order": 79
  },
  {
   "key": "projects.interior-design.b70d39",
@@ -981,7 +1117,7 @@
   ],
   "section": "Selected work",
   "label": null,
-  "order": 69
+  "order": 80
  },
  {
   "key": "projects.renovation.31b41a",
@@ -992,7 +1128,7 @@
   ],
   "section": "Selected work",
   "label": null,
-  "order": 70
+  "order": 81
  },
  {
   "key": "in-motion.in-motion.2b299c",
@@ -1003,7 +1139,7 @@
   ],
   "section": "In motion",
   "label": null,
-  "order": 71
+  "order": 82
  },
  {
   "key": "in-motion.structure-and-space-side-by.60ecdb",
@@ -1014,7 +1150,7 @@
   ],
   "section": "In motion",
   "label": null,
-  "order": 72
+  "order": 83
  },
  {
   "key": "in-motion.img-construction-site-bu.ce2e18",
@@ -1025,7 +1161,7 @@
   ],
   "section": "In motion",
   "label": "Image",
-  "order": 73
+  "order": 84
  },
  {
   "key": "in-motion.img-pexels-photo-1571460.ed6bbf",
@@ -1036,7 +1172,7 @@
   ],
   "section": "In motion",
   "label": "Image",
-  "order": 74
+  "order": 85
  },
  {
   "key": "in-motion.img-pexels-photo-8961065.24ed0f",
@@ -1047,7 +1183,7 @@
   ],
   "section": "In motion",
   "label": "Image",
-  "order": 75
+  "order": 86
  },
  {
   "key": "in-motion.img-pexels-photo-2724749.57fd7d",
@@ -1058,7 +1194,7 @@
   ],
   "section": "In motion",
   "label": "Image",
-  "order": 76
+  "order": 87
  },
  {
   "key": "in-motion.img-pexels-photo-280229.57ea85",
@@ -1069,7 +1205,7 @@
   ],
   "section": "In motion",
   "label": "Image",
-  "order": 77
+  "order": 88
  },
  {
   "key": "in-motion.img-photo-1600585154340.a7e565",
@@ -1080,7 +1216,7 @@
   ],
   "section": "In motion",
   "label": "Image",
-  "order": 78
+  "order": 89
  },
  {
   "key": "in-motion.img-photo-1523217582562.cca791",
@@ -1091,7 +1227,7 @@
   ],
   "section": "In motion",
   "label": "Image",
-  "order": 79
+  "order": 90
  },
  {
   "key": "in-motion.img-pexels-photo-1866149.78476c",
@@ -1102,7 +1238,205 @@
   ],
   "section": "In motion",
   "label": "Image",
-  "order": 80
+  "order": 91
+ },
+ {
+  "key": "transformation.before-after.963058",
+  "kind": "text",
+  "default": "Before & after",
+  "pages": [
+   "index"
+  ],
+  "section": "Before & after",
+  "label": null,
+  "order": 92
+ },
+ {
+  "key": "transformation.see-the-transformation.a00527",
+  "kind": "text",
+  "default": "See the transformation.",
+  "pages": [
+   "index"
+  ],
+  "section": "Before & after",
+  "label": null,
+  "order": 93
+ },
+ {
+  "key": "transformation.drag-the-handle-across-any-p.c638f5",
+  "kind": "text",
+  "default": "Drag the handle across any project to compare how the space was with how it is now.",
+  "pages": [
+   "index"
+  ],
+  "section": "Before & after",
+  "label": null,
+  "order": 94
+ },
+ {
+  "key": "transformation.elmwood-transformation.5ef4c8",
+  "kind": "text",
+  "default": "Elmwood Transformation",
+  "pages": [
+   "index"
+  ],
+  "section": "Before & after",
+  "label": null,
+  "order": 95
+ },
+ {
+  "key": "transformation.maple-ash-kitchen.b3e528",
+  "kind": "text",
+  "default": "Maple & Ash Kitchen",
+  "pages": [
+   "index"
+  ],
+  "section": "Before & after",
+  "label": null,
+  "order": 96
+ },
+ {
+  "key": "transformation.cedar-point-extension.d23af4",
+  "kind": "text",
+  "default": "Cedar Point Extension",
+  "pages": [
+   "index"
+  ],
+  "section": "Before & after",
+  "label": null,
+  "order": 97
+ },
+ {
+  "key": "transformation.img-pexels-photo-210617.d60638",
+  "kind": "image",
+  "default": "https://images.pexels.com/photos/210617/pexels-photo-210617.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "pages": [
+   "index"
+  ],
+  "section": "Before & after",
+  "label": "Image",
+  "order": 98
+ },
+ {
+  "key": "transformation.img-pexels-photo-280229.57ea85",
+  "kind": "image",
+  "default": "https://images.pexels.com/photos/280229/pexels-photo-280229.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "pages": [
+   "index"
+  ],
+  "section": "Before & after",
+  "label": "Image",
+  "order": 99
+ },
+ {
+  "key": "transformation.before.906058",
+  "kind": "text",
+  "default": "Before",
+  "pages": [
+   "index"
+  ],
+  "section": "Before & after",
+  "label": null,
+  "order": 100
+ },
+ {
+  "key": "transformation.after.7bfcad",
+  "kind": "text",
+  "default": "After",
+  "pages": [
+   "index"
+  ],
+  "section": "Before & after",
+  "label": null,
+  "order": 101
+ },
+ {
+  "key": "transformation.elmwood-transformation-baner.7b1779",
+  "kind": "text",
+  "default": "Elmwood Transformation, Baner, Pune.",
+  "pages": [
+   "index"
+  ],
+  "section": "Before & after",
+  "label": null,
+  "order": 102
+ },
+ {
+  "key": "transformation.view-the-full-project.c19602",
+  "kind": "text",
+  "default": "View the full project",
+  "pages": [
+   "index"
+  ],
+  "section": "Before & after",
+  "label": null,
+  "order": 103
+ },
+ {
+  "key": "transformation.img-pexels-photo-1080721.57b535",
+  "kind": "image",
+  "default": "https://images.pexels.com/photos/1080721/pexels-photo-1080721.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "pages": [
+   "index"
+  ],
+  "section": "Before & after",
+  "label": "Image",
+  "order": 104
+ },
+ {
+  "key": "transformation.img-pexels-photo-2724749.57fd7d",
+  "kind": "image",
+  "default": "https://images.pexels.com/photos/2724749/pexels-photo-2724749.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "pages": [
+   "index"
+  ],
+  "section": "Before & after",
+  "label": "Image",
+  "order": 105
+ },
+ {
+  "key": "transformation.maple-ash-kitchen-kothrud-pu.43665a",
+  "kind": "text",
+  "default": "Maple & Ash Kitchen, Kothrud, Pune.",
+  "pages": [
+   "index"
+  ],
+  "section": "Before & after",
+  "label": null,
+  "order": 106
+ },
+ {
+  "key": "transformation.img-photo-1512917774080.01433d",
+  "kind": "image",
+  "default": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1400&q=68",
+  "pages": [
+   "index"
+  ],
+  "section": "Before & after",
+  "label": "Image",
+  "order": 107
+ },
+ {
+  "key": "transformation.img-photo-1580587771525.d298b6",
+  "kind": "image",
+  "default": "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1400&q=68",
+  "pages": [
+   "index"
+  ],
+  "section": "Before & after",
+  "label": "Image",
+  "order": 108
+ },
+ {
+  "key": "transformation.cedar-point-extension-bavdha.0f883d",
+  "kind": "text",
+  "default": "Cedar Point Extension, Bavdhan, Pune.",
+  "pages": [
+   "index"
+  ],
+  "section": "Before & after",
+  "label": null,
+  "order": 109
  },
  {
   "key": "team.the-team.e51d7e",
@@ -1113,7 +1447,7 @@
   ],
   "section": "The team",
   "label": null,
-  "order": 81
+  "order": 110
  },
  {
   "key": "team.the-people-behind-the-build.38bfea",
@@ -1124,7 +1458,7 @@
   ],
   "section": "The team",
   "label": null,
-  "order": 82
+  "order": 111
  },
  {
   "key": "team.one-accountable-team-named-n.11c504",
@@ -1135,7 +1469,7 @@
   ],
   "section": "The team",
   "label": null,
-  "order": 83
+  "order": 112
  },
  {
   "key": "team.meet-the-full-team.2124ff",
@@ -1146,7 +1480,7 @@
   ],
   "section": "The team",
   "label": null,
-  "order": 84
+  "order": 113
  },
  {
   "key": "journal.journal.6b2b56",
@@ -1157,7 +1491,7 @@
   ],
   "section": "Journal",
   "label": null,
-  "order": 85
+  "order": 114
  },
  {
   "key": "journal.notes-from-the-job-site.d62530",
@@ -1168,7 +1502,7 @@
   ],
   "section": "Journal",
   "label": null,
-  "order": 86
+  "order": 115
  },
  {
   "key": "journal.how-we-price-build-and-desig.067c19",
@@ -1179,7 +1513,7 @@
   ],
   "section": "Journal",
   "label": null,
-  "order": 87
+  "order": 116
  },
  {
   "key": "journal.all-articles.16b098",
@@ -1190,7 +1524,7 @@
   ],
   "section": "Journal",
   "label": null,
-  "order": 88
+  "order": 117
  },
  {
   "key": "faq.good-to-know.7dadd2",
@@ -1201,7 +1535,7 @@
   ],
   "section": "Good to know",
   "label": null,
-  "order": 89
+  "order": 118
  },
  {
   "key": "faq.questions-answered-straight.c49d30",
@@ -1212,7 +1546,7 @@
   ],
   "section": "Good to know",
   "label": null,
-  "order": 90
+  "order": 119
  },
  {
   "key": "faq.still-wondering-about-someth.df752f",
@@ -1223,7 +1557,7 @@
   ],
   "section": "Good to know",
   "label": null,
-  "order": 91
+  "order": 120
  },
  {
   "key": "faq.ask-a-question.69d9a0",
@@ -1234,7 +1568,7 @@
   ],
   "section": "Good to know",
   "label": null,
-  "order": 92
+  "order": 121
  },
  {
   "key": "faq.do-you-handle-both-the-build.bcab10",
@@ -1245,7 +1579,7 @@
   ],
   "section": "Good to know",
   "label": null,
-  "order": 93
+  "order": 122
  },
  {
   "key": "faq.yes-that-s-the-whole-point-o.b2eb01",
@@ -1256,7 +1590,7 @@
   ],
   "section": "Good to know",
   "label": null,
-  "order": 94
+  "order": 123
  },
  {
   "key": "faq.how-do-you-price-a-project.21a351",
@@ -1267,7 +1601,7 @@
   ],
   "section": "Good to know",
   "label": null,
-  "order": 95
+  "order": 124
  },
  {
   "key": "faq.after-an-initial-consultatio.e797af",
@@ -1278,7 +1612,7 @@
   ],
   "section": "Good to know",
   "label": null,
-  "order": 96
+  "order": 125
  },
  {
   "key": "faq.what-areas-do-you-serve.04b421",
@@ -1289,7 +1623,7 @@
   ],
   "section": "Good to know",
   "label": null,
-  "order": 97
+  "order": 126
  },
  {
   "key": "faq.we-re-based-in-pune-and-work.b196b0",
@@ -1300,7 +1634,7 @@
   ],
   "section": "Good to know",
   "label": null,
-  "order": 98
+  "order": 127
  },
  {
   "key": "faq.how-long-does-a-typical-proj.d90142",
@@ -1311,7 +1645,7 @@
   ],
   "section": "Good to know",
   "label": null,
-  "order": 99
+  "order": 128
  },
  {
   "key": "faq.it-depends-on-scope-a-focuse.d56ad6",
@@ -1322,7 +1656,7 @@
   ],
   "section": "Good to know",
   "label": null,
-  "order": 100
+  "order": 129
  },
  {
   "key": "faq.are-you-licensed-and-insured.5278fd",
@@ -1333,7 +1667,7 @@
   ],
   "section": "Good to know",
   "label": null,
-  "order": 101
+  "order": 130
  },
  {
   "key": "faq.fully-we-carry-general-liabi.d4601a",
@@ -1344,7 +1678,7 @@
   ],
   "section": "Good to know",
   "label": null,
-  "order": 102
+  "order": 131
  },
  {
   "key": "faq.can-you-work-with-my-archite.2ca92a",
@@ -1355,7 +1689,7 @@
   ],
   "section": "Good to know",
   "label": null,
-  "order": 103
+  "order": 132
  },
  {
   "key": "faq.absolutely-we-re-happy-to-bu.453dec",
@@ -1366,7 +1700,7 @@
   ],
   "section": "Good to know",
   "label": null,
-  "order": 104
+  "order": 133
  },
  {
   "key": "contact.talk-to-us.38c731",
@@ -1378,7 +1712,7 @@
   ],
   "section": "Talk to us",
   "label": null,
-  "order": 105
+  "order": 134
  },
  {
   "key": "contact.let-s-talk-about-your-projec.6f7a25",
@@ -1390,7 +1724,7 @@
   ],
   "section": "Talk to us",
   "label": null,
-  "order": 106
+  "order": 135
  },
  {
   "key": "contact.whether-it-s-a-ground-up-bui.cf2f64",
@@ -1402,7 +1736,7 @@
   ],
   "section": "Talk to us",
   "label": null,
-  "order": 107
+  "order": 136
  },
  {
   "key": "contact.want-a-ballpark-number-first.c190da",
@@ -1414,7 +1748,7 @@
   ],
   "section": "Talk to us",
   "label": null,
-  "order": 108
+  "order": 137
  },
  {
   "key": "contact.instant-estimate-tool.a7dd6c",
@@ -1426,7 +1760,7 @@
   ],
   "section": "Talk to us",
   "label": null,
-  "order": 109
+  "order": 138
  },
  {
   "key": "contact.call-now.f5b252",
@@ -1438,7 +1772,7 @@
   ],
   "section": "Talk to us",
   "label": null,
-  "order": 110
+  "order": 139
  },
  {
   "key": "contact.chat-on-whatsapp.25c665",
@@ -1450,7 +1784,7 @@
   ],
   "section": "Talk to us",
   "label": null,
-  "order": 111
+  "order": 140
  },
  {
   "key": "contact.email.ce8ae9",
@@ -1462,7 +1796,7 @@
   ],
   "section": "Talk to us",
   "label": null,
-  "order": 112
+  "order": 141
  },
  {
   "key": "contact.phone.bcc254",
@@ -1474,7 +1808,7 @@
   ],
   "section": "Talk to us",
   "label": null,
-  "order": 113
+  "order": 142
  },
  {
   "key": "contact.studio.8bc227",
@@ -1486,7 +1820,7 @@
   ],
   "section": "Talk to us",
   "label": null,
-  "order": 114
+  "order": 143
  },
  {
   "key": "footer.o.f18621",
@@ -1500,6 +1834,7 @@
    "contact",
    "estimate",
    "post",
+   "privacy",
    "project",
    "projects",
    "service",
@@ -1508,7 +1843,7 @@
   ],
   "section": "Footer",
   "label": null,
-  "order": 115
+  "order": 144
  },
  {
   "key": "footer.onebuildsolution.b731cd",
@@ -1522,6 +1857,7 @@
    "contact",
    "estimate",
    "post",
+   "privacy",
    "project",
    "projects",
    "service",
@@ -1530,7 +1866,7 @@
   ],
   "section": "Footer",
   "label": null,
-  "order": 116
+  "order": 145
  },
  {
   "key": "footer.we-build-the-structure-and-d.1aea73",
@@ -1544,6 +1880,7 @@
    "contact",
    "estimate",
    "post",
+   "privacy",
    "project",
    "projects",
    "service",
@@ -1552,7 +1889,30 @@
   ],
   "section": "Footer",
   "label": null,
-  "order": 117
+  "order": 146
+ },
+ {
+  "key": "footer.serving-homes-and-businesses.51acec",
+  "kind": "text",
+  "default": "Serving homes and businesses across Pune — Baner, Kharadi, Koregaon Park, Hinjewadi, Kothrud, Kalyani Nagar, Bavdhan and Viman Nagar.",
+  "pages": [
+   "index",
+   "404",
+   "about",
+   "blog",
+   "contact",
+   "estimate",
+   "post",
+   "privacy",
+   "project",
+   "projects",
+   "service",
+   "services",
+   "team"
+  ],
+  "section": "Footer",
+  "label": null,
+  "order": 147
  },
  {
   "key": "footer.start-a-project.ceea35",
@@ -1566,6 +1926,7 @@
    "contact",
    "estimate",
    "post",
+   "privacy",
    "project",
    "projects",
    "service",
@@ -1574,7 +1935,7 @@
   ],
   "section": "Footer",
   "label": null,
-  "order": 118
+  "order": 148
  },
  {
   "key": "footer.explore.181900",
@@ -1588,6 +1949,7 @@
    "contact",
    "estimate",
    "post",
+   "privacy",
    "project",
    "projects",
    "service",
@@ -1596,7 +1958,7 @@
   ],
   "section": "Footer",
   "label": null,
-  "order": 119
+  "order": 149
  },
  {
   "key": "footer.services.992a0f",
@@ -1610,6 +1972,7 @@
    "contact",
    "estimate",
    "post",
+   "privacy",
    "project",
    "projects",
    "service",
@@ -1618,7 +1981,7 @@
   ],
   "section": "Footer",
   "label": null,
-  "order": 120
+  "order": 150
  },
  {
   "key": "footer.projects.54e1d4",
@@ -1632,6 +1995,7 @@
    "contact",
    "estimate",
    "post",
+   "privacy",
    "project",
    "projects",
    "service",
@@ -1640,7 +2004,7 @@
   ],
   "section": "Footer",
   "label": null,
-  "order": 121
+  "order": 151
  },
  {
   "key": "footer.about.8f7f4c",
@@ -1654,6 +2018,7 @@
    "contact",
    "estimate",
    "post",
+   "privacy",
    "project",
    "projects",
    "service",
@@ -1662,7 +2027,7 @@
   ],
   "section": "Footer",
   "label": null,
-  "order": 122
+  "order": 152
  },
  {
   "key": "footer.team.ac848f",
@@ -1676,6 +2041,7 @@
    "contact",
    "estimate",
    "post",
+   "privacy",
    "project",
    "projects",
    "service",
@@ -1684,7 +2050,7 @@
   ],
   "section": "Footer",
   "label": null,
-  "order": 123
+  "order": 153
  },
  {
   "key": "footer.journal.6b2b56",
@@ -1698,6 +2064,7 @@
    "contact",
    "estimate",
    "post",
+   "privacy",
    "project",
    "projects",
    "service",
@@ -1706,7 +2073,7 @@
   ],
   "section": "Footer",
   "label": null,
-  "order": 124
+  "order": 154
  },
  {
   "key": "footer.contact.bbaff1",
@@ -1720,6 +2087,7 @@
    "contact",
    "estimate",
    "post",
+   "privacy",
    "project",
    "projects",
    "service",
@@ -1728,7 +2096,30 @@
   ],
   "section": "Footer",
   "label": null,
-  "order": 125
+  "order": 155
+ },
+ {
+  "key": "footer.privacy.c5f29b",
+  "kind": "text",
+  "default": "Privacy",
+  "pages": [
+   "index",
+   "404",
+   "about",
+   "blog",
+   "contact",
+   "estimate",
+   "post",
+   "privacy",
+   "project",
+   "projects",
+   "service",
+   "services",
+   "team"
+  ],
+  "section": "Footer",
+  "label": null,
+  "order": 156
  },
  {
   "key": "footer.get-in-touch.7373ef",
@@ -1742,6 +2133,7 @@
    "contact",
    "estimate",
    "post",
+   "privacy",
    "project",
    "projects",
    "service",
@@ -1750,7 +2142,7 @@
   ],
   "section": "Footer",
   "label": null,
-  "order": 126
+  "order": 157
  },
  {
   "key": "footer.2026-onebuildsolution-all-ri.33688d",
@@ -1764,6 +2156,7 @@
    "contact",
    "estimate",
    "post",
+   "privacy",
    "project",
    "projects",
    "service",
@@ -1772,7 +2165,7 @@
   ],
   "section": "Footer",
   "label": null,
-  "order": 127
+  "order": 158
  },
  {
   "key": "footer.structure-space-under-one-ro.c6a9d6",
@@ -1786,6 +2179,7 @@
    "contact",
    "estimate",
    "post",
+   "privacy",
    "project",
    "projects",
    "service",
@@ -1794,7 +2188,7 @@
   ],
   "section": "Footer",
   "label": null,
-  "order": 128
+  "order": 159
  },
  {
   "key": "mobile-bar.call.c3755e",
@@ -1808,6 +2202,7 @@
    "contact",
    "estimate",
    "post",
+   "privacy",
    "project",
    "projects",
    "service",
@@ -1816,7 +2211,7 @@
   ],
   "section": "Mobile action bar",
   "label": null,
-  "order": 129
+  "order": 160
  },
  {
   "key": "mobile-bar.whatsapp.8b777e",
@@ -1830,6 +2225,7 @@
    "contact",
    "estimate",
    "post",
+   "privacy",
    "project",
    "projects",
    "service",
@@ -1838,7 +2234,7 @@
   ],
   "section": "Mobile action bar",
   "label": null,
-  "order": 130
+  "order": 161
  },
  {
   "key": "mobile-bar.get-a-quote.88bb31",
@@ -1852,6 +2248,7 @@
    "contact",
    "estimate",
    "post",
+   "privacy",
    "project",
    "projects",
    "service",
@@ -1860,7 +2257,18 @@
   ],
   "section": "Mobile action bar",
   "label": null,
-  "order": 131
+  "order": 162
+ },
+ {
+  "key": "index.chat-on-whatsapp.25c665",
+  "kind": "text",
+  "default": "Chat on WhatsApp",
+  "pages": [
+   "index"
+  ],
+  "section": "Page",
+  "label": null,
+  "order": 163
  },
  {
   "key": "this-wall-isn-t-lo.error-404.bfd56f",
@@ -1871,7 +2279,7 @@
   ],
   "section": "This wall isn't load-bearing.",
   "label": null,
-  "order": 132
+  "order": 164
  },
  {
   "key": "this-wall-isn-t-lo.this-wall-isn-t-load-bearing.656e33",
@@ -1882,7 +2290,7 @@
   ],
   "section": "This wall isn't load-bearing.",
   "label": null,
-  "order": 133
+  "order": 165
  },
  {
   "key": "this-wall-isn-t-lo.the-page-you-re-after-doesn.30f42b",
@@ -1893,7 +2301,7 @@
   ],
   "section": "This wall isn't load-bearing.",
   "label": null,
-  "order": 134
+  "order": 166
  },
  {
   "key": "this-wall-isn-t-lo.back-to-home.6110e3",
@@ -1904,7 +2312,7 @@
   ],
   "section": "This wall isn't load-bearing.",
   "label": null,
-  "order": 135
+  "order": 167
  },
  {
   "key": "this-wall-isn-t-lo.get-a-quote.88bb31",
@@ -1915,7 +2323,18 @@
   ],
   "section": "This wall isn't load-bearing.",
   "label": null,
-  "order": 136
+  "order": 168
+ },
+ {
+  "key": "404.chat-on-whatsapp.25c665",
+  "kind": "text",
+  "default": "Chat on WhatsApp",
+  "pages": [
+   "404"
+  ],
+  "section": "Page",
+  "label": null,
+  "order": 169
  },
  {
   "key": "about-header.home.8cf04a",
@@ -1926,7 +2345,7 @@
   ],
   "section": "About OneBuildSolution",
   "label": null,
-  "order": 137
+  "order": 170
  },
  {
   "key": "about-header.about.8f7f4c",
@@ -1937,7 +2356,7 @@
   ],
   "section": "About OneBuildSolution",
   "label": null,
-  "order": 138
+  "order": 171
  },
  {
   "key": "about-header.about-onebuildsolution.09c74e",
@@ -1948,7 +2367,7 @@
   ],
   "section": "About OneBuildSolution",
   "label": null,
-  "order": 139
+  "order": 172
  },
  {
   "key": "about-header.builders-who-design-designer.38c033",
@@ -1959,7 +2378,7 @@
   ],
   "section": "About OneBuildSolution",
   "label": null,
-  "order": 140
+  "order": 173
  },
  {
   "key": "about-header.we-founded-onebuildsolution.26a696",
@@ -1970,7 +2389,18 @@
   ],
   "section": "About OneBuildSolution",
   "label": null,
-  "order": 141
+  "order": 174
+ },
+ {
+  "key": "about.chat-on-whatsapp.25c665",
+  "kind": "text",
+  "default": "Chat on WhatsApp",
+  "pages": [
+   "about"
+  ],
+  "section": "Page",
+  "label": null,
+  "order": 175
  },
  {
   "key": "blog-header.home.8cf04a",
@@ -1981,7 +2411,7 @@
   ],
   "section": "Journal",
   "label": null,
-  "order": 142
+  "order": 176
  },
  {
   "key": "blog-header.journal.6b2b56",
@@ -1992,7 +2422,7 @@
   ],
   "section": "Journal",
   "label": null,
-  "order": 143
+  "order": 177
  },
  {
   "key": "blog-header.notes-from-the-job-site.d62530",
@@ -2003,7 +2433,7 @@
   ],
   "section": "Journal",
   "label": null,
-  "order": 144
+  "order": 178
  },
  {
   "key": "blog-header.how-we-price-build-and-desig.7d3e11",
@@ -2014,7 +2444,18 @@
   ],
   "section": "Journal",
   "label": null,
-  "order": 145
+  "order": 179
+ },
+ {
+  "key": "blog.chat-on-whatsapp.25c665",
+  "kind": "text",
+  "default": "Chat on WhatsApp",
+  "pages": [
+   "blog"
+  ],
+  "section": "Page",
+  "label": null,
+  "order": 180
  },
  {
   "key": "contact-header.home.8cf04a",
@@ -2025,7 +2466,7 @@
   ],
   "section": "Contact",
   "label": null,
-  "order": 146
+  "order": 181
  },
  {
   "key": "contact-header.contact.bbaff1",
@@ -2036,7 +2477,7 @@
   ],
   "section": "Contact",
   "label": null,
-  "order": 147
+  "order": 182
  },
  {
   "key": "contact-header.let-s-build-something-good.127140",
@@ -2047,7 +2488,7 @@
   ],
   "section": "Contact",
   "label": null,
-  "order": 148
+  "order": 183
  },
  {
   "key": "contact-header.tell-us-what-you-re-planning.1a4a10",
@@ -2058,7 +2499,7 @@
   ],
   "section": "Contact",
   "label": null,
-  "order": 149
+  "order": 184
  },
  {
   "key": "estimate-header.home.8cf04a",
@@ -2069,7 +2510,7 @@
   ],
   "section": "Get a quote",
   "label": null,
-  "order": 150
+  "order": 185
  },
  {
   "key": "estimate-header.get-a-quote.88bb31",
@@ -2080,7 +2521,7 @@
   ],
   "section": "Get a quote",
   "label": null,
-  "order": 151
+  "order": 186
  },
  {
   "key": "estimate-header.get-an-instant-estimate.2bef23",
@@ -2091,7 +2532,7 @@
   ],
   "section": "Get a quote",
   "label": null,
-  "order": 152
+  "order": 187
  },
  {
   "key": "estimate-header.answer-a-few-quick-questions.144294",
@@ -2102,7 +2543,7 @@
   ],
   "section": "Get a quote",
   "label": null,
-  "order": 153
+  "order": 188
  },
  {
   "key": "construction.construction.2a0d30",
@@ -2113,7 +2554,7 @@
   ],
   "section": "Construction",
   "label": null,
-  "order": 154
+  "order": 189
  },
  {
   "key": "construction.ground-up-builds-and-structu.d301b0",
@@ -2124,7 +2565,7 @@
   ],
   "section": "Construction",
   "label": null,
-  "order": 155
+  "order": 190
  },
  {
   "key": "construction.calculate.93f311",
@@ -2135,7 +2576,7 @@
   ],
   "section": "Construction",
   "label": null,
-  "order": 156
+  "order": 191
  },
  {
   "key": "construction.interior-design.b70d39",
@@ -2146,7 +2587,7 @@
   ],
   "section": "Construction",
   "label": null,
-  "order": 157
+  "order": 192
  },
  {
   "key": "construction.a-full-interior-scheme-for-y.193225",
@@ -2157,7 +2598,7 @@
   ],
   "section": "Construction",
   "label": null,
-  "order": 158
+  "order": 193
  },
  {
   "key": "construction.renovation.31b41a",
@@ -2168,7 +2609,7 @@
   ],
   "section": "Construction",
   "label": null,
-  "order": 159
+  "order": 194
  },
  {
   "key": "construction.rework-what-s-there-without.75f2a1",
@@ -2179,7 +2620,7 @@
   ],
   "section": "Construction",
   "label": null,
-  "order": 160
+  "order": 195
  },
  {
   "key": "construction.prefer-to-just-send-us-a-mes.169162",
@@ -2190,18 +2631,7 @@
   ],
   "section": "Construction",
   "label": null,
-  "order": 161
- },
- {
-  "key": "construction.instead.37001e",
-  "kind": "text",
-  "default": "instead.",
-  "pages": [
-   "estimate"
-  ],
-  "section": "Construction",
-  "label": null,
-  "order": 162
+  "order": 196
  },
  {
   "key": "construction.contact-us-directly.fcb475",
@@ -2212,7 +2642,29 @@
   ],
   "section": "Construction",
   "label": null,
-  "order": 163
+  "order": 197
+ },
+ {
+  "key": "construction.instead.37001e",
+  "kind": "text",
+  "default": "instead.",
+  "pages": [
+   "estimate"
+  ],
+  "section": "Construction",
+  "label": null,
+  "order": 198
+ },
+ {
+  "key": "estimate.chat-on-whatsapp.25c665",
+  "kind": "text",
+  "default": "Chat on WhatsApp",
+  "pages": [
+   "estimate"
+  ],
+  "section": "Page",
+  "label": null,
+  "order": 199
  },
  {
   "key": "estimate-header.construction.2a0d30",
@@ -2223,7 +2675,7 @@
   ],
   "section": "Get a quote — Construction",
   "label": null,
-  "order": 164
+  "order": 200
  },
  {
   "key": "estimate-header.get-a-quote-construction.563f22",
@@ -2234,7 +2686,7 @@
   ],
   "section": "Get a quote — Construction",
   "label": null,
-  "order": 165
+  "order": 201
  },
  {
   "key": "estimate-header.let-s-scope-your-project.1ede63",
@@ -2245,7 +2697,7 @@
   ],
   "section": "Get a quote — Construction",
   "label": null,
-  "order": 166
+  "order": 202
  },
  {
   "key": "estimate-header.four-quick-steps-to-a-ballpa.eaf888",
@@ -2256,7 +2708,7 @@
   ],
   "section": "Get a quote — Construction",
   "label": null,
-  "order": 167
+  "order": 203
  },
  {
   "key": "page.project-size.93347d",
@@ -2267,7 +2719,7 @@
   ],
   "section": "Page",
   "label": null,
-  "order": 168
+  "order": 204
  },
  {
   "key": "page.scope.5d113f",
@@ -2278,7 +2730,7 @@
   ],
   "section": "Page",
   "label": null,
-  "order": 169
+  "order": 205
  },
  {
   "key": "page.package.209802",
@@ -2289,7 +2741,7 @@
   ],
   "section": "Page",
   "label": null,
-  "order": 170
+  "order": 206
  },
  {
   "key": "page.get-quote.3d17f5",
@@ -2300,7 +2752,7 @@
   ],
   "section": "Page",
   "label": null,
-  "order": 171
+  "order": 207
  },
  {
   "key": "page.this-is-a-ballpark-estimate.5716a2",
@@ -2311,7 +2763,7 @@
   ],
   "section": "Page",
   "label": null,
-  "order": 172
+  "order": 208
  },
  {
   "key": "estimate-header.interior-design.b70d39",
@@ -2322,7 +2774,7 @@
   ],
   "section": "Get a quote — Interior Design",
   "label": null,
-  "order": 173
+  "order": 209
  },
  {
   "key": "estimate-header.get-a-quote-interior-design.47a166",
@@ -2333,7 +2785,7 @@
   ],
   "section": "Get a quote — Interior Design",
   "label": null,
-  "order": 174
+  "order": 210
  },
  {
   "key": "estimate-header.renovation.31b41a",
@@ -2344,7 +2796,7 @@
   ],
   "section": "Get a quote — Renovation",
   "label": null,
-  "order": 175
+  "order": 211
  },
  {
   "key": "estimate-header.get-a-quote-renovation.f237a1",
@@ -2355,7 +2807,359 @@
   ],
   "section": "Get a quote — Renovation",
   "label": null,
-  "order": 176
+  "order": 212
+ },
+ {
+  "key": "post.chat-on-whatsapp.25c665",
+  "kind": "text",
+  "default": "Chat on WhatsApp",
+  "pages": [
+   "post"
+  ],
+  "section": "Page",
+  "label": null,
+  "order": 213
+ },
+ {
+  "key": "privacy-header.home.8cf04a",
+  "kind": "text",
+  "default": "Home",
+  "pages": [
+   "privacy"
+  ],
+  "section": "Legal",
+  "label": null,
+  "order": 214
+ },
+ {
+  "key": "privacy-header.privacy.c5f29b",
+  "kind": "text",
+  "default": "Privacy",
+  "pages": [
+   "privacy"
+  ],
+  "section": "Legal",
+  "label": null,
+  "order": 215
+ },
+ {
+  "key": "privacy-header.legal.a10a9b",
+  "kind": "text",
+  "default": "Legal",
+  "pages": [
+   "privacy"
+  ],
+  "section": "Legal",
+  "label": null,
+  "order": 216
+ },
+ {
+  "key": "privacy-header.privacy-policy.56c34c",
+  "kind": "text",
+  "default": "Privacy policy",
+  "pages": [
+   "privacy"
+  ],
+  "section": "Legal",
+  "label": null,
+  "order": 217
+ },
+ {
+  "key": "privacy-header.last-updated-november-2026.a05c30",
+  "kind": "text",
+  "default": "Last updated: November 2026",
+  "pages": [
+   "privacy"
+  ],
+  "section": "Legal",
+  "label": null,
+  "order": 218
+ },
+ {
+  "key": "who-we-are.who-we-are.6d5435",
+  "kind": "text",
+  "default": "Who we are",
+  "pages": [
+   "privacy"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 219
+ },
+ {
+  "key": "who-we-are.onebuildsolution-is-a-constr.ea8200",
+  "kind": "text",
+  "default": "OneBuildSolution is a construction, interior design and renovation company based in Pune, Maharashtra. This policy explains what personal information this website collects, why, and what you can do about it.",
+  "pages": [
+   "privacy"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 220
+ },
+ {
+  "key": "who-we-are.what-we-collect.8a416c",
+  "kind": "text",
+  "default": "What we collect",
+  "pages": [
+   "privacy"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 221
+ },
+ {
+  "key": "who-we-are.when-you-send-an-enquiry-or.7bdbfb",
+  "kind": "text",
+  "default": "When you send an enquiry or use the quote tool we collect the details you type in: your name, email address, phone number, the type of project and your message, plus the size, scope, package and timeline you choose in the quote tool. If analytics is switched on we also collect anonymous information about how pages are used, such as which pages are visited and which buttons are clicked.",
+  "pages": [
+   "privacy"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 222
+ },
+ {
+  "key": "who-we-are.how-we-use-it.487895",
+  "kind": "text",
+  "default": "How we use it",
+  "pages": [
+   "privacy"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 223
+ },
+ {
+  "key": "who-we-are.we-use-your-details-to-reply.4c356d",
+  "kind": "text",
+  "default": "We use your details to reply to your enquiry, prepare quotes and arrange site visits. We may contact you by phone, WhatsApp or email about the project you asked about. We do not sell your information and we do not use it for unrelated marketing without asking you first.",
+  "pages": [
+   "privacy"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 224
+ },
+ {
+  "key": "who-we-are.where-it-is-stored.f88fc2",
+  "kind": "text",
+  "default": "Where it is stored",
+  "pages": [
+   "privacy"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 225
+ },
+ {
+  "key": "who-we-are.enquiries-are-stored-in-a-da.90f791",
+  "kind": "text",
+  "default": "Enquiries are stored in a database provided by Supabase, and the website is delivered by Vercel. These providers process data on our behalf and may use servers outside India. Photos on this site are loaded from public image services, and fonts from Google Fonts, which may receive your IP address when the page loads.",
+  "pages": [
+   "privacy"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 226
+ },
+ {
+  "key": "who-we-are.how-long-we-keep-it.2aeb37",
+  "kind": "text",
+  "default": "How long we keep it",
+  "pages": [
+   "privacy"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 227
+ },
+ {
+  "key": "who-we-are.we-keep-enquiry-details-for.dd20ed",
+  "kind": "text",
+  "default": "We keep enquiry details for as long as needed to deal with your request and for a reasonable period afterwards for our records, then delete them. You can ask us to delete your details sooner at any time.",
+  "pages": [
+   "privacy"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 228
+ },
+ {
+  "key": "who-we-are.your-choices.65dc02",
+  "kind": "text",
+  "default": "Your choices",
+  "pages": [
+   "privacy"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 229
+ },
+ {
+  "key": "who-we-are.you-can-ask-us-what-informat.693d41",
+  "kind": "text",
+  "default": "You can ask us what information we hold about you, ask us to correct it, or ask us to delete it. To do so, contact us using the details below and we will respond within a reasonable time.",
+  "pages": [
+   "privacy"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 230
+ },
+ {
+  "key": "who-we-are.cookies-and-analytics.0cc131",
+  "kind": "text",
+  "default": "Cookies and analytics",
+  "pages": [
+   "privacy"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 231
+ },
+ {
+  "key": "who-we-are.this-site-does-not-use-adver.368945",
+  "kind": "text",
+  "default": "This site does not use advertising cookies. If analytics is enabled it measures page views and clicks in aggregate so we can improve the site. Your browser may store small settings for the site, such as the admin sign-in for staff.",
+  "pages": [
+   "privacy"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 232
+ },
+ {
+  "key": "who-we-are.children.64e4ac",
+  "kind": "text",
+  "default": "Children",
+  "pages": [
+   "privacy"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 233
+ },
+ {
+  "key": "who-we-are.this-site-is-intended-for-ad.fd0047",
+  "kind": "text",
+  "default": "This site is intended for adults who are planning building, interior or renovation work. We do not knowingly collect information from children.",
+  "pages": [
+   "privacy"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 234
+ },
+ {
+  "key": "who-we-are.changes-to-this-policy.5b5a29",
+  "kind": "text",
+  "default": "Changes to this policy",
+  "pages": [
+   "privacy"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 235
+ },
+ {
+  "key": "who-we-are.we-may-update-this-policy-fr.3b2171",
+  "kind": "text",
+  "default": "We may update this policy from time to time. The date at the top shows when it was last changed.",
+  "pages": [
+   "privacy"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 236
+ },
+ {
+  "key": "who-we-are.contact-us.02d448",
+  "kind": "text",
+  "default": "Contact us",
+  "pages": [
+   "privacy"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 237
+ },
+ {
+  "key": "who-we-are.for-any-question-about-this.256c05",
+  "kind": "text",
+  "default": "For any question about this policy or your information, email",
+  "pages": [
+   "privacy"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 238
+ },
+ {
+  "key": "who-we-are.or-call.7249e2",
+  "kind": "text",
+  "default": "or call",
+  "pages": [
+   "privacy"
+  ],
+  "section": "Who we are",
+  "label": null,
+  "order": 239
+ },
+ {
+  "key": "privacy.chat-on-whatsapp.25c665",
+  "kind": "text",
+  "default": "Chat on WhatsApp",
+  "pages": [
+   "privacy"
+  ],
+  "section": "Page",
+  "label": null,
+  "order": 240
+ },
+ {
+  "key": "project.chat-on-whatsapp.25c665",
+  "kind": "text",
+  "default": "Chat on WhatsApp",
+  "pages": [
+   "project"
+  ],
+  "section": "Page",
+  "label": null,
+  "order": 241
+ },
+ {
+  "key": "projects.chat-on-whatsapp.25c665",
+  "kind": "text",
+  "default": "Chat on WhatsApp",
+  "pages": [
+   "projects"
+  ],
+  "section": "Page",
+  "label": null,
+  "order": 242
+ },
+ {
+  "key": "service.chat-on-whatsapp.25c665",
+  "kind": "text",
+  "default": "Chat on WhatsApp",
+  "pages": [
+   "service"
+  ],
+  "section": "Page",
+  "label": null,
+  "order": 243
+ },
+ {
+  "key": "services.chat-on-whatsapp.25c665",
+  "kind": "text",
+  "default": "Chat on WhatsApp",
+  "pages": [
+   "services"
+  ],
+  "section": "Page",
+  "label": null,
+  "order": 244
  },
  {
   "key": "team-header.home.8cf04a",
@@ -2366,7 +3170,7 @@
   ],
   "section": "Our team",
   "label": null,
-  "order": 177
+  "order": 245
  },
  {
   "key": "team-header.about.8f7f4c",
@@ -2377,7 +3181,7 @@
   ],
   "section": "Our team",
   "label": null,
-  "order": 178
+  "order": 246
  },
  {
   "key": "team-header.team.ac848f",
@@ -2388,7 +3192,7 @@
   ],
   "section": "Our team",
   "label": null,
-  "order": 179
+  "order": 247
  },
  {
   "key": "team-header.our-team.edd6a0",
@@ -2399,7 +3203,7 @@
   ],
   "section": "Our team",
   "label": null,
-  "order": 180
+  "order": 248
  },
  {
   "key": "team-header.the-people-behind-the-build.38bfea",
@@ -2410,7 +3214,7 @@
   ],
   "section": "Our team",
   "label": null,
-  "order": 181
+  "order": 249
  },
  {
   "key": "team-header.one-accountable-team-named-n.ce6e0d",
@@ -2421,138 +3225,171 @@
   ],
   "section": "Our team",
   "label": null,
-  "order": 182
+  "order": 250
+ },
+ {
+  "key": "team.chat-on-whatsapp.25c665",
+  "kind": "text",
+  "default": "Chat on WhatsApp",
+  "pages": [
+   "team"
+  ],
+  "section": "Page",
+  "label": null,
+  "order": 251
  },
  {
   "key": "meta.index.title",
   "kind": "meta",
-  "default": "OneBuildSolution — Design-build construction & interiors",
+  "default": "OneBuildSolution | Construction & Interior Design in Pune",
   "pages": [
    "index"
   ],
   "section": "Page title (browser tab & Google)",
   "label": "Home page — title",
-  "order": 183
+  "order": 252
  },
  {
   "key": "meta.index.description",
   "kind": "meta",
-  "default": "OneBuildSolution builds the structure and designs the space — integrated construction, interior design and renovation from one accountable team.",
+  "default": "Design-build construction, interior design and renovation in Pune. One accountable team from structure to styling. Get an instant cost estimate in 60 seconds.",
   "pages": [
    "index"
   ],
   "section": "Page title (browser tab & Google)",
   "label": "Home page — description",
-  "order": 184
+  "order": 253
  },
  {
   "key": "meta.about.title",
   "kind": "meta",
-  "default": "About — OneBuildSolution",
+  "default": "About OneBuildSolution | Design-Build Team in Pune",
   "pages": [
    "about"
   ],
   "section": "Page title (browser tab & Google)",
   "label": "About page — title",
-  "order": 185
+  "order": 254
  },
  {
   "key": "meta.about.description",
   "kind": "meta",
-  "default": "One team for the structure and the space. Meet OneBuildSolution — integrated design-build construction and interior design.",
+  "default": "Meet the design-build team in Pune that handles construction, interiors and renovation under one contract, with one project manager from first sketch to handover.",
   "pages": [
    "about"
   ],
   "section": "Page title (browser tab & Google)",
   "label": "About page — description",
-  "order": 186
+  "order": 255
  },
  {
   "key": "meta.blog.title",
   "kind": "meta",
-  "default": "Journal — OneBuildSolution",
+  "default": "Journal | Construction & Interior Design Advice, Pune",
   "pages": [
    "blog"
   ],
   "section": "Page title (browser tab & Google)",
   "label": "Journal page — title",
-  "order": 187
+  "order": 256
  },
  {
   "key": "meta.blog.description",
   "kind": "meta",
-  "default": "Notes from the OneBuildSolution team — how we price, build, and design, in plain language.",
+  "default": "Plain-language advice from a Pune design-build team: how construction and interior projects are priced, planned and built.",
   "pages": [
    "blog"
   ],
   "section": "Page title (browser tab & Google)",
   "label": "Journal page — description",
-  "order": 188
+  "order": 257
  },
  {
   "key": "meta.contact.title",
   "kind": "meta",
-  "default": "Contact — OneBuildSolution",
+  "default": "Contact OneBuildSolution | Free Site Visit in Pune",
   "pages": [
    "contact"
   ],
   "section": "Page title (browser tab & Google)",
   "label": "Contact page — title",
-  "order": 189
+  "order": 258
  },
  {
   "key": "meta.contact.description",
   "kind": "meta",
-  "default": "Get a quote from OneBuildSolution. Tell us about your construction, interior design, or renovation project.",
+  "default": "Talk to OneBuildSolution about construction, interiors or renovation in Pune. Call, WhatsApp or send an enquiry and we reply within one business day.",
   "pages": [
    "contact"
   ],
   "section": "Page title (browser tab & Google)",
   "label": "Contact page — description",
-  "order": 190
+  "order": 259
  },
  {
   "key": "meta.estimate.title",
   "kind": "meta",
-  "default": "Get a Quote — OneBuildSolution",
+  "default": "Instant Cost Estimate | Construction & Interiors in Pune",
   "pages": [
    "estimate"
   ],
   "section": "Page title (browser tab & Google)",
   "label": "Quote pages — title",
-  "order": 191
+  "order": 260
  },
  {
   "key": "meta.estimate.description",
   "kind": "meta",
-  "default": "Get an instant ballpark estimate for your construction, interior design, or renovation project in under a minute.",
+  "default": "Get an instant ballpark cost for construction, interior design or renovation in Pune. Pick size, scope and finish and see a range in under a minute.",
   "pages": [
    "estimate"
   ],
   "section": "Page title (browser tab & Google)",
   "label": "Quote pages — description",
-  "order": 192
+  "order": 261
+ },
+ {
+  "key": "meta.privacy.title",
+  "kind": "meta",
+  "default": "Privacy Policy | OneBuildSolution, Pune",
+  "pages": [
+   "privacy"
+  ],
+  "section": "Page title (browser tab & Google)",
+  "label": "Privacy page — title",
+  "order": 262
+ },
+ {
+  "key": "meta.privacy.description",
+  "kind": "meta",
+  "default": "How OneBuildSolution collects, uses and protects the personal information you share through this website.",
+  "pages": [
+   "privacy"
+  ],
+  "section": "Page title (browser tab & Google)",
+  "label": "Privacy page — description",
+  "order": 263
  },
  {
   "key": "meta.team.title",
   "kind": "meta",
-  "default": "Our Team — OneBuildSolution",
+  "default": "Our Team | OneBuildSolution, Pune",
   "pages": [
    "team"
   ],
   "section": "Page title (browser tab & Google)",
   "label": "Team page — title",
-  "order": 193
+  "order": 264
  },
  {
   "key": "meta.team.description",
   "kind": "meta",
-  "default": "Meet the people behind OneBuildSolution — the builders and designers who own your project from first sketch to final handover.",
+  "default": "Meet the builders and designers at OneBuildSolution in Pune who own your project from first sketch to final handover.",
   "pages": [
    "team"
   ],
   "section": "Page title (browser tab & Google)",
   "label": "Team page — description",
-  "order": 194
+  "order": 265
  }
 ]

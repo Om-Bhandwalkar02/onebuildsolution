@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <script>
     /* Progressive-enhancement flags set before first paint (no FOUC). */
     (function () {
       var el = document.documentElement;
       el.classList.add('js');
+      try { if (sessionStorage.getItem('obs.intro')) el.classList.add('intro-seen'); } catch (e) {}
       try {
         if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           el.classList.add('reduced-motion');
@@ -16,17 +17,20 @@
 
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>OneBuildSolution — Design-build construction & interiors</title>
-  <meta name="description" content="OneBuildSolution builds the structure and designs the space — integrated construction, interior design and renovation from one accountable team." />
+  <title>OneBuildSolution | Construction &amp; Interior Design in Pune</title>
+  <meta name="description" content="Design-build construction, interior design and renovation in Pune. One accountable team from structure to styling. Get an instant cost estimate in 60 seconds." />
   <meta name="theme-color" content="#22201C" />
 
-  <meta property="og:title" content="OneBuildSolution — Design-build construction & interiors" />
-  <meta property="og:description" content="OneBuildSolution builds the structure and designs the space — integrated construction, interior design and renovation from one accountable team." />
+  <meta property="og:title" content="OneBuildSolution | Construction &amp; Interior Design in Pune" />
+  <meta property="og:description" content="Design-build construction, interior design and renovation in Pune. One accountable team from structure to styling. Get an instant cost estimate in 60 seconds." />
   <link rel="canonical" href="https://onebuildsolution.in/" />
   <meta property="og:url" content="https://onebuildsolution.in/" />
   <meta property="og:image" content="https://images.pexels.com/photos/1080721/pexels-photo-1080721.jpeg?auto=compress&cs=tinysrgb&w=1200" />
   <meta property="og:site_name" content="OneBuildSolution" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:locale" content="en_IN" />
+  <meta name="geo.region" content="IN-MH" />
+  <meta name="geo.placename" content="Pune" />
   <meta property="og:type" content="website" />
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2322201C'/%3E%3Ctext x='6.5' y='23' font-family='Archivo, Arial, sans-serif' font-size='19' font-weight='700' fill='%23EDEBE6'%3EO%3C/text%3E%3Ccircle cx='23' cy='22.5' r='2.6' fill='%23A8703F'/%3E%3C/svg%3E" />
@@ -44,6 +48,9 @@
   {
     "@context": "https://schema.org",
     "@type": "GeneralContractor",
+    "@id": "https://onebuildsolution.in/#business",
+    "image": "https://images.pexels.com/photos/1080721/pexels-photo-1080721.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "logo": "https://images.pexels.com/photos/1080721/pexels-photo-1080721.jpeg?auto=compress&cs=tinysrgb&w=1200",
     "name": "OneBuildSolution",
     "description": "Integrated construction, interior design and renovation from one accountable team.",
     "url": "https://onebuildsolution.in",
@@ -56,7 +63,7 @@
       "addressRegion": "Maharashtra",
       "addressCountry": "IN"
     },
-    "areaServed": "Pune, Maharashtra",
+    "areaServed": [{"@type": "City", "name": "Pune"}],
     "makesOffer": [
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Construction" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Interior Design" } },
@@ -65,7 +72,13 @@
   }
   </script>
   
-</head>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "WebSite", "name": "OneBuildSolution", "url": "https://onebuildsolution.in", "inLanguage": "en-IN"}
+  </script>
+  <script type="application/ld+json" id="ld-faq">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do you handle both the build and the interior design?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — that's the whole point of OneBuildSolution. Structural construction and interior design sit under one roof, one contract and one project manager, so nothing gets lost in the handoff between trades."}}, {"@type": "Question", "name": "How do you price a project?", "acceptedAnswer": {"@type": "Answer", "text": "After an initial consultation and site visit we prepare a detailed, itemised estimate — no vague ballparks. You'll see where every rupee goes before any work begins, and we flag anything that could move the number."}}, {"@type": "Question", "name": "What areas do you serve?", "acceptedAnswer": {"@type": "Answer", "text": "We're based in Pune and work throughout Pune and the wider Pune Metropolitan Region. For larger builds we travel further — tell us where your project is and we'll let you know honestly whether we're the right fit."}}, {"@type": "Question", "name": "How long does a typical project take?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on scope: a focused interior or kitchen renovation can run 6–12 weeks, while a ground-up build spans several months. We give you a realistic schedule up front and keep you updated at every milestone."}}, {"@type": "Question", "name": "Are you licensed and insured?", "acceptedAnswer": {"@type": "Answer", "text": "Fully. We carry general liability cover and workmen's compensation insurance for every site, and every build is delivered to code and independently inspected. Documentation is available on request."}}, {"@type": "Question", "name": "Can you work with my architect or existing drawings?", "acceptedAnswer": {"@type": "Answer", "text": "Absolutely. We're happy to build to another firm's drawings, or to take a project from a blank page. Either way, our design and build teams work together so buildability is considered from day one."}}]}
+  </script>
+  </head>
 <body data-page="index" class="pb-16 md:pb-0">
   <a href="#top" class="skip-link">Skip to content</a>
   
@@ -90,7 +103,7 @@
   <nav class="container-page flex items-center justify-between py-4 md:py-5" aria-label="Primary">
     <a href="/#top" class="wordmark-link nav-fg items-center gap-2.5" aria-label="OneBuildSolution home">
       <span class="brand-mark" aria-hidden="true" data-cms="navigation.o.f18621">O</span>
-      <span class="wordmark text-xl sm:text-2xl"><span data-cms="navigation.onebuildsolution.b731cd" data-cms="navigation.onebuildsolution.b731cd">OneBuildSolution</span><span class="dot">.</span></span>
+      <span class="wordmark text-xl sm:text-2xl"><span data-cms="navigation.onebuildsolution.b731cd">OneBuildSolution</span><span class="dot">.</span></span>
     </a>
 
     <div class="hidden items-center gap-8 md:flex">
@@ -272,7 +285,7 @@
   <section id="services" class="relative bg-concrete py-24 sm:py-32">
   <div class="container-page">
     <div class="max-w-2xl">
-      <p class="eyebrow" data-reveal><span class="opacity-45">01</span><span data-cms="services.what-we-do.784135" data-cms="services.what-we-do.784135">&nbsp;&nbsp;What we do</span></p>
+      <p class="eyebrow" data-reveal><span class="opacity-45">01</span><span data-cms="services.what-we-do.784135">&nbsp;&nbsp;What we do</span></p>
       <h2 class="t-h2 mt-4" data-split data-cms="services.three-disciplines-one-accoun.b4fc00">
         Three disciplines,<br class="hidden sm:block" /> one accountable team.
       </h2>
@@ -399,7 +412,37 @@
     </div>
   </div>
 </section>
-  <section class="relative overflow-hidden bg-steel py-20 text-concrete sm:py-28" aria-label="By the numbers">
+    <section id="quick-estimate" class="relative overflow-hidden bg-charcoal py-24 text-concrete sm:py-32">
+    <div class="absolute inset-0 blueprint-lines opacity-30" aria-hidden="true"></div>
+    <div class="container-page relative grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+      <div data-reveal-group="left">
+        <p class="eyebrow" data-reveal><span class="opacity-45">02</span><span data-cms="quick-estimate.instant-estimate.13ffb6">&nbsp;&nbsp;Instant estimate</span></p>
+        <h2 class="t-h2 mt-4" data-split data-cms="quick-estimate.what-could-your-project-cost.9940bd">What could your<br class="hidden sm:block" /> project cost?</h2>
+        <p class="mt-5 max-w-md text-pretty text-concrete/70" data-reveal data-cms="quick-estimate.pick-a-service-a-size-and-a.eba034">Pick a service, a size and a finish and see a ballpark range for Pune straight away. No phone call, no obligation.</p>
+        <ul class="mt-8 space-y-3 text-concrete/80" data-reveal>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-oak"></span><span data-cms="quick-estimate.realistic-rupee-ranges-not-t.19ef9b">Realistic rupee ranges, not teaser prices</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-oak"></span><span data-cms="quick-estimate.refine-it-in-the-full-quote.429ea5">Refine it in the full quote tool in under a minute</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-oak"></span><span data-cms="quick-estimate.a-free-site-visit-confirms-t.254245">A free site visit confirms the final number</span></li>
+        </ul>
+      </div>
+      <div class="calc" data-estimator data-reveal="right">
+        <div class="calc-tabs" role="tablist" aria-label="Service" data-calc-tabs></div>
+        <p class="calc-label" data-cms="quick-estimate.project-size.93347d">Project size</p>
+        <div class="calc-chips" data-calc-sizes></div>
+        <p class="calc-label" data-cms="quick-estimate.finish-level.8f6a26">Finish level</p>
+        <div class="calc-chips" data-calc-pkgs></div>
+        <div class="calc-result" aria-live="polite">
+          <p class="calc-result-label" data-cms="quick-estimate.ballpark-range.1080cf">Ballpark range</p>
+          <p class="calc-result-value" data-calc-result>—</p>
+          <p class="calc-result-note" data-cms="quick-estimate.planning-stage-range-for-the.97dabe">Planning-stage range for the structure and main works. Add the areas you need in the full quote for a closer figure.</p>
+        </div>
+        <a href="/estimate" class="btn-oak mt-6 w-full" data-calc-link data-track="calc_continue"><span data-cms="quick-estimate.get-my-detailed-quote.a30276">Get my detailed quote</span> <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <noscript><p class="mt-4 text-sm text-concrete/70">Turn on JavaScript to use the calculator, or <a href="/estimate" class="underline">open the full quote tool</a>.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+<section class="relative overflow-hidden bg-steel py-20 text-concrete sm:py-28" aria-label="By the numbers">
   <img
     src="https://images.pexels.com/photos/8961065/pexels-photo-8961065.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600"
     srcset="https://images.pexels.com/photos/8961065/pexels-photo-8961065.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 480w, https://images.pexels.com/photos/8961065/pexels-photo-8961065.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 768w, https://images.pexels.com/photos/8961065/pexels-photo-8961065.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 1200w, https://images.pexels.com/photos/8961065/pexels-photo-8961065.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 1600w"
@@ -412,7 +455,7 @@
   <div class="absolute inset-0 bg-gradient-to-b from-steel/90 to-steel" aria-hidden="true"></div>
 
   <div class="container-page relative">
-    <p class="eyebrow text-concrete/70" data-reveal><span class="opacity-45">02</span><span data-cms="proof-not-promises.proof-not-promises.cc75f8" data-cms="proof-not-promises.proof-not-promises.cc75f8">&nbsp;&nbsp;Proof, not promises</span></p>
+    <p class="eyebrow text-concrete/70" data-reveal><span class="opacity-45">03</span><span data-cms="proof-not-promises.proof-not-promises.cc75f8">&nbsp;&nbsp;Proof, not promises</span></p>
     <div class="mt-10 grid gap-10 sm:grid-cols-3">
       
       <div class="border-t border-concrete/20 pt-6" data-reveal>
@@ -442,7 +485,7 @@
   <section class="relative overflow-hidden bg-charcoal py-28 text-concrete sm:py-40" data-no-mask>
   <div class="absolute inset-0 blueprint-lines opacity-30" aria-hidden="true"></div>
   <div class="container-page relative">
-    <p class="eyebrow" data-reveal><span class="opacity-45">—</span><span data-cms="our-promise.our-promise.afd20a" data-cms="our-promise.our-promise.afd20a">&nbsp;&nbsp;Our promise</span></p>
+    <p class="eyebrow" data-reveal><span class="opacity-45">—</span><span data-cms="our-promise.our-promise.afd20a">&nbsp;&nbsp;Our promise</span></p>
     <p class="t-h2 mt-8 max-w-5xl font-display font-500 leading-[1.08]" data-scroll-fill data-cms="our-promise.we-don-t-hand-your-project-b.071cb5">
       We don't hand your project between a builder and a designer. One team owns
       the structure and the space — from the first survey stake to the final
@@ -455,11 +498,11 @@
     <div class="grid items-center gap-14 lg:grid-cols-2">
       <!-- Copy + tabs -->
       <div data-reveal-group="left">
-        <p class="eyebrow" data-reveal><span class="opacity-45">03</span><span data-cms="about.who-we-are.6d5435" data-cms="about.who-we-are.6d5435">&nbsp;&nbsp;Who we are</span></p>
+        <p class="eyebrow" data-reveal><span class="opacity-45">04</span><span data-cms="about.who-we-are.6d5435">&nbsp;&nbsp;Who we are</span></p>
         <h2 class="t-h2 mt-4" data-split data-cms="about.one-team-for-the-structure-a.10542c">One team for the structure and the space.</h2>
         <p class="mt-6 text-pretty text-lg leading-relaxed text-charcoal/80" data-reveal data-cms="about.most-projects-are-handed-bet.f36a05">Most projects are handed between a builder and a designer, and the seams always show. OneBuildSolution was founded to close that gap — structural construction and interior design under one roof, one contract, one accountable team.</p>
         <p class="mt-4 text-pretty leading-relaxed text-slate" data-reveal data-cms="about.we-re-builders-who-care-abou.f69726">We&#39;re builders who care about how a room feels, and designers who understand how a wall stands up. That combination lets us make decisions early — where the light lands, how the joinery meets the floor — that a handoff would leave to chance.</p>
-        <a href="/team" class="link-underline mt-5 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-oak" data-reveal><span data-cms="about.meet-the-team.e79c66" data-cms="about.meet-the-team.e79c66">Meet the team</span> <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="/team" class="link-underline mt-5 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-oak" data-reveal><span data-cms="about.meet-the-team.e79c66">Meet the team</span> <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
         <div class="mt-8" x-data="{ tab: 'History' }" data-reveal>
           <div class="flex gap-1 border-b border-charcoal/10" role="tablist" aria-label="About OneBuildSolution">
@@ -472,7 +515,7 @@
               class="relative -mb-px px-4 py-3 font-mono text-xs uppercase tracking-[0.12em] transition"
               :class="tab === 'History' ? 'text-charcoal' : 'text-slate hover:text-charcoal'"
             >
-              <span data-cms="about.history.16d2b3" data-cms="about.history.16d2b3">History</span>
+              <span data-cms="about.history.16d2b3">History</span>
               <span x-show="tab === 'History'" class="absolute inset-x-0 bottom-0 h-0.5 bg-oak"></span>
             </button>
             
@@ -484,7 +527,7 @@
               class="relative -mb-px px-4 py-3 font-mono text-xs uppercase tracking-[0.12em] transition"
               :class="tab === 'Mission' ? 'text-charcoal' : 'text-slate hover:text-charcoal'"
             >
-              <span data-cms="about.mission.70d529" data-cms="about.mission.70d529">Mission</span>
+              <span data-cms="about.mission.70d529">Mission</span>
               <span x-show="tab === 'Mission'" class="absolute inset-x-0 bottom-0 h-0.5 bg-oak"></span>
             </button>
             
@@ -496,7 +539,7 @@
               class="relative -mb-px px-4 py-3 font-mono text-xs uppercase tracking-[0.12em] transition"
               :class="tab === 'Vision' ? 'text-charcoal' : 'text-slate hover:text-charcoal'"
             >
-              <span data-cms="about.vision.99a062" data-cms="about.vision.99a062">Vision</span>
+              <span data-cms="about.vision.99a062">Vision</span>
               <span x-show="tab === 'Vision'" class="absolute inset-x-0 bottom-0 h-0.5 bg-oak"></span>
             </button>
             
@@ -621,7 +664,7 @@
   <div class="container-page">
     <div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
       <div class="max-w-xl">
-        <p class="eyebrow" data-reveal><span class="opacity-45">04</span><span data-cms="projects.selected-work.c7515c" data-cms="projects.selected-work.c7515c">&nbsp;&nbsp;Selected work</span></p>
+        <p class="eyebrow" data-reveal><span class="opacity-45">05</span><span data-cms="projects.selected-work.c7515c">&nbsp;&nbsp;Selected work</span></p>
         <h2 class="t-h2 mt-4" data-split data-cms="projects.structures-we-ve-raised-spac.1b9215">
           Structures we've raised, spaces we've shaped.
         </h2>
@@ -664,7 +707,8 @@
       </div>
     </div>
 
-    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-stagger data-bind="projects">
+    <div class="mt-10 flex flex-wrap items-center gap-2" data-areas aria-label="Filter projects by area" hidden></div>
+    <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-stagger data-bind="projects">
       
       <a
         href="/projects/ridgeline-structural-frame"
@@ -1057,15 +1101,61 @@
     </div>
   </div>
 </section>
-    <section id="team" class="relative bg-concrete py-24 sm:py-32">
+      <section id="transformation" class="relative bg-concrete py-24 sm:py-32">
+    <div class="container-page">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="eyebrow justify-center" data-reveal><span class="opacity-45">06</span><span data-cms="transformation.before-after.963058">&nbsp;&nbsp;Before &amp; after</span></p>
+        <h2 class="t-h2 mt-4" data-split data-cms="transformation.see-the-transformation.a00527">See the transformation.</h2>
+        <p class="mt-4 text-pretty text-slate" data-reveal data-cms="transformation.drag-the-handle-across-any-p.c638f5">Drag the handle across any project to compare how the space was with how it is now.</p>
+      </div>
+      <div class="calc-tabs calc-tabs--light mx-auto mt-10 max-w-4xl" role="tablist" aria-label="Choose a project"><button type="button" class="calc-tab is-active" data-tf-tab="0" role="tab" aria-selected="true" data-cms="transformation.elmwood-transformation.5ef4c8">Elmwood Transformation</button><button type="button" class="calc-tab" data-tf-tab="1" role="tab" aria-selected="false" data-cms="transformation.maple-ash-kitchen.b3e528">Maple &amp; Ash Kitchen</button><button type="button" class="calc-tab" data-tf-tab="2" role="tab" aria-selected="false" data-cms="transformation.cedar-point-extension.d23af4">Cedar Point Extension</button></div>
+      <div class="mt-8" data-tf>
+        <div class="tf-pane" data-tf-pane="0">
+          <div class="compare mx-auto aspect-[16/10] w-full max-w-4xl rounded-lg shadow-lg shadow-charcoal/10" data-compare style="--pos:50">
+            <img src="https://images.pexels.com/photos/210617/pexels-photo-210617.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" alt="Elmwood Transformation — before" loading="lazy" decoding="async" data-cms-img="transformation.img-pexels-photo-210617.d60638" />
+            <div class="compare-after"><img src="https://images.pexels.com/photos/280229/pexels-photo-280229.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" alt="Elmwood Transformation — after" loading="lazy" decoding="async" data-cms-img="transformation.img-pexels-photo-280229.57ea85" /></div>
+            <span class="compare-tag left-3 bg-charcoal/80" data-cms="transformation.before.906058">Before</span><span class="compare-tag right-3" style="background:#A8703F" data-cms="transformation.after.7bfcad">After</span>
+            <div class="compare-line"></div>
+            <div class="compare-handle"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 7l-4 5 4 5M15 7l4 5-4 5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <input type="range" min="0" max="100" value="50" step="0.5" class="compare-range" aria-label="Drag to reveal before and after" />
+          </div>
+          <p class="mt-5 text-center text-sm text-slate"><span data-cms="transformation.elmwood-transformation-baner.7b1779">Elmwood Transformation, Baner, Pune.</span> <a href="/projects/elmwood-transformation" class="link-underline text-oak" data-cms="transformation.view-the-full-project.c19602">View the full project</a></p>
+        </div>
+        <div class="tf-pane" data-tf-pane="1" hidden>
+          <div class="compare mx-auto aspect-[16/10] w-full max-w-4xl rounded-lg shadow-lg shadow-charcoal/10" data-compare style="--pos:50">
+            <img src="https://images.pexels.com/photos/1080721/pexels-photo-1080721.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" alt="Maple &amp; Ash Kitchen — before" loading="lazy" decoding="async" data-cms-img="transformation.img-pexels-photo-1080721.57b535" />
+            <div class="compare-after"><img src="https://images.pexels.com/photos/2724749/pexels-photo-2724749.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" alt="Maple &amp; Ash Kitchen — after" loading="lazy" decoding="async" data-cms-img="transformation.img-pexels-photo-2724749.57fd7d" /></div>
+            <span class="compare-tag left-3 bg-charcoal/80" data-cms="transformation.before.906058">Before</span><span class="compare-tag right-3" style="background:#A8703F" data-cms="transformation.after.7bfcad">After</span>
+            <div class="compare-line"></div>
+            <div class="compare-handle"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 7l-4 5 4 5M15 7l4 5-4 5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <input type="range" min="0" max="100" value="50" step="0.5" class="compare-range" aria-label="Drag to reveal before and after" />
+          </div>
+          <p class="mt-5 text-center text-sm text-slate"><span data-cms="transformation.maple-ash-kitchen-kothrud-pu.43665a">Maple &amp; Ash Kitchen, Kothrud, Pune.</span> <a href="/projects/maple-and-ash-kitchen" class="link-underline text-oak" data-cms="transformation.view-the-full-project.c19602">View the full project</a></p>
+        </div>
+        <div class="tf-pane" data-tf-pane="2" hidden>
+          <div class="compare mx-auto aspect-[16/10] w-full max-w-4xl rounded-lg shadow-lg shadow-charcoal/10" data-compare style="--pos:50">
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&amp;fit=crop&amp;w=1400&amp;q=68" alt="Cedar Point Extension — before" loading="lazy" decoding="async" data-cms-img="transformation.img-photo-1512917774080.01433d" />
+            <div class="compare-after"><img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&amp;fit=crop&amp;w=1400&amp;q=68" alt="Cedar Point Extension — after" loading="lazy" decoding="async" data-cms-img="transformation.img-photo-1580587771525.d298b6" /></div>
+            <span class="compare-tag left-3 bg-charcoal/80" data-cms="transformation.before.906058">Before</span><span class="compare-tag right-3" style="background:#A8703F" data-cms="transformation.after.7bfcad">After</span>
+            <div class="compare-line"></div>
+            <div class="compare-handle"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 7l-4 5 4 5M15 7l4 5-4 5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <input type="range" min="0" max="100" value="50" step="0.5" class="compare-range" aria-label="Drag to reveal before and after" />
+          </div>
+          <p class="mt-5 text-center text-sm text-slate"><span data-cms="transformation.cedar-point-extension-bavdha.0f883d">Cedar Point Extension, Bavdhan, Pune.</span> <a href="/projects/cedar-point-extension" class="link-underline text-oak" data-cms="transformation.view-the-full-project.c19602">View the full project</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="team" class="relative bg-concrete py-24 sm:py-32">
     <div class="container-page">
       <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div class="max-w-xl">
-          <p class="eyebrow" data-reveal><span class="opacity-45">05</span><span data-cms="team.the-team.e51d7e" data-cms="team.the-team.e51d7e">&nbsp;&nbsp;The team</span></p>
+          <p class="eyebrow" data-reveal><span class="opacity-45">07</span><span data-cms="team.the-team.e51d7e">&nbsp;&nbsp;The team</span></p>
           <h2 class="t-h2 mt-4" data-split data-cms="team.the-people-behind-the-build.38bfea">The people behind the build.</h2>
           <p class="mt-4 max-w-lg text-pretty text-slate" data-reveal data-cms="team.one-accountable-team-named-n.11c504">One accountable team, named — not a call centre. These are the people on your project.</p>
         </div>
-        <a href="/team" class="link-underline inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-charcoal transition hover:text-oak" data-reveal><span data-cms="team.meet-the-full-team.2124ff" data-cms="team.meet-the-full-team.2124ff">Meet the full team</span> <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="/team" class="link-underline inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-charcoal transition hover:text-oak" data-reveal><span data-cms="team.meet-the-full-team.2124ff">Meet the full team</span> <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
       <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3" data-stagger data-bind="team" data-limit="3">
         <div class="bracket-card group overflow-hidden rounded-lg border border-charcoal/8 bg-white/70 p-8 shadow-sm shadow-charcoal/5 transition-shadow duration-500 hover:shadow-xl hover:shadow-charcoal/10" data-reveal data-tilt>
@@ -1117,11 +1207,11 @@
     <div class="container-page">
       <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div class="max-w-xl">
-          <p class="eyebrow" data-reveal><span class="opacity-45">06</span><span data-cms="journal.journal.6b2b56" data-cms="journal.journal.6b2b56">&nbsp;&nbsp;Journal</span></p>
+          <p class="eyebrow" data-reveal><span class="opacity-45">08</span><span data-cms="journal.journal.6b2b56">&nbsp;&nbsp;Journal</span></p>
           <h2 class="t-h2 mt-4" data-split data-cms="journal.notes-from-the-job-site.d62530">Notes from the job site.</h2>
           <p class="mt-4 max-w-lg text-pretty text-slate" data-reveal data-cms="journal.how-we-price-build-and-desig.067c19">How we price, build and design — written by the people doing the work.</p>
         </div>
-        <a href="/blog" class="link-underline inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-charcoal transition hover:text-oak" data-reveal><span data-cms="journal.all-articles.16b098" data-cms="journal.all-articles.16b098">All articles</span> <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="/blog" class="link-underline inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-charcoal transition hover:text-oak" data-reveal><span data-cms="journal.all-articles.16b098">All articles</span> <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
       <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3" data-stagger data-bind="posts" data-limit="3">
         <a href="/blog/how-we-price-a-construction-project"
@@ -1202,7 +1292,7 @@
   <section id="faq" class="relative bg-concrete py-24 sm:py-32">
   <div class="container-page grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
     <div data-reveal-group="left">
-      <p class="eyebrow" data-reveal><span class="opacity-45">07</span><span data-cms="faq.good-to-know.7dadd2" data-cms="faq.good-to-know.7dadd2">&nbsp;&nbsp;Good to know</span></p>
+      <p class="eyebrow" data-reveal><span class="opacity-45">09</span><span data-cms="faq.good-to-know.7dadd2">&nbsp;&nbsp;Good to know</span></p>
       <h2 class="t-h2 mt-4" data-split data-cms="faq.questions-answered-straight.c49d30">
         Questions,<br class="hidden sm:block" /> answered straight.
       </h2>
@@ -1360,7 +1450,7 @@
   <div class="container-page grid gap-14 lg:grid-cols-[0.85fr_1.15fr]">
     <!-- Intro + details -->
     <div data-reveal-group="left">
-      <p class="eyebrow" data-reveal><span class="opacity-45">08</span><span data-cms="contact.talk-to-us.38c731" data-cms="contact.talk-to-us.38c731">&nbsp;&nbsp;Talk to us</span></p>
+      <p class="eyebrow" data-reveal><span class="opacity-45">10</span><span data-cms="contact.talk-to-us.38c731">&nbsp;&nbsp;Talk to us</span></p>
       <h2 class="t-h2 mt-4" data-split data-cms="contact.let-s-talk-about-your-projec.6f7a25">
         Let's talk about<br class="hidden sm:block" /> your project.
       </h2>
@@ -1370,7 +1460,7 @@
         it from there.
       </p>
       <p class="mt-4 text-sm text-slate" data-reveal>
-        <span data-cms="contact.want-a-ballpark-number-first.c190da" data-cms="contact.want-a-ballpark-number-first.c190da">Want a ballpark number first? Try our</span> <a href="/estimate" class="link-underline text-oak" data-cms="contact.instant-estimate-tool.a7dd6c">instant estimate tool</a>.
+        <span data-cms="contact.want-a-ballpark-number-first.c190da">Want a ballpark number first? Try our</span> <a href="/estimate" class="link-underline text-oak" data-cms="contact.instant-estimate-tool.a7dd6c">instant estimate tool</a>.
       </p>
 
       <div class="mt-8 flex flex-wrap gap-3" data-reveal>
@@ -1483,6 +1573,7 @@
     <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
   </div>
 
+  <p class="text-xs text-slate">By sending this you agree to our <a href="/privacy" class="link-underline text-oak">Privacy Policy</a>.</p>
   <div class="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
     <button type="submit" class="btn-primary w-full sm:w-auto" data-submit-btn data-magnetic="0.25">
       <span data-submit-label>Send enquiry</span>
@@ -1504,12 +1595,13 @@
     <div>
       <a href="/#top" class="wordmark-link items-center gap-2.5" aria-label="OneBuildSolution home">
         <span class="brand-mark brand-mark--light" aria-hidden="true" data-cms="footer.o.f18621">O</span>
-        <span class="wordmark text-2xl"><span data-cms="footer.onebuildsolution.b731cd" data-cms="footer.onebuildsolution.b731cd">OneBuildSolution</span><span class="dot">.</span></span>
+        <span class="wordmark text-2xl"><span data-cms="footer.onebuildsolution.b731cd">OneBuildSolution</span><span class="dot">.</span></span>
       </a>
       <p class="mt-5 max-w-sm text-pretty text-concrete/70" data-cms="footer.we-build-the-structure-and-d.1aea73">
         We build the structure and design the space — integrated construction,
         interior design and renovation from one accountable team.
       </p>
+      <p class="mt-5 max-w-sm text-sm text-concrete/55" data-cms="footer.serving-homes-and-businesses.51acec">Serving homes and businesses across Pune — Baner, Kharadi, Koregaon Park, Hinjewadi, Kothrud, Kalyani Nagar, Bavdhan and Viman Nagar.</p>
       <a href="/estimate" class="btn-oak mt-6" data-magnetic="0.3" data-cms="footer.start-a-project.ceea35">Start a project</a>
     </div>
 
@@ -1522,6 +1614,7 @@
         <li><a href="/team" class="link-underline text-concrete/80 transition hover:text-oak" data-cms="footer.team.ac848f">Team</a></li>
         <li><a href="/blog" class="link-underline text-concrete/80 transition hover:text-oak" data-cms="footer.journal.6b2b56">Journal</a></li>
         <li><a href="/contact" class="link-underline text-concrete/80 transition hover:text-oak" data-cms="footer.contact.bbaff1">Contact</a></li>
+        <li><a href="/privacy" class="link-underline text-concrete/80 transition hover:text-oak" data-cms="footer.privacy.c5f29b">Privacy</a></li>
       </ul>
     </div>
 
@@ -1550,18 +1643,19 @@
     <div class="action-bar fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-charcoal/15 bg-concrete/95 backdrop-blur md:hidden" data-action-bar>
     <a href="tel:+919370342178" class="flex flex-col items-center gap-0.5 py-2.5 font-mono text-[0.65rem] uppercase tracking-[0.1em] text-charcoal" data-site-href="phone">
       <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span data-cms="mobile-bar.call.c3755e" data-cms="mobile-bar.call.c3755e">Call</span>
+      <span data-cms="mobile-bar.call.c3755e">Call</span>
     </a>
     <a href="https://wa.me/919370342178?text=Hi%20OneBuildSolution%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="flex flex-col items-center gap-0.5 py-2.5 font-mono text-[0.65rem] uppercase tracking-[0.1em] text-charcoal" data-site-href="whatsapp">
       <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8.5 8.5 0 01-12.6 7.4L3 21l1.7-5.2A8.5 8.5 0 1121 12z" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span data-cms="mobile-bar.whatsapp.8b777e" data-cms="mobile-bar.whatsapp.8b777e">WhatsApp</span>
+      <span data-cms="mobile-bar.whatsapp.8b777e">WhatsApp</span>
     </a>
     <a href="/estimate" class="flex flex-col items-center gap-0.5 bg-oak py-2.5 font-mono text-[0.65rem] uppercase tracking-[0.1em] text-white">
       <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 7h6M9 11h6M9 15h3M6 3h12a1 1 0 011 1v16a1 1 0 01-1 1H6a1 1 0 01-1-1V4a1 1 0 011-1z" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span data-cms="mobile-bar.get-a-quote.88bb31" data-cms="mobile-bar.get-a-quote.88bb31">Get a quote</span>
+      <span data-cms="mobile-bar.get-a-quote.88bb31">Get a quote</span>
     </a>
   </div>
 
+  <a href="https://wa.me/919370342178?text=Hi%20OneBuildSolution%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="wa-float" data-site-href="whatsapp" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8.5 8.5 0 01-12.6 7.4L3 21l1.7-5.2A8.5 8.5 0 1121 12z" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-cms="index.chat-on-whatsapp.25c665">Chat on WhatsApp</span></a>
   <button class="to-top" data-to-top type="button" aria-label="Back to top">
     <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2">
       <path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1581,6 +1675,8 @@
   <script src="/static/js/content.js" defer></script>
   <script src="/static/js/main.js" defer></script>
   <script src="/static/js/site.js" defer></script>
+  <script src="/static/js/interactive.js" defer></script>
+  <script src="/static/js/analytics.js" defer></script>
   
 </body>
 </html>

@@ -96,7 +96,7 @@
   }
 
   function projectCard(p) {
-    var meta = [p.location, p.year].filter(Boolean).map(esc).join('<span aria-hidden="true"> · </span>');
+    var meta = [p.location, p.year].filter(Boolean).map(function (v) { return "<span>" + esc(v) + "</span>"; }).join('<span aria-hidden="true">·</span>');
     return (
       '<a href="/projects/' + esc(p.slug) + '" class="bracket-card group flex flex-col overflow-hidden rounded-lg border border-concrete/10 bg-concrete/[0.04] transition duration-500" data-reveal data-tilt data-category="' + esc(p.category) + "\"" +
       " x-show=\"filter === 'all' || filter === '" + esc(p.category) + "'\">" +
@@ -356,6 +356,7 @@
         if (source === SOURCES.projects) html += projectCtaCard();
         el.innerHTML = html;
         refresh(el, alreadyShown);
+        if (source === SOURCES.projects) document.dispatchEvent(new CustomEvent("obs:projects-rendered"));
       })
     );
   }
@@ -507,6 +508,7 @@
     try {
       if (!api.enabled()) throw new Error("not-configured");
       await send();
+      if (OBS.track) OBS.track("generate_lead", { form: form.hasAttribute("data-estimate-form") ? "quote" : "contact" });
       onSuccess();
     } catch (e) {
       if (btn) btn.disabled = false;
@@ -602,10 +604,42 @@
     return [round((base[0] + add) * mult), round((base[1] + add) * mult)];
   }
 
+  OBS.estimator = {
+    SIZES: SIZES,
+    PACKAGES: PACKAGES,
+    BASE_RANGES: BASE_RANGES,
+    SCOPE_INCREMENT: SCOPE_INCREMENT,
+    computeEstimate: computeEstimate,
+    inr: inr,
+  };
+
   function initEstimateForm() {
     var form = document.querySelector("[data-estimate-form]");
     if (!form) return;
     var category = form.getAttribute("data-category");
+
+    // Arriving from the home-page calculator: pre-select its size and finish.
+    var params = new URLSearchParams(location.search);
+    var presetSize = params.get("size");
+    var presetPkg = params.get("package");
+    var sizeOk = presetSize && SIZES[category][presetSize];
+    var pkgOk = presetPkg && PACKAGES[presetPkg];
+    if (sizeOk || pkgOk) {
+      setTimeout(function () {
+        function check(name, value) {
+          var el = form.querySelector('input[name="' + name + '"][value="' + value + '"]');
+          if (!el) return;
+          el.checked = true;
+          el.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        if (sizeOk) check("size", presetSize);
+        if (pkgOk) check("package", presetPkg);
+        try {
+          var data = sizeOk && window.Alpine ? window.Alpine.$data(form.closest("section")) : null;
+          if (data && data.step === 1) data.step = 2;
+        } catch (e) {}
+      }, 350);
+    }
 
     form.addEventListener("input", function (e) {
       var name = e.target.getAttribute && e.target.getAttribute("name");

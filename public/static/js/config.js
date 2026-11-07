@@ -10,4 +10,6 @@ window.OBS_CONFIG = {
   supabaseUrl: "https://dwjgobmhsjxwikpyfjih.supabase.co",
   supabaseAnonKey: "sb_publishable_NtYCvkK1lUn3tviyJD28Kw_fkA70VUm",
   storageBucket: "media",
+  // Optional: Google Analytics 4 Measurement ID (looks like G-XXXXXXXXXX).
+  ga4Id: "",
 };

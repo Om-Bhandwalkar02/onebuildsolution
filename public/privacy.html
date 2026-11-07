@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <script>
+    /* Progressive-enhancement flags set before first paint (no FOUC). */
+    (function () {
+      var el = document.documentElement;
+      el.classList.add('js');
+      try { if (sessionStorage.getItem('obs.intro')) el.classList.add('intro-seen'); } catch (e) {}
+      try {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          el.classList.add('reduced-motion');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy | OneBuildSolution, Pune</title>
+  <meta name="description" content="How OneBuildSolution collects, uses and protects the personal information you share through this website." />
+  <meta name="theme-color" content="#22201C" />
+
+  <meta property="og:title" content="Privacy Policy | OneBuildSolution, Pune" />
+  <meta property="og:description" content="How OneBuildSolution collects, uses and protects the personal information you share through this website." />
+  <link rel="canonical" href="https://onebuildsolution.in/privacy" />
+  <meta property="og:url" content="https://onebuildsolution.in/privacy" />
+  <meta property="og:image" content="https://images.pexels.com/photos/1080721/pexels-photo-1080721.jpeg?auto=compress&cs=tinysrgb&w=1200" />
+  <meta property="og:site_name" content="OneBuildSolution" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:locale" content="en_IN" />
+  <meta name="geo.region" content="IN-MH" />
+  <meta name="geo.placename" content="Pune" />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2322201C'/%3E%3Ctext x='6.5' y='23' font-family='Archivo, Arial, sans-serif' font-size='19' font-weight='700' fill='%23EDEBE6'%3EO%3C/text%3E%3Ccircle cx='23' cy='22.5' r='2.6' fill='%23A8703F'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Work+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="preconnect" href="https://images.pexels.com" />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+
+  <link rel="stylesheet" href="/static/css/output.css" />
+
+    <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://onebuildsolution.in/"}, {"@type": "ListItem", "position": 2, "name": "Privacy", "item": "https://onebuildsolution.in/privacy"}]}
+  </script>
+  </head>
+<body data-page="privacy" class="pb-16 md:pb-0">
+  <a href="#top" class="skip-link">Skip to content</a>
+  
+  <div class="intro-loader" data-intro aria-hidden="true">
+    <span class="intro-loader__mark">
+      <span class="brand-mark brand-mark--light" aria-hidden="true">O</span>
+      <span>OneBuildSolution<span class="dot">.</span></span>
+    </span>
+    <span class="intro-loader__bar"></span>
+  </div>
+
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+
+  
+<header
+  id="site-nav"
+  x-data="{ open: false }"
+  class="site-nav fixed inset-x-0 top-0 z-50 border-b border-transparent is-scrolled"
+>
+  <nav class="container-page flex items-center justify-between py-4 md:py-5" aria-label="Primary">
+    <a href="/#top" class="wordmark-link nav-fg items-center gap-2.5" aria-label="OneBuildSolution home">
+      <span class="brand-mark" aria-hidden="true" data-cms="navigation.o.f18621">O</span>
+      <span class="wordmark text-xl sm:text-2xl"><span data-cms="navigation.onebuildsolution.b731cd">OneBuildSolution</span><span class="dot">.</span></span>
+    </a>
+
+    <div class="hidden items-center gap-8 md:flex">
+      <a href="/#services" data-spy="services" data-nav-key="services"
+         class="nav-link nav-fg font-mono text-xs uppercase tracking-[0.12em]">
+        <span class="link-slide"><span data-cms="navigation.services.992a0f">Services</span><span aria-hidden="true" data-cms="navigation.services.992a0f">Services</span></span>
+      </a>
+      <a href="/#projects" data-spy="projects" data-nav-key="projects"
+         class="nav-link nav-fg font-mono text-xs uppercase tracking-[0.12em]">
+        <span class="link-slide"><span data-cms="navigation.projects.54e1d4">Projects</span><span aria-hidden="true" data-cms="navigation.projects.54e1d4">Projects</span></span>
+      </a>
+      <a href="/#about" data-spy="about" data-nav-key="about"
+         class="nav-link nav-fg font-mono text-xs uppercase tracking-[0.12em]">
+        <span class="link-slide"><span data-cms="navigation.about.8f7f4c">About</span><span aria-hidden="true" data-cms="navigation.about.8f7f4c">About</span></span>
+      </a>
+      <a href="/blog" data-nav-key="journal"
+         class="nav-link nav-fg font-mono text-xs uppercase tracking-[0.12em]">
+        <span class="link-slide"><span data-cms="navigation.journal.6b2b56">Journal</span><span aria-hidden="true" data-cms="navigation.journal.6b2b56">Journal</span></span>
+      </a>
+      <a href="/#contact" data-spy="contact" data-nav-key="contact"
+         class="nav-link nav-fg font-mono text-xs uppercase tracking-[0.12em]">
+        <span class="link-slide"><span data-cms="navigation.contact.bbaff1">Contact</span><span aria-hidden="true" data-cms="navigation.contact.bbaff1">Contact</span></span>
+      </a>
+      <a href="/estimate" class="btn-primary" data-magnetic="0.3" data-cms="navigation.get-a-quote.ee9acf">Get a Quote</a>
+    </div>
+
+    <button
+      class="nav-fg inline-flex h-10 w-10 items-center justify-center rounded-sm md:hidden"
+      :aria-expanded="open"
+      aria-controls="mobile-menu"
+      @click="open = !open"
+    >
+      <span class="sr-only">Toggle menu</span>
+      <svg x-show="!open" viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/>
+      </svg>
+      <svg x-show="open" x-cloak viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </nav>
+
+  <div
+    id="mobile-menu"
+    x-show="open"
+    x-cloak
+    x-transition:enter="transition ease-build duration-300"
+    x-transition:enter-start="opacity-0 -translate-y-2"
+    x-transition:enter-end="opacity-100 translate-y-0"
+    class="border-t border-charcoal/10 bg-concrete/95 backdrop-blur md:hidden"
+    @click.outside="open = false"
+  >
+    <div class="container-page flex flex-col gap-1 py-4">
+      <a href="/#services" @click="open = false"
+         class="rounded-sm px-2 py-3 font-mono text-sm uppercase tracking-[0.12em] text-charcoal hover:bg-charcoal/5 hover:text-oak" data-cms="navigation.services.992a0f">
+        Services
+      </a>
+      <a href="/#projects" @click="open = false"
+         class="rounded-sm px-2 py-3 font-mono text-sm uppercase tracking-[0.12em] text-charcoal hover:bg-charcoal/5 hover:text-oak" data-cms="navigation.projects.54e1d4">
+        Projects
+      </a>
+      <a href="/#about" @click="open = false"
+         class="rounded-sm px-2 py-3 font-mono text-sm uppercase tracking-[0.12em] text-charcoal hover:bg-charcoal/5 hover:text-oak" data-cms="navigation.about.8f7f4c">
+        About
+      </a>
+      <a href="/team" @click="open = false"
+         class="rounded-sm px-2 py-3 font-mono text-sm uppercase tracking-[0.12em] text-charcoal hover:bg-charcoal/5 hover:text-oak" data-cms="navigation.team.ac848f">
+        Team
+      </a>
+      <a href="/blog" @click="open = false"
+         class="rounded-sm px-2 py-3 font-mono text-sm uppercase tracking-[0.12em] text-charcoal hover:bg-charcoal/5 hover:text-oak" data-cms="navigation.journal.6b2b56">
+        Journal
+      </a>
+      <a href="/#contact" @click="open = false"
+         class="rounded-sm px-2 py-3 font-mono text-sm uppercase tracking-[0.12em] text-charcoal hover:bg-charcoal/5 hover:text-oak" data-cms="navigation.contact.bbaff1">
+        Contact
+      </a>
+      <a href="/estimate" @click="open = false" class="btn-primary mt-2 w-full" data-cms="navigation.get-a-quote.ee9acf">Get a Quote</a>
+      <a href="tel:+919370342178" class="btn-outline mt-2 w-full" data-site-href="phone" data-cms="navigation.call-us.68e05a">Call us</a>
+    </div>
+  </div>
+</header>
+<style>[x-cloak]{display:none!important}</style>
+
+  <main id="top">
+    <header class="relative overflow-hidden bg-charcoal pt-32 pb-16 text-concrete sm:pt-40 sm:pb-20">
+  <div class="absolute inset-0 blueprint-lines opacity-40" aria-hidden="true"></div>
+  <div class="absolute inset-x-0 bottom-0 h-px bg-oak/40" aria-hidden="true"></div>
+  <div class="container-page relative">
+    <nav aria-label="Breadcrumb" class="mb-6 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-concrete/55" data-reveal><ol class="flex flex-wrap items-center gap-x-2 gap-y-1"><li><a href="/" class="transition hover:text-oak" data-cms="privacy-header.home.8cf04a">Home</a></li><li aria-hidden="true">/</li><li aria-current="page" class="text-concrete/85" data-cms="privacy-header.privacy.c5f29b">Privacy</li></ol></nav>
+    <p class="eyebrow" data-reveal data-cms="privacy-header.legal.a10a9b">Legal</p>
+    <h1 class="t-hero mt-4 max-w-5xl" data-split data-split-delay="0.05" data-cms="privacy-header.privacy-policy.56c34c">Privacy policy</h1>
+    <p class="mt-5 max-w-xl text-pretty text-lg text-concrete/70" data-reveal data-cms="privacy-header.last-updated-november-2026.a05c30">Last updated: November 2026</p>
+    
+  </div>
+</header>
+    <section class="bg-concrete py-16 sm:py-20"><div class="container-page"><div class="mx-auto max-w-2xl" data-reveal><h2 class="mt-10 text-xl font-600 text-charcoal first:mt-0" data-cms="who-we-are.who-we-are.6d5435">Who we are</h2><p class="mt-3 text-pretty leading-relaxed text-charcoal/80" data-cms="who-we-are.onebuildsolution-is-a-constr.ea8200">OneBuildSolution is a construction, interior design and renovation company based in Pune, Maharashtra. This policy explains what personal information this website collects, why, and what you can do about it.</p><h2 class="mt-10 text-xl font-600 text-charcoal first:mt-0" data-cms="who-we-are.what-we-collect.8a416c">What we collect</h2><p class="mt-3 text-pretty leading-relaxed text-charcoal/80" data-cms="who-we-are.when-you-send-an-enquiry-or.7bdbfb">When you send an enquiry or use the quote tool we collect the details you type in: your name, email address, phone number, the type of project and your message, plus the size, scope, package and timeline you choose in the quote tool. If analytics is switched on we also collect anonymous information about how pages are used, such as which pages are visited and which buttons are clicked.</p><h2 class="mt-10 text-xl font-600 text-charcoal first:mt-0" data-cms="who-we-are.how-we-use-it.487895">How we use it</h2><p class="mt-3 text-pretty leading-relaxed text-charcoal/80" data-cms="who-we-are.we-use-your-details-to-reply.4c356d">We use your details to reply to your enquiry, prepare quotes and arrange site visits. We may contact you by phone, WhatsApp or email about the project you asked about. We do not sell your information and we do not use it for unrelated marketing without asking you first.</p><h2 class="mt-10 text-xl font-600 text-charcoal first:mt-0" data-cms="who-we-are.where-it-is-stored.f88fc2">Where it is stored</h2><p class="mt-3 text-pretty leading-relaxed text-charcoal/80" data-cms="who-we-are.enquiries-are-stored-in-a-da.90f791">Enquiries are stored in a database provided by Supabase, and the website is delivered by Vercel. These providers process data on our behalf and may use servers outside India. Photos on this site are loaded from public image services, and fonts from Google Fonts, which may receive your IP address when the page loads.</p><h2 class="mt-10 text-xl font-600 text-charcoal first:mt-0" data-cms="who-we-are.how-long-we-keep-it.2aeb37">How long we keep it</h2><p class="mt-3 text-pretty leading-relaxed text-charcoal/80" data-cms="who-we-are.we-keep-enquiry-details-for.dd20ed">We keep enquiry details for as long as needed to deal with your request and for a reasonable period afterwards for our records, then delete them. You can ask us to delete your details sooner at any time.</p><h2 class="mt-10 text-xl font-600 text-charcoal first:mt-0" data-cms="who-we-are.your-choices.65dc02">Your choices</h2><p class="mt-3 text-pretty leading-relaxed text-charcoal/80" data-cms="who-we-are.you-can-ask-us-what-informat.693d41">You can ask us what information we hold about you, ask us to correct it, or ask us to delete it. To do so, contact us using the details below and we will respond within a reasonable time.</p><h2 class="mt-10 text-xl font-600 text-charcoal first:mt-0" data-cms="who-we-are.cookies-and-analytics.0cc131">Cookies and analytics</h2><p class="mt-3 text-pretty leading-relaxed text-charcoal/80" data-cms="who-we-are.this-site-does-not-use-adver.368945">This site does not use advertising cookies. If analytics is enabled it measures page views and clicks in aggregate so we can improve the site. Your browser may store small settings for the site, such as the admin sign-in for staff.</p><h2 class="mt-10 text-xl font-600 text-charcoal first:mt-0" data-cms="who-we-are.children.64e4ac">Children</h2><p class="mt-3 text-pretty leading-relaxed text-charcoal/80" data-cms="who-we-are.this-site-is-intended-for-ad.fd0047">This site is intended for adults who are planning building, interior or renovation work. We do not knowingly collect information from children.</p><h2 class="mt-10 text-xl font-600 text-charcoal first:mt-0" data-cms="who-we-are.changes-to-this-policy.5b5a29">Changes to this policy</h2><p class="mt-3 text-pretty leading-relaxed text-charcoal/80" data-cms="who-we-are.we-may-update-this-policy-fr.3b2171">We may update this policy from time to time. The date at the top shows when it was last changed.</p><h2 class="mt-10 text-xl font-600 text-charcoal" data-cms="who-we-are.contact-us.02d448">Contact us</h2><p class="mt-3 text-pretty leading-relaxed text-charcoal/80"><span data-cms="who-we-are.for-any-question-about-this.256c05">For any question about this policy or your information, email</span> <a href="mailto:hello@onebuildsolution.com" data-site-href="email" data-site="email" class="text-oak underline-offset-2 hover:underline">hello@onebuildsolution.com</a> <span data-cms="who-we-are.or-call.7249e2">or call</span> <a href="tel:+919370342178" data-site-href="phone" data-site="phone" class="text-oak underline-offset-2 hover:underline">+91 93703 42178</a>.</p></div></div></section>
+    <section class="relative overflow-hidden bg-charcoal py-20 text-concrete sm:py-28">
+  <div class="absolute inset-0 blueprint-lines opacity-30" aria-hidden="true"></div>
+  <div class="absolute inset-x-0 top-0 h-px bg-concrete/10" aria-hidden="true"></div>
+  <div class="container-page relative">
+    <p class="eyebrow" data-reveal data-cms="start-here.start-here.8b6db1">Start here</p>
+    <div class="mt-6 grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:items-end">
+      <h2 class="t-h2 max-w-3xl" data-split data-cms="start-here.thinking-about-a-build-a-ren.63de1a">
+        Thinking about a build, a renovation, or a redesign?
+      </h2>
+      <div data-reveal-group="right">
+        <p class="text-pretty text-concrete/70" data-reveal data-cms="start-here.tell-us-what-you-re-planning.82c8d2">
+          Tell us what you're planning. We'll give you an honest read on scope,
+          budget and timeline — no obligation, and no jargon.
+        </p>
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row" data-reveal>
+          <a href="/estimate" class="btn-oak" data-magnetic="0.3" data-cms="start-here.get-a-quote.ee9acf">Get a Quote</a>
+          <a href="/#projects" class="btn-ghost-light" data-magnetic="0.3" data-cms="start-here.see-our-work.b3308a">See Our Work</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+  </main>
+
+  <footer class="relative overflow-hidden bg-charcoal text-concrete">
+  <div class="container-page grid gap-12 py-16 md:grid-cols-[1.5fr_1fr_1fr] md:py-20">
+    <div>
+      <a href="/#top" class="wordmark-link items-center gap-2.5" aria-label="OneBuildSolution home">
+        <span class="brand-mark brand-mark--light" aria-hidden="true" data-cms="footer.o.f18621">O</span>
+        <span class="wordmark text-2xl"><span data-cms="footer.onebuildsolution.b731cd">OneBuildSolution</span><span class="dot">.</span></span>
+      </a>
+      <p class="mt-5 max-w-sm text-pretty text-concrete/70" data-cms="footer.we-build-the-structure-and-d.1aea73">
+        We build the structure and design the space — integrated construction,
+        interior design and renovation from one accountable team.
+      </p>
+      <p class="mt-5 max-w-sm text-sm text-concrete/55" data-cms="footer.serving-homes-and-businesses.51acec">Serving homes and businesses across Pune — Baner, Kharadi, Koregaon Park, Hinjewadi, Kothrud, Kalyani Nagar, Bavdhan and Viman Nagar.</p>
+      <a href="/estimate" class="btn-oak mt-6" data-magnetic="0.3" data-cms="footer.start-a-project.ceea35">Start a project</a>
+    </div>
+
+    <div>
+      <h3 class="eyebrow-steel text-concrete/60" data-cms="footer.explore.181900">Explore</h3>
+      <ul class="mt-4 space-y-3">
+        <li><a href="/#services" class="link-underline text-concrete/80 transition hover:text-oak" data-cms="footer.services.992a0f">Services</a></li>
+        <li><a href="/#projects" class="link-underline text-concrete/80 transition hover:text-oak" data-cms="footer.projects.54e1d4">Projects</a></li>
+        <li><a href="/about" class="link-underline text-concrete/80 transition hover:text-oak" data-cms="footer.about.8f7f4c">About</a></li>
+        <li><a href="/team" class="link-underline text-concrete/80 transition hover:text-oak" data-cms="footer.team.ac848f">Team</a></li>
+        <li><a href="/blog" class="link-underline text-concrete/80 transition hover:text-oak" data-cms="footer.journal.6b2b56">Journal</a></li>
+        <li><a href="/contact" class="link-underline text-concrete/80 transition hover:text-oak" data-cms="footer.contact.bbaff1">Contact</a></li>
+        <li><a href="/privacy" class="link-underline text-concrete/80 transition hover:text-oak" data-cms="footer.privacy.c5f29b">Privacy</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="eyebrow-steel text-concrete/60" data-cms="footer.get-in-touch.7373ef">Get in touch</h3>
+      <ul class="mt-4 space-y-3 text-concrete/80">
+        <li><a href="mailto:hello@onebuildsolution.com" class="link-underline transition hover:text-oak" data-site-href="email" data-site="email">hello@onebuildsolution.com</a></li>
+        <li><a href="tel:+919370342178" class="link-underline transition hover:text-oak" data-site-href="phone" data-site="phone">+91 93703 42178</a></li>
+        <li class="text-concrete/60" data-site="address">Office No. 302, Foundry Business Park, Baner, Pune, Maharashtra 411045</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-concrete/10">
+    <div class="container-page flex flex-col items-center justify-between gap-3 py-6 sm:flex-row">
+      <p class="font-mono text-xs uppercase tracking-[0.12em] text-concrete/50" data-cms="footer.2026-onebuildsolution-all-ri.33688d">
+        © 2026 OneBuildSolution. All rights reserved.
+      </p>
+      <p class="font-mono text-xs uppercase tracking-[0.12em] text-concrete/40" data-cms="footer.structure-space-under-one-ro.c6a9d6">
+        Structure &amp; Space, under one roof.
+      </p>
+    </div>
+  </div>
+</footer>
+
+    <div class="action-bar fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-charcoal/15 bg-concrete/95 backdrop-blur md:hidden" data-action-bar>
+    <a href="tel:+919370342178" class="flex flex-col items-center gap-0.5 py-2.5 font-mono text-[0.65rem] uppercase tracking-[0.1em] text-charcoal" data-site-href="phone">
+      <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span data-cms="mobile-bar.call.c3755e">Call</span>
+    </a>
+    <a href="https://wa.me/919370342178?text=Hi%20OneBuildSolution%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="flex flex-col items-center gap-0.5 py-2.5 font-mono text-[0.65rem] uppercase tracking-[0.1em] text-charcoal" data-site-href="whatsapp">
+      <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8.5 8.5 0 01-12.6 7.4L3 21l1.7-5.2A8.5 8.5 0 1121 12z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span data-cms="mobile-bar.whatsapp.8b777e">WhatsApp</span>
+    </a>
+    <a href="/estimate" class="flex flex-col items-center gap-0.5 bg-oak py-2.5 font-mono text-[0.65rem] uppercase tracking-[0.1em] text-white">
+      <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 7h6M9 11h6M9 15h3M6 3h12a1 1 0 011 1v16a1 1 0 01-1 1H6a1 1 0 01-1-1V4a1 1 0 011-1z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span data-cms="mobile-bar.get-a-quote.88bb31">Get a quote</span>
+    </a>
+  </div>
+
+  <a href="https://wa.me/919370342178?text=Hi%20OneBuildSolution%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="wa-float" data-site-href="whatsapp" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8.5 8.5 0 01-12.6 7.4L3 21l1.7-5.2A8.5 8.5 0 1121 12z" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-cms="privacy.chat-on-whatsapp.25c665">Chat on WhatsApp</span></a>
+  <button class="to-top" data-to-top type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <!-- Interactivity: Alpine.js (tabs, mobile nav, filters, hero divider) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+
+  <!-- Scroll motion: GSAP + ScrollTrigger, with Lenis smooth-scroll -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+
+  <script src="/static/js/config.js"></script>
+  <script src="/static/js/supabase.js" defer></script>
+  <script src="/static/js/content.js" defer></script>
+  <script src="/static/js/main.js" defer></script>
+  <script src="/static/js/site.js" defer></script>
+  <script src="/static/js/interactive.js" defer></script>
+  <script src="/static/js/analytics.js" defer></script>
+  
+</body>
+</html>

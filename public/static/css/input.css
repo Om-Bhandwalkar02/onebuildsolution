@@ -837,7 +837,7 @@ html.anim [data-curtain].in img { transform: none; }
   display: grid;
   place-items: center;
   background: #22201C;
-  animation: intro-out 0.7s var(--ease-out) 1.1s forwards;
+  animation: intro-out 0.5s var(--ease-out) 0.65s forwards;
 }
 .intro-loader__mark {
   display: inline-flex;
@@ -860,7 +860,7 @@ html.anim [data-curtain].in img { transform: none; }
   height: 2px;
   width: 0;
   background: #A8703F;
-  animation: intro-bar 1s var(--ease-out) 0.15s forwards;
+  animation: intro-bar 0.55s var(--ease-out) 0.05s forwards;
 }
 @keyframes intro-mark { to { opacity: 1; transform: none; } }
 @keyframes intro-bar { to { width: 100%; } }
@@ -899,6 +899,97 @@ html.anim [data-curtain].in img { transform: none; }
   transition: top 0.2s;
 }
 .skip-link:focus { top: 1rem; }
+
+/* Intro splash: first visit of a session only, and quick */
+html.intro-seen .intro-loader { display: none; }
+
+/* Smooth cross-fade between pages where the browser supports it */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.28s; }
+
+/* Instant estimate calculator */
+.calc {
+  padding: 1.5rem;
+  border: 1px solid rgba(237, 235, 230, 0.16);
+  border-radius: 0.75rem;
+  background: rgba(237, 235, 230, 0.05);
+  backdrop-filter: blur(6px);
+}
+@media (min-width: 640px) { .calc { padding: 2rem; } }
+.calc-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.calc-tab {
+  padding: 0.55rem 1rem;
+  border: 1px solid rgba(237, 235, 230, 0.25);
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(237, 235, 230, 0.8);
+  font: 500 0.78rem "IBM Plex Mono", monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.2s;
+}
+.calc-tab:hover { border-color: #A8703F; color: #fff; }
+.calc-tab:active { transform: scale(0.97); }
+.calc-tab.is-active { background: #A8703F; border-color: #A8703F; color: #fff; }
+.calc-tabs--light .calc-tab { border-color: rgba(34, 32, 28, 0.25); color: #22201C; }
+.calc-tabs--light .calc-tab:hover { color: #A8703F; }
+.calc-tabs--light .calc-tab.is-active { color: #fff; }
+.calc-tabs--light { justify-content: center; }
+.calc-label { margin: 1.4rem 0 0.6rem; font: 500 0.7rem "IBM Plex Mono", monospace; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(237, 235, 230, 0.55); }
+.calc-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.calc-chip {
+  padding: 0.6rem 0.95rem;
+  border: 1px solid rgba(237, 235, 230, 0.22);
+  border-radius: 0.4rem;
+  background: rgba(237, 235, 230, 0.04);
+  color: rgba(237, 235, 230, 0.85);
+  font: 400 0.9rem "Work Sans", sans-serif;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.calc-chip:hover { border-color: #A8703F; transform: translateY(-1px); }
+.calc-chip.is-active { border-color: #A8703F; background: rgba(168, 112, 63, 0.22); color: #fff; }
+.calc-result { margin-top: 1.6rem; padding: 1.25rem 1.25rem 1.1rem; border-radius: 0.5rem; background: #1a1815; border: 1px solid rgba(168, 112, 63, 0.4); }
+.calc-result-label { margin: 0; font: 500 0.68rem "IBM Plex Mono", monospace; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(237, 235, 230, 0.55); }
+.calc-result-value { margin: 0.35rem 0 0; font: 700 clamp(1.6rem, 4.5vw, 2.4rem)/1.15 "Archivo", sans-serif; color: #fff; font-variant-numeric: tabular-nums; }
+.calc-result-note { margin: 0.6rem 0 0; font-size: 0.8rem; line-height: 1.5; color: rgba(237, 235, 230, 0.55); }
+
+/* Before / after showcase */
+.tf-pane[hidden] { display: none; }
+.tf-pane { animation: tf-in 0.4s ease both; }
+@keyframes tf-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.compare[data-compare] { touch-action: pan-y; cursor: ew-resize; user-select: none; }
+
+/* Project area filter */
+.area-chip {
+  padding: 0.4rem 0.85rem;
+  border: 1px solid rgba(237, 235, 230, 0.22);
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(237, 235, 230, 0.75);
+  font: 500 0.7rem "IBM Plex Mono", monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.area-chip:hover { border-color: #A8703F; color: #A8703F; }
+.area-chip.is-active { background: #EDEBE6; border-color: #EDEBE6; color: #22201C; }
+.area-hidden { display: none !important; }
+
+/* Floating WhatsApp button (desktop) */
+.wa-float {
+  position: fixed; left: 1.25rem; bottom: 1.25rem; z-index: 54;
+  display: none; align-items: center; gap: 0.5rem;
+  padding: 0.7rem 1.05rem; border-radius: 999px;
+  background: #25D366; color: #0b3d1f; font: 600 0.82rem "Work Sans", sans-serif;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.wa-float:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3); }
+@media (min-width: 768px) { .wa-float { display: inline-flex; } }
+@media (prefers-reduced-motion: reduce) { .tf-pane { animation: none; } }
 
 @media (max-width: 767px) {
   .to-top { bottom: 4.75rem; }
