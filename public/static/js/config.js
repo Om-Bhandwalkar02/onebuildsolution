@@ -12,6 +12,6 @@ window.OBS_CONFIG = {
   storageBucket: "media",
   // Optional: Google Analytics 4 Measurement ID (looks like G-XXXXXXXXXX).
   ga4Id: "",
-  // Set to true once the Mistri chat function is deployed (see README). Until then the chat button stays hidden.
-  mistri: false,
+  // Mistri chat assistant. Set to false to hide the chat button.
+  mistri: true,
 };
