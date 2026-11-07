@@ -317,6 +317,7 @@
         '<section class="bg-concrete py-20"><div class="container-page"><a href="' + backHref + '" class="btn-primary">Go back</a></div></section>',
       title: "Not found",
       description: "",
+      noindex: true,
     };
   }
 
@@ -364,7 +365,16 @@
     var meta = document.querySelector('meta[name="description"]');
     if (meta && page.description) meta.setAttribute("content", page.description);
     var robots = document.querySelector('meta[name="robots"]');
-    if (robots) robots.remove();
+    if (page.noindex) {
+      if (!robots) {
+        robots = document.createElement("meta");
+        robots.setAttribute("name", "robots");
+        document.head.appendChild(robots);
+      }
+      robots.setAttribute("content", "noindex");
+    } else if (robots) {
+      robots.remove();
+    }
     var canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement("link");

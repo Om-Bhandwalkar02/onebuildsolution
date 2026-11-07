@@ -2,7 +2,7 @@
  {
   "key": "site.phone",
   "kind": "setting",
-  "default": "+91 98765 43210",
+  "default": "+91 93703 42178",
   "pages": [
    "site"
   ],
@@ -35,7 +35,7 @@
  {
   "key": "site.whatsapp",
   "kind": "setting",
-  "default": "919876543210",
+  "default": "919370342178",
   "pages": [
    "site"
   ],
